@@ -4,8 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content="noindex, nofollow" />
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ECE4D2" />
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141311" />
+    <meta name="theme-color" content="#FFF6E6" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -13,7 +12,7 @@
     <title>光学衍射证明刷题与溯源工作台 — Optics Study Studio</title>
     <meta
       name="description"
-      content="围绕双缝与多缝衍射报告 A1、A2、A3 全部命题引理证明拆解、待测实验诊断与 120 份教材文献原书切片溯源的交互式刷题网站。"
+      content="围绕双缝与多缝衍射报告 A1、A2、A3 全部命题引理证明拆解、待测实验诊断与 120 份教材文献原书切片溯源的交互式刷题工作台。"
     />
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -22,23 +21,99 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('optics-study-theme-v1');
+          var now = Date.now();
+          var offset = 8 * 60 * 60 * 1000;
+          var bj = new Date(now + offset);
+          var y = bj.getUTCFullYear();
+          var m = String(bj.getUTCMonth() + 1).padStart(2, '0');
+          var d = String(bj.getUTCDate()).padStart(2, '0');
+          var dateKey = y + '-' + m + '-' + d;
+          var mins = bj.getUTCHours() * 60 + bj.getUTCMinutes();
+          var slotId =
+            mins >= 360 && mins < 750
+              ? 'am'
+              : mins >= 750 && mins < 825
+                ? 'nap'
+                : mins >= 825 && mins < 1080
+                  ? 'pm'
+                  : 'night';
+          var slotDateKey = dateKey;
+          if (slotId === 'night' && mins < 360) {
+            var prev = new Date(now + offset - 24 * 60 * 60 * 1000);
+            slotDateKey =
+              prev.getUTCFullYear() +
+              '-' +
+              String(prev.getUTCMonth() + 1).padStart(2, '0') +
+              '-' +
+              String(prev.getUTCDate()).padStart(2, '0');
+          }
+          var slotKey = slotDateKey + ':' + slotId;
+
+          var amTheme = null;
+          var rawDaily = localStorage.getItem('optics-study-daily-theme-v2');
+          if (rawDaily) {
+            var parsedDaily = JSON.parse(rawDaily);
+            if (
+              parsedDaily &&
+              parsedDaily.dateKey === dateKey &&
+              (parsedDaily.amTheme === 'suncoast' || parsedDaily.amTheme === 'light')
+            ) {
+              amTheme = parsedDaily.amTheme;
+            }
+          }
+          if (!amTheme) {
+            amTheme = Math.random() < 0.5 ? 'suncoast' : 'light';
+            localStorage.setItem(
+              'optics-study-daily-theme-v2',
+              JSON.stringify({ dateKey: dateKey, amTheme: amTheme })
+            );
+          }
+          var pmTheme = amTheme === 'suncoast' ? 'light' : 'suncoast';
           var theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
+            slotId === 'am'
+              ? amTheme
+              : slotId === 'nap'
+                ? 'suncoast-dark'
+                : slotId === 'pm'
+                  ? pmTheme
+                  : 'dark';
+
+          var rawManual = localStorage.getItem('optics-study-theme-v2');
+          if (rawManual && rawManual.charAt(0) === '{') {
+            var parsedManual = JSON.parse(rawManual);
+            if (
+              parsedManual &&
+              parsedManual.mode === 'manual' &&
+              parsedManual.slotKey === slotKey &&
+              (parsedManual.theme === 'suncoast' ||
+                parsedManual.theme === 'suncoast-dark' ||
+                parsedManual.theme === 'light' ||
+                parsedManual.theme === 'dark')
+            ) {
+              theme = parsedManual.theme;
+            }
+          }
+
           document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            var colors = {
+              suncoast: '#FFF6E6',
+              'suncoast-dark': '#141629',
+              light: '#ECE4D2',
+              dark: '#141311',
+            };
+            meta.setAttribute('content', colors[theme] || '#FFF6E6');
+          }
         } catch (e) {}
       })();
     </script>
-    <script type="module" crossorigin src="./assets/index-CEvoHzu1.js"></script>
+    <script type="module" crossorigin src="./assets/index-DXgreq94.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/react-vendor-CI6SGl1L.js">
     <link rel="modulepreload" crossorigin href="./assets/katex-vendor-io5NZ0Ct.js">
     <link rel="modulepreload" crossorigin href="./assets/pdfjs-vendor-CtC9ZYfK.js">
     <link rel="stylesheet" crossorigin href="./assets/katex-vendor-DxB02YXk.css">
-    <link rel="stylesheet" crossorigin href="./assets/index-1E_xVqE9.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-C-GYvfvv.css">
   </head>
   <body>
     <div id="root"></div>

@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'optics-study-shell-v2';
-const RUNTIME_CACHE = 'optics-study-runtime-v2';
+const SHELL_CACHE = 'optics-study-shell-v3';
+const RUNTIME_CACHE = 'optics-study-runtime-v3';
 const BASE = self.registration.scope;
 
 self.addEventListener('install', (event) => {
@@ -10,9 +10,14 @@ self.addEventListener('install', (event) => {
         cache
           .addAll([BASE, BASE + 'index.html', BASE + 'manifest.webmanifest', BASE + 'favicon.svg'])
           .catch(() => undefined),
-      )
-      .then(() => self.skipWaiting()),
+      ),
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {
