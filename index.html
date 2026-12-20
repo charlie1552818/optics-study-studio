@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ECE4D2" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1B1A17" />
+    <title>光学衍射证明刷题与溯源工作台 — Optics Study Studio</title>
+    <meta
+      name="description"
+      content="围绕双缝与多缝衍射报告 A1、A2、A3 全部命题引理证明拆解、待测实验诊断与 120 份教材文献原书切片溯源的交互式刷题网站。"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('optics-study-theme-v1');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
