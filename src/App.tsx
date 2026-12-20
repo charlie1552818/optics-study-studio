@@ -287,6 +287,34 @@ export function App() {
 
       <ProvenanceDrawer target={drawerTarget} onClose={() => setDrawerTarget(null)} />
 
+      {/* Mobile Bottom Navigation Bar (< 860px) */}
+      <nav className="mobile-bottom-nav" aria-label="移动端底部主导航">
+        <button
+          type="button"
+          className={view === 'mockbank' ? 'mobile-nav-btn mobile-nav-btn--active' : 'mobile-nav-btn'}
+          onClick={() => switchView('mockbank')}
+        >
+          <BookOpenCheck size={18} />
+          <span>在线刷题</span>
+        </button>
+        <button
+          type="button"
+          className={view === 'proofmap' ? 'mobile-nav-btn mobile-nav-btn--active' : 'mobile-nav-btn'}
+          onClick={() => switchView('proofmap')}
+        >
+          <GitBranch size={18} />
+          <span>证明链</span>
+        </button>
+        <button
+          type="button"
+          className={view === 'library' ? 'mobile-nav-btn mobile-nav-btn--active' : 'mobile-nav-btn'}
+          onClick={() => switchView('library')}
+        >
+          <Library size={18} />
+          <span>原书库</span>
+        </button>
+      </nav>
+
       {/* Ctrl+K Quick Jump Modal */}
       {quickOpen && (
         <div className="modal-scrim" onClick={() => setQuickOpen(false)} role="dialog" aria-modal="true">
