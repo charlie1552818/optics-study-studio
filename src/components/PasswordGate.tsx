@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Eye, EyeOff, KeyRound, Lock, Moon, ShieldCheck, Sun } from 'lucide-react';
-import type { ThemeMode } from '../utils/storage';
+import { CloudMoon, Eye, EyeOff, KeyRound, Lock, Moon, ShieldCheck, Sun, Waves } from 'lucide-react';
+import { THEME_META, type ThemeMode } from '../utils/themeSchedule';
 import { unlockVault } from '../utils/cryptoVault';
 
 interface PasswordGateProps {
@@ -44,28 +44,40 @@ export function PasswordGate({ theme, onToggleTheme, onUnlocked }: PasswordGateP
   return (
     <div className="gate-shell">
       <div className="gate-topbar">
-        <div className="brand-link">
-          <span className="brand-stamp" aria-hidden="true">
-            OS
+        <div className="brand">
+          <span className="brand__mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
+              <path d="M2 12h4M18 12h4" stroke="currentColor" strokeWidth="2" />
+              <rect x="7" y="4" width="2.4" height="5.5" fill="currentColor" />
+              <rect x="7" y="14.5" width="2.4" height="5.5" fill="currentColor" />
+              <path
+                d="M11 12c1.6-5.5 3.1-5.5 4.4 0 1.2 4.5 2.1 4.5 2.6 0"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
           </span>
-          <span className="brand-copy">
-            <span className="brand-title">光学衍射证明与刷题工作台</span>
-            <span className="brand-sub">Optics Study Studio</span>
-          </span>
+          <span className="brand__name">光学刷题工作台</span>
         </div>
 
         <button
           type="button"
-          className="icon-btn"
-          aria-label={theme === 'dark' ? '切换浅色纸面模式' : '切换深色炭纸模式'}
-          title={theme === 'dark' ? '切换浅色模式' : '切换深色模式'}
+          className="theme-cycle-btn"
+          aria-label={`当前主题：${THEME_META[theme].label}，点击切换四套主题`}
+          title={`当前主题：${THEME_META[theme].label} · 点击循环切换四套主题`}
           onClick={onToggleTheme}
         >
-          {theme === 'dark' ? (
+          {theme === 'suncoast' ? (
+            <Waves size={16} aria-hidden="true" />
+          ) : theme === 'suncoast-dark' ? (
+            <CloudMoon size={16} aria-hidden="true" />
+          ) : theme === 'light' ? (
             <Sun size={16} aria-hidden="true" />
           ) : (
             <Moon size={16} aria-hidden="true" />
           )}
+          <span className="theme-cycle-btn__label">{THEME_META[theme].short}</span>
         </button>
       </div>
 

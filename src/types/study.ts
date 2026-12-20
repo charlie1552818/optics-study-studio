@@ -90,6 +90,7 @@ export interface PaperSubmission {
   id: string;
   paperId: number;
   paperTitle: string;
+  round?: number;
   ts: number;
   objectiveCorrect: number;
   objectiveTotal: number;
@@ -110,7 +111,14 @@ export interface PracticeState {
   srsNextDue: Record<string, number>;
   srsStreak: Record<string, number>;
   attemptHistory: Record<string, AttemptRecord[]>;
+  paperRounds: Record<number, number>;
   paperSubmissions: PaperSubmission[];
+  lastResume?: {
+    paperId: number;
+    paperTitle: string;
+    questionIdx: number;
+    updatedAt: number;
+  };
 }
 
 export interface DrawerTarget {

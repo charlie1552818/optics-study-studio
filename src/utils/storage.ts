@@ -1,31 +1,6 @@
 import type { PracticeState } from '../types/study';
 
-export type ThemeMode = 'light' | 'dark';
-
-const THEME_KEY = 'optics-study-theme-v1';
 const PRACTICE_KEY = 'optics-study-practice-v1';
-
-export function loadTheme(): ThemeMode {
-  try {
-    const saved = window.localStorage.getItem(THEME_KEY);
-    if (saved === 'light' || saved === 'dark') return saved;
-  } catch {
-    // ignore
-  }
-  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
-    return 'dark';
-  }
-  return 'light';
-}
-
-export function saveTheme(theme: ThemeMode): void {
-  try {
-    window.localStorage.setItem(THEME_KEY, theme);
-  } catch {
-    // ignore
-  }
-  document.documentElement.setAttribute('data-theme', theme);
-}
 
 export function createEmptyPracticeState(): PracticeState {
   return {
@@ -39,6 +14,7 @@ export function createEmptyPracticeState(): PracticeState {
     srsNextDue: {},
     srsStreak: {},
     attemptHistory: {},
+    paperRounds: {},
     paperSubmissions: [],
   };
 }
@@ -51,6 +27,8 @@ export function loadPracticeState(): PracticeState {
     return {
       ...createEmptyPracticeState(),
       ...parsed,
+      paperRounds: parsed.paperRounds ?? {},
+      paperSubmissions: parsed.paperSubmissions ?? [],
     };
   } catch {
     return createEmptyPracticeState();
@@ -78,7 +56,7 @@ export function computeNextSrsDue(
     return { nextDue: now + DAY, nextStreak: Math.max(1, prevStreak) };
   }
   const nextStreak = prevStreak + 1;
-  const intervals = [2, 5, 12, 24, 45];
+  const intervals = [1, 3, 7, 15, 30];
   const days = intervals[Math.min(nextStreak - 1, intervals.length - 1)];
   return { nextDue: now + days * DAY, nextStreak };
 }
