@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'optics-study-shell-v14';
-const RUNTIME_CACHE = 'optics-study-runtime-v14';
+const SHELL_CACHE = 'optics-study-shell-v15';
+const RUNTIME_CACHE = 'optics-study-runtime-v15';
 const BASE = self.registration.scope;
 
 self.addEventListener('install', (event) => {
