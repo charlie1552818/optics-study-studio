@@ -73,7 +73,7 @@ const NAV_ITEMS: Array<{
     id: 'proofmap',
     label: '证明链导览',
     shortLabel: '证明链',
-    title: '按远场主极大、菲涅尔缺级劈裂与有限光圈反演的逻辑依赖逐层跳转刷题与原文定位',
+    title: '按远场主极大、菲涅尔缺级劈裂与光圈反演的逻辑依赖逐层跳转刷题与原文定位',
     icon: GitBranch,
   },
   {

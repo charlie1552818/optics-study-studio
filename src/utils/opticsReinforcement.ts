@@ -77,7 +77,7 @@ export const EXAM_100_PRESET_META: Array<{
   {
     id: 'fresnel_aperture',
     label: '菲涅耳与光圈反演重心卷',
-    desc: '按核心难点分布，将约三分之二题量集中在菲涅耳区缺级极大消失、有限光圈反演与光学标定实验设计',
+    desc: '按核心难点分布，将约三分之二题量集中在菲涅耳区缺级极大消失、光圈反演与光学标定实验设计',
   },
   {
     id: 'weak_unseen',
@@ -736,7 +736,7 @@ export function buildAiTutorPrompt(
   shuffledNote?: string,
 ): string {
   const parts: string[] = [
-    '我正在系统学习双缝与多缝衍射中的远场主极大求解、菲涅耳区缺级劈裂与有限光圈反演专题，请逐行讲透下面这道题的推导前提、关键技巧、易错点以及对应的光学教材定理：',
+    '我正在系统学习双缝与多缝衍射中的远场主极大求解、菲涅耳区缺级劈裂与光圈反演专题，请逐行讲透下面这道题的推导前提、关键技巧、易错点以及对应的光学教材定理：',
     '',
     `题目信息：${q.id} · ${q.title} · ${q.type} · ${q.moduleTag} · ${q.proofNode}`,
     `题干：\n${q.stemMarkdown.trim()}`,

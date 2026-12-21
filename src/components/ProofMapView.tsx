@@ -21,10 +21,10 @@ export function ProofMapView({
       <section className="panel proofmap-hero">
         <div className="proofmap-hero__head">
           <GitBranch size={18} />
-          <h1>全稿命题、引理证明链与待测诊断导览</h1>
+          <h1>光学衍射推导链与实验检验导览</h1>
         </div>
         <p className="proofmap-hero__desc">
-          按远场主极大、菲涅尔缺级劈裂、有限光圈反演、系统辨识与光学标定实验的逻辑依赖逐层拆解。点击任意题目编号即可直接跳转至对应步骤刷题，点击页码按钮可直接打开参考原页。
+          按远场主极大、菲涅尔缺级劈裂、光圈反演、系统辨识与光学标定实验的逻辑依赖逐层拆解。点击任意题目编号即可直接跳转至对应步骤刷题，点击页码按钮可直接打开参考原页。
         </p>
       </section>
 
