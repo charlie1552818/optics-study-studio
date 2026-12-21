@@ -569,11 +569,11 @@
       "paperId": 1,
       "num": 1,
       "type": "单选题",
-      "title": "双缝与扫描光圈标称参数与菲涅尔数数量级",
+      "title": "双缝与扫描光圈出厂参数与菲涅尔数数量级",
       "moduleTag": "实验装置",
       "proofNode": "主报告 · 实验仪器",
       "difficulty": "基础",
-      "stemMarkdown": "实验中采用波长 $\\lambda = 650\\,\\mathrm{nm}$ 的红色半导体激光器照射标称缝宽 $a = 0.10\\,\\mathrm{mm}$、缝距 $d = 0.50\\,\\mathrm{mm}$ 的固定双缝，接收面距离为 $D = 1.00\\,\\mathrm{m}$。计算单缝菲涅尔数 $F_a = a^2 / (\\lambda D)$ 与双缝阵列菲涅尔数 $F_d = d^2 / (\\lambda D)$，下列哪一组数值最接近真实物理状态？",
+      "stemMarkdown": "实验中采用波长 $\\lambda = 650\\,\\mathrm{nm}$ 的红色半导体激光器照射出厂标注缝宽 $a = 0.10\\,\\mathrm{mm}$、缝距 $d = 0.50\\,\\mathrm{mm}$ 的固定双缝，接收面距离为 $D = 1.00\\,\\mathrm{m}$。计算单缝菲涅尔数 $F_a = a^2 / (\\lambda D)$ 与双缝阵列菲涅尔数 $F_d = d^2 / (\\lambda D)$，下列哪一组数值最接近真实物理状态？",
       "options": [
         {
           "key": "A",
@@ -606,7 +606,7 @@
           "totalPages": 78,
           "y0": 0.097,
           "y1": 0.515,
-          "whyRelevant": "列出 PASCO OS-8441/OS-8442 标称参数与六档光圈宽度",
+          "whyRelevant": "列出 PASCO OS-8441/OS-8442 出厂参数与六档光圈宽度",
           "quote": "1. 固定双缝：PASCO OS-8441 扫描器[1] 光圈轮内置六档光圈，产品手册第3 页 明确注明其近似宽度为𝑤= 0.1、0.2、0.3、0.5、1.0、1.5 mm 且未逐档独立 标定，位置分辨0.01 mm、行程155 mm，配高中低三档灵敏度，100 Hz 采样； 双缝设计缝宽𝑎= 0.10 mm、缝距𝑑= 0.50 mm、缝屏距𝐷= 100 cm；"
         },
         {
@@ -1122,7 +1122,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. $\\operatorname{sinc}(\\eta\\phi/2) = 0$ 要求 $\\frac{\\eta\\phi}{2} = m\\pi$ 且 $m \\neq 0$，即 $\\phi = \\frac{2m\\pi}{\\eta}$。\n2. 理想干涉主极大位于 $\\phi_k^* = 2k\\pi$。当 $\\phi_k^* = \\frac{2m\\pi}{\\eta}$ 即 $k = m/\\eta = m(d/a)$ 时，多缝干涉主极大恰好落在单缝零点上，光强归零形成缺级。\n3. 实测固定双缝标称 $d/a = 5$，实测拟合 $\\eta = 0.20414$、$1/\\eta = 4.899$，因此 $k = 5$ 处于第一缺级近旁而不是严格重合，这决定了缺级两侧两弱峰天生不对称。",
+      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. $\\operatorname{sinc}(\\eta\\phi/2) = 0$ 要求 $\\frac{\\eta\\phi}{2} = m\\pi$ 且 $m \\neq 0$，即 $\\phi = \\frac{2m\\pi}{\\eta}$。\n2. 理想干涉主极大位于 $\\phi_k^* = 2k\\pi$。当 $\\phi_k^* = \\frac{2m\\pi}{\\eta}$ 即 $k = m/\\eta = m(d/a)$ 时，多缝干涉主极大恰好落在单缝零点上，光强归零形成缺级。\n3. 固定双缝出厂标注 $d/a = 5$，实测拟合 $\\eta = 0.20414$、$1/\\eta = 4.899$，因此 $k = 5$ 处于第一缺级近旁而不是严格重合，这决定了缺级两侧两弱峰天生不对称。",
       "provenance": [
         {
           "docId": "report-main-78p",
@@ -1961,7 +1961,7 @@
         },
         {
           "key": "D",
-          "text": "无需测定 $\\Delta x$，直接用厂方标称值 $d = 0.50\\,\\mathrm{mm}$ 代入即可消除全部系统误差"
+          "text": "无需测定 $\\Delta x$，直接用厂方标注值 $d = 0.50\\,\\mathrm{mm}$ 代入即可消除全部系统误差"
         }
       ],
       "answerKeys": [
@@ -5230,9 +5230,9 @@
       "type": "单选题",
       "title": "A3 实验中探测到 $w = 1.5\\,\\mathrm{mm}$ 档有效光圈 $w_{\\mathrm{eff}} = 1.449\\,\\mathrm{mm}$ 的计量启示",
       "moduleTag": "A3 实验分析",
-      "proofNode": "光圈标称误差",
+      "proofNode": "光圈标注误差",
       "difficulty": "基础",
-      "stemMarkdown": "PASCO OS-8441 手册第 3 页明确写明光圈轮六档宽度 $0.1$ 至 $1.5\\,\\mathrm{mm}$ 仅是近似标称值。全波形反演在 $w = 1.5\\,\\mathrm{mm}$ 反相区测出有效光圈 $w_{\\mathrm{eff}} = 1.449\\,\\mathrm{mm}$，与标称差约 $-3.4\\%$。为什么在 $w = 1.5\\,\\mathrm{mm}$ 反相区对 $w_{\\mathrm{eff}}$ 的灵敏度反而远高于 $w = 0.1\\,\\mathrm{mm}$ 窄光圈？",
+      "stemMarkdown": "PASCO OS-8441 手册第 3 页明确写明光圈轮六档宽度 $0.1$ 至 $1.5\\,\\mathrm{mm}$ 仅是近似标注值。全波形反演在 $w = 1.5\\,\\mathrm{mm}$ 反相区测出有效光圈 $w_{\\mathrm{eff}} = 1.449\\,\\mathrm{mm}$，与标注值差约 $-3.4\\%$。为什么在 $w = 1.5\\,\\mathrm{mm}$ 反相区对 $w_{\\mathrm{eff}}$ 的灵敏度反而远高于 $w = 0.1\\,\\mathrm{mm}$ 窄光圈？",
       "options": [
         {
           "key": "A",
@@ -5730,7 +5730,7 @@
       "moduleTag": "计量不确定度",
       "proofNode": "GUM JCGM 100",
       "difficulty": "基础",
-      "stemMarkdown": "在扫描双缝测量中，缝距由基本干涉关系 $d = \\frac{\\lambda D}{\\Delta x}$ 反演得到，其中实测位移刻度比例因子记为 $s_{\\text{码}}$，即真实位移与编码器读数之比。假设激光波长 $\\lambda$、缝屏距 $D$、编码器刻度 $s_{\\text{码}}$ 以及波形重复拟合 $\\Delta x_{\\text{复}}$ 四个误差源相互独立。请根据 BIPM GUM (JCGM 100) 一阶不确定度传播律，推导相对合成标准不确定度平方公式：\n$$\\left(\\frac{u_c(d)}{d}\\right)^2 = \\left(\\frac{u(\\lambda)}{\\lambda}\\right)^2 + \\left(\\frac{u(D)}{D}\\right)^2 + \\left(\\frac{u(s_{\\text{码}})}{s_{\\text{码}}}\\right)^2 + \\left(\\frac{u_{\\text{复}}(\\Delta x)}{\\Delta x}\\right)^2$$\n并说明为何采用矩形分布把标称半宽 $\\pm\\Delta$ 折算为标准不确定度 $u = \\Delta/\\sqrt{3}$。",
+      "stemMarkdown": "在扫描双缝测量中，缝距由基本干涉关系 $d = \\frac{\\lambda D}{\\Delta x}$ 反演得到，其中实测位移刻度比例因子记为 $s_{\\text{码}}$，即真实位移与编码器读数之比。假设激光波长 $\\lambda$、缝屏距 $D$、编码器刻度 $s_{\\text{码}}$ 以及波形重复拟合 $\\Delta x_{\\text{复}}$ 四个误差源相互独立。请根据 BIPM GUM (JCGM 100) 一阶不确定度传播律，推导相对合成标准不确定度平方公式：\n$$\\left(\\frac{u_c(d)}{d}\\right)^2 = \\left(\\frac{u(\\lambda)}{\\lambda}\\right)^2 + \\left(\\frac{u(D)}{D}\\right)^2 + \\left(\\frac{u(s_{\\text{码}})}{s_{\\text{码}}}\\right)^2 + \\left(\\frac{u_{\\text{复}}(\\Delta x)}{\\Delta x}\\right)^2$$\n并说明为何采用矩形分布把出厂公差半宽 $\\pm\\Delta$ 折算为标准不确定度 $u = \\Delta/\\sqrt{3}$。",
       "options": [],
       "answerKeys": [],
       "answerMarkdown": "**标准推导与答案：**\n1. 对乘除关系 $d = \\frac{\\lambda D}{s_{\\text{码}}\\,\\Delta x_{\\text{读}}}$ 取自然对数再全微分：\n$$\\frac{\\mathrm{d}d}{d} = \\frac{\\mathrm{d}\\lambda}{\\lambda} + \\frac{\\mathrm{d}D}{D} - \\frac{\\mathrm{d}s_{\\text{码}}}{s_{\\text{码}}} - \\frac{\\mathrm{d}\\Delta x_{\\text{读}}}{\\Delta x_{\\text{读}}}$$\n2. 各独立分量的灵敏度系数平方均为 $1$，按 GUM 方差传播律直接叠加相对方差：\n$$\\left(\\frac{u_c(d)}{d}\\right)^2 = \\left(\\frac{u(\\lambda)}{\\lambda}\\right)^2 + \\left(\\frac{u(D)}{D}\\right)^2 + \\left(\\frac{u(s_{\\text{码}})}{s_{\\text{码}}}\\right)^2 + \\left(\\frac{u_{\\text{复}}(\\Delta x)}{\\Delta x}\\right)^2$$\n3. **Type B 矩形分布换算**：若手册仅给出最大允许误差半宽 $\\pm\\Delta$，如激光波长 $\\pm 10\\,\\mathrm{nm}$而无进一步分布信息，按最大熵原则假定真值均匀落于 $[-\\Delta, +\\Delta]$，其方差为 $\\frac{1}{2\\Delta}\\int_{-\\Delta}^{\\Delta} x^2\\,\\mathrm{d}x = \\frac{\\Delta^2}{3}$，故标准不确定度为 $u = \\Delta / \\sqrt{3}$。\n4. 取包含因子 $k_p = 2$，对应约 $95\\%$ 置信水平即得扩展不确定度 $U = 2 u_c(d)$，这就是报告中 $d = 0.496 \\pm 0.011\\,\\mathrm{mm}$ 的严格计量来源。",
@@ -5782,7 +5782,7 @@
       "moduleTag": "计量批判",
       "proofNode": "|En| 判据陷阱",
       "difficulty": "进阶",
-      "stemMarkdown": "计量学常用归一化误差 $E_n = \\frac{|d_{\\text{测}} - d_{\\text{标}}|}{\\sqrt{U_{\\text{测}}^2 + U_{\\text{标}}^2}} \\le 1$ 来检验实测值与标称值是否相容。当前结果 $d = 0.4961 \\pm 0.011\\,\\mathrm{mm}$ 与出厂标称 $0.500 \\pm 0.010\\,\\mathrm{mm}$ 的 $|E_n| \\approx 0.26 \\le 1$。为什么不能仅凭 $|E_n| = 0.26$ 就沾沾自喜地认为所有仪器偏差都已彻底验证？",
+      "stemMarkdown": "计量学常用归一化误差 $E_n = \\frac{|d_{\\text{测}} - d_{\\text{标}}|}{\\sqrt{U_{\\text{测}}^2 + U_{\\text{标}}^2}} \\le 1$ 来检验实测值与标注值是否相容。当前结果 $d = 0.4961 \\pm 0.011\\,\\mathrm{mm}$ 与出厂标注 $0.500 \\pm 0.010\\,\\mathrm{mm}$ 的 $|E_n| \\approx 0.26 \\le 1$。为什么不能仅凭 $|E_n| = 0.26$ 就沾沾自喜地认为所有仪器偏差都已彻底验证？",
       "options": [
         {
           "key": "A",
@@ -5804,7 +5804,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. $E_n$ 检验只能回答“在现有粗糙尺子下是否尚未发现显著矛盾”，分母越胖、检验越钝！\n2. 反演均值 $0.4961\\,\\mathrm{mm}$ 相比标称 $0.500\\,\\mathrm{mm}$ 偏小 $-3.9\\,\\mu\\mathrm{m}$，该偏移量恰好等价于激光真实波长比标称 $650\\,\\mathrm{nm}$ 偏大 $+5.1\\,\\mathrm{nm}$，完全落在未标定 $\\pm 10\\,\\mathrm{nm}$ 容差内。只有把波长定标到 $0.5\\,\\mathrm{nm}$ 并把 $u_c(d)$ 压到 $1.67\\,\\mu\\mathrm{m}$，检验才具备微米级真分辨力！",
+      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. $E_n$ 检验只能回答“在现有粗糙尺子下是否尚未发现显著矛盾”，分母越胖、检验越钝！\n2. 反演均值 $0.4961\\,\\mathrm{mm}$ 相比标注值 $0.500\\,\\mathrm{mm}$ 偏小 $-3.9\\,\\mu\\mathrm{m}$，该偏移量恰好等价于激光真实波长比标注值 $650\\,\\mathrm{nm}$ 偏大 $+5.1\\,\\mathrm{nm}$，完全落在未标定 $\\pm 10\\,\\mathrm{nm}$ 容差内。只有把波长定标到 $0.5\\,\\mathrm{nm}$ 并把 $u_c(d)$ 压到 $1.67\\,\\mu\\mathrm{m}$，检验才具备微米级真分辨力！",
       "provenance": [
         {
           "docId": "report-supp-app",
@@ -6825,7 +6825,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**定量核算：**\n1. 波长半宽 $10\\,\\mathrm{nm}$ 按矩形分布得相对不确定度 $\\frac{10/\\sqrt{3}}{650} \\approx 0.888\\%$，平方为 $7.89 \\times 10^{-5}$。\n2. 乘以 $d = 500\\,\\mu\\mathrm{m}$ 单独就贡献 $4.44\\,\\mu\\mathrm{m}$ 标准不确定度，占总方差 $(5.46\\,\\mu\\mathrm{m})^2 = 29.8\\,\\mu\\mathrm{m}^2$ 中的 $19.7\\,\\mu\\mathrm{m}^2 \\approx 65.3\\%$！\n3. 甚至当前反演值相比标称 $0.500\\,\\mathrm{mm}$ 偏小 $-3.9\\,\\mu\\mathrm{m}$，恰好等价于激光真实中心波长偏红 $+5.1\\,\\mathrm{nm}$ 即 $\\lambda_{\\text{真}} \\approx 655.1\\,\\mathrm{nm}$！\n4. **诊断结论**：当前反演精度已被激光波长与导轨标尺这两项 B 类系统标定完全锁死，继续多扫 100 次普通重复数据几乎无法降低 $u_c(d)$，必须优先标定波长与位移标尺！",
+      "answerMarkdown": "**答案：A**\n\n**定量核算：**\n1. 波长半宽 $10\\,\\mathrm{nm}$ 按矩形分布得相对不确定度 $\\frac{10/\\sqrt{3}}{650} \\approx 0.888\\%$，平方为 $7.89 \\times 10^{-5}$。\n2. 乘以 $d = 500\\,\\mu\\mathrm{m}$ 单独就贡献 $4.44\\,\\mu\\mathrm{m}$ 标准不确定度，占总方差 $(5.46\\,\\mu\\mathrm{m})^2 = 29.8\\,\\mu\\mathrm{m}^2$ 中的 $19.7\\,\\mu\\mathrm{m}^2 \\approx 65.3\\%$！\n3. 甚至当前反演值相比标注值 $0.500\\,\\mathrm{mm}$ 偏小 $-3.9\\,\\mu\\mathrm{m}$，恰好等价于激光真实中心波长偏红 $+5.1\\,\\mathrm{nm}$ 即 $\\lambda_{\\text{真}} \\approx 655.1\\,\\mathrm{nm}$！\n4. **诊断结论**：当前反演精度已被激光波长与导轨标尺这两项 B 类系统标定完全锁死，继续多扫 100 次普通重复数据几乎无法降低 $u_c(d)$，必须优先标定波长与位移标尺！",
       "provenance": [
         {
           "docId": "report-supp-app",
@@ -7115,7 +7115,7 @@
       "stemMarkdown": "当前通过固定距离 $D = 1.00\\,\\mathrm{m}$ 的 150 条暗纹拟合得到 $\\hat{\\tau} = 0.2335$，与平行光几何值 $\\tau_0 = 0.1923$ 相差 $5.1\\sigma$。若仅凭单距离数据，该差异既可能来自波前曲率 $R \\approx 4.7\\text{–}5.9\\,\\mathrm{m}$，也可能掺杂了未知的 $d$ 或 $\\lambda$ 误差。请写出 $\\tau$ 作为自变量 $1/D$ 的线性函数，证明在 $D = 50, 75, 100\\,\\mathrm{cm}$ 多距离扫描下，通过线性回归的“斜率与截距之比”如何精确消去未知的 $d$ 与 $\\lambda$，独立测出波前曲率半径 $R$！",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**标准推导与答案：**\n1. 将双尺度菲涅尔偏移公式 $\\tau(D) = \\frac{d^2}{2\\lambda D}\\left(1 + \\frac{D}{R}\\right)$ 展开为 $1/D$ 的严格线性函数：\n$$\\tau\\!\\left(\\frac{1}{D}\\right) = \\underbrace{\\frac{d^2}{2\\lambda}}_{\\text{斜率 } k_\\tau}\\cdot\\frac{1}{D} + \\underbrace{\\frac{d^2}{2\\lambda R}}_{\\text{截距 } b_\\tau}$$\n2. 在 $D = 50, 75, 100\\,\\mathrm{cm}$ 三个或更多距离处分别由暗纹三项分解测出 $\\hat{\\tau}(D_i)$，对 $(\\frac{1}{D_i}, \\hat{\\tau}_i)$ 作加权线性回归，得到斜率 $\\hat{k}_\\tau$ 与截距 $\\hat{b}_\\tau$。\n3. 计算**斜率与截距之比**：\n$$\\frac{\\hat{k}_\\tau}{\\hat{b}_\\tau} = \\frac{d^2 / (2\\lambda)}{d^2 / (2\\lambda R)} = R$$\n4. **核心优势**：公共因子 $\\frac{d^2}{2\\lambda}$ 在分子分母中彻底约去！无论激光波长 $\\lambda$ 存在多大未知容差、无论缝距 $d$ 存在何种标称偏差，斜截比都只取决于真实波前曲率半径 $R$。\n5. **判别意义**：若实测截距 $\\hat{b}_\\tau$ 显著大于零且 $\\hat{k}_\\tau / \\hat{b}_\\tau$ 稳定落在 $4.7\\text{–}5.9\\,\\mathrm{m}$，就彻底坐实了 $5.1\\sigma$ 偏差的物理来源是发散球面波前；反之若截距为零，则说明偏差源自其他未建模效应！",
+      "answerMarkdown": "**标准推导与答案：**\n1. 将双尺度菲涅尔偏移公式 $\\tau(D) = \\frac{d^2}{2\\lambda D}\\left(1 + \\frac{D}{R}\\right)$ 展开为 $1/D$ 的严格线性函数：\n$$\\tau\\!\\left(\\frac{1}{D}\\right) = \\underbrace{\\frac{d^2}{2\\lambda}}_{\\text{斜率 } k_\\tau}\\cdot\\frac{1}{D} + \\underbrace{\\frac{d^2}{2\\lambda R}}_{\\text{截距 } b_\\tau}$$\n2. 在 $D = 50, 75, 100\\,\\mathrm{cm}$ 三个或更多距离处分别由暗纹三项分解测出 $\\hat{\\tau}(D_i)$，对 $(\\frac{1}{D_i}, \\hat{\\tau}_i)$ 作加权线性回归，得到斜率 $\\hat{k}_\\tau$ 与截距 $\\hat{b}_\\tau$。\n3. 计算**斜率与截距之比**：\n$$\\frac{\\hat{k}_\\tau}{\\hat{b}_\\tau} = \\frac{d^2 / (2\\lambda)}{d^2 / (2\\lambda R)} = R$$\n4. **核心优势**：公共因子 $\\frac{d^2}{2\\lambda}$ 在分子分母中彻底约去！无论激光波长 $\\lambda$ 存在多大未知容差、无论缝距 $d$ 存在何种出厂偏差，斜截比都只取决于真实波前曲率半径 $R$。\n5. **判别意义**：若实测截距 $\\hat{b}_\\tau$ 显著大于零且 $\\hat{k}_\\tau / \\hat{b}_\\tau$ 稳定落在 $4.7\\text{–}5.9\\,\\mathrm{m}$，就彻底坐实了 $5.1\\sigma$ 偏差的物理来源是发散球面波前；反之若截距为零，则说明偏差源自其他未建模效应！",
       "provenance": [
         {
           "docId": "report-supp-app",
@@ -7231,7 +7231,7 @@
         },
         {
           "key": "B",
-          "text": "在报告中直接删去 OS-8442 说明书的引用，不再提及标称值"
+          "text": "在报告中直接删去 OS-8442 说明书的引用，不再提及标注值"
         },
         {
           "key": "C",
@@ -7434,7 +7434,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 控制变量原则：换另一片标称缝距更小的狭缝盘时，实际加工出的比值 $\\eta = a/d$ 几乎不可能与原双缝 $0.20414$ 严格一致，导致缺级跨度 $s_0$ 同时发生变化，难以干净剥离 $\\tau$ 的单一因果贡献。\n2. 透镜方案甲与变 $D$ 扫描牢牢锁住同一片物理狭缝，只动单个自变量 $R$ 或 $D$，实验因果解释力最强。",
+      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 控制变量原则：换另一片标注缝距更小的狭缝盘时，实际加工出的比值 $\\eta = a/d$ 几乎不可能与原双缝 $0.20414$ 严格一致，导致缺级跨度 $s_0$ 同时发生变化，难以干净剥离 $\\tau$ 的单一因果贡献。\n2. 透镜方案甲与变 $D$ 扫描牢牢锁住同一片物理狭缝，只动单个自变量 $R$ 或 $D$，实验因果解释力最强。",
       "provenance": [
         {
           "docId": "report-supp-app",

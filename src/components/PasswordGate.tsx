@@ -46,16 +46,18 @@ export function PasswordGate({ theme, onToggleTheme, onUnlocked }: PasswordGateP
       <div className="gate-topbar">
         <div className="brand">
           <span className="brand__mark" aria-hidden="true">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-              <path d="M2 12h4M18 12h4" stroke="currentColor" strokeWidth="2" />
-              <rect x="7" y="4" width="2.4" height="5.5" fill="currentColor" />
-              <rect x="7" y="14.5" width="2.4" height="5.5" fill="currentColor" />
-              <path
-                d="M11 12c1.6-5.5 3.1-5.5 4.4 0 1.2 4.5 2.1 4.5 2.6 0"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
+            <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+              <rect x="2" y="2" width="60" height="60" stroke="currentColor" strokeWidth="4.5" />
+              <rect x="10.5" y="10.25" width="4.5" height="9" fill="currentColor" />
+              <rect x="10.5" y="26.5" width="4.5" height="11" fill="currentColor" />
+              <rect x="10.5" y="44.75" width="4.5" height="9" fill="currentColor" />
+              <path d="M 19 16 A 7 7 0 0 1 19 29.5" stroke="currentColor" strokeWidth="4" strokeLinecap="square" />
+              <path d="M 27 12 A 14.5 14.5 0 0 1 27 34.5" stroke="currentColor" strokeWidth="4" strokeLinecap="square" />
+              <path d="M 19 34.5 A 7 7 0 0 1 19 48" stroke="currentColor" strokeWidth="4" strokeLinecap="square" />
+              <path d="M 27 29.5 A 14.5 14.5 0 0 1 27 52" stroke="currentColor" strokeWidth="4" strokeLinecap="square" />
+              <rect x="43.25" y="12" width="9.5" height="8" stroke="currentColor" strokeWidth="4" />
+              <rect x="38.5" y="26" width="16" height="12" fill="currentColor" />
+              <rect x="43.25" y="44" width="9.5" height="8" stroke="currentColor" strokeWidth="4" />
             </svg>
           </span>
           <span className="brand__name">光学刷题工作台</span>

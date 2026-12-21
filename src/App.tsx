@@ -28,12 +28,32 @@ import {
   type EffectiveThemeResult,
   type ThemeMode,
 } from './utils/themeSchedule';
+import { loadExamDate, saveExamDate } from './utils/examPlanStore';
+import {
+  applySrsOutcome,
+  isSrsDue,
+  loadSrsState,
+  saveSrsState,
+  type SrsStateMap,
+} from './utils/srsStore';
+import { expandSearchQuery, scoreSmartText } from './utils/smartSearch';
+import { isWeChatBrowser } from './utils/wechat';
+import {
+  buildNotesMarkdown,
+  downloadTextFile,
+  loadStoredReinforcementMap,
+  parseUnifiedBackup,
+  saveStoredReinforcementMap,
+  serializeUnifiedBackup,
+} from './utils/opticsReinforcement';
+import { ExamCountdownPopover } from './components/ExamCountdownWidget';
 import { LibraryView } from './components/LibraryView';
 import { MockExamBank, type BankTab } from './components/MockExamBank';
 import { PasswordGate } from './components/PasswordGate';
 import { ProofMapView } from './components/ProofMapView';
 import { ProvenanceDrawer } from './components/ProvenanceDrawer';
-import { ProgressRing, SkeletonCards, ToastNotice } from './components/UiPrimitives';
+import { SkeletonCards, ToastNotice } from './components/UiPrimitives';
+import { WeChatNoticeBanner } from './components/WeChatNoticeBanner';
 
 const NAV_ITEMS: Array<{
   id: AppView;
@@ -46,7 +66,7 @@ const NAV_ITEMS: Array<{
     id: 'mockbank',
     label: '在线刷题',
     shortLabel: '刷题',
-    title: '9 套卷 119 道证明与诊断题，支持单题翻页、答题卡、乱序重刷与原书切片溯源',
+    title: '9 套卷 119 道证明与诊断题，支持单题翻页、答题卡、100 分组卷、三遍强化与原书切片溯源',
     icon: BookOpenCheck,
   },
   {
@@ -65,32 +85,71 @@ const NAV_ITEMS: Array<{
   },
 ];
 
-function readInitialView(): AppView {
-  if (typeof window === 'undefined') return 'mockbank';
-  const v = new URLSearchParams(window.location.search).get('view');
-  if (v === 'proofmap' || v === 'library' || v === 'mockbank') return v;
-  return 'mockbank';
+function readInitialParams(): { view: AppView; tab?: BankTab } {
+  if (typeof window === 'undefined') return { view: 'mockbank' };
+  const params = new URLSearchParams(window.location.search);
+  const v = params.get('view');
+  const view: AppView =
+    v === 'proofmap' || v === 'library' || v === 'mockbank' ? v : 'mockbank';
+  const t = params.get('tab');
+  const tab: BankTab | undefined =
+    t === 'paper' ||
+    t === 'core' ||
+    t === 'exam100' ||
+    t === 'custom' ||
+    t === 'srs' ||
+    t === 'wrong' ||
+    t === 'bookmark' ||
+    t === 'browse'
+      ? t
+      : undefined;
+  return { view, tab };
 }
 
 type PaletteItem =
-  | { kind: 'question'; id: string; title: string; meta: string }
-  | { kind: 'paper'; id: number; title: string; meta: string }
-  | { kind: 'doc'; id: string; title: string; meta: string };
+  | { kind: 'question'; id: string; title: string; meta: string; score: number }
+  | { kind: 'paper'; id: number; title: string; meta: string; score: number }
+  | { kind: 'doc'; id: string; title: string; meta: string; score: number };
+
+function OpticsBrandMark() {
+  return (
+    <span className="brand__mark" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 64 64" fill="none">
+        <rect x="2" y="2" width="60" height="60" stroke="currentColor" strokeWidth="4.5" />
+        <rect x="10.5" y="10.25" width="4.5" height="9" fill="currentColor" />
+        <rect x="10.5" y="26.5" width="4.5" height="11" fill="currentColor" />
+        <rect x="10.5" y="44.75" width="4.5" height="9" fill="currentColor" />
+        <path d="M 19 16 A 7 7 0 0 1 19 29.5" stroke="currentColor" strokeWidth="4" strokeLinecap="square" />
+        <path d="M 27 12 A 14.5 14.5 0 0 1 27 34.5" stroke="currentColor" strokeWidth="4" strokeLinecap="square" />
+        <path d="M 19 34.5 A 7 7 0 0 1 19 48" stroke="currentColor" strokeWidth="4" strokeLinecap="square" />
+        <path d="M 27 29.5 A 14.5 14.5 0 0 1 27 52" stroke="currentColor" strokeWidth="4" strokeLinecap="square" />
+        <rect x="43.25" y="12" width="9.5" height="8" stroke="currentColor" strokeWidth="4" />
+        <rect x="38.5" y="26" width="16" height="12" fill="currentColor" />
+        <rect x="43.25" y="44" width="9.5" height="8" stroke="currentColor" strokeWidth="4" />
+      </svg>
+    </span>
+  );
+}
 
 export function App() {
+  const initial = useMemo(() => readInitialParams(), []);
   const [themeState, setThemeState] = useState<EffectiveThemeResult>(() => loadEffectiveTheme());
   const theme: ThemeMode = themeState.theme;
   const [authReady, setAuthReady] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
-  const [view, setView] = useState<AppView>(() => readInitialView());
+  const [view, setView] = useState<AppView>(initial.view);
   const [dataset, setDataset] = useState<StudyDataset | null>(null);
   const [dataError, setDataError] = useState<string | null>(null);
   const [practice, setPractice] = useState<PracticeState>(() => loadPracticeState());
+  const [srsState, setSrsState] = useState<SrsStateMap>(() => loadSrsState());
+  const [examDate, setExamDate] = useState<string>(() => loadExamDate());
+  const [wechatDismissed, setWechatDismissed] = useState<boolean>(() => !isWeChatBrowser());
+  const [reinfReloadNonce, setReinfReloadNonce] = useState(0);
   const [drawerTarget, setDrawerTarget] = useState<DrawerTarget | null>(null);
   const [jumpQuestionId, setJumpQuestionId] = useState<string | null>(null);
-  const [seedBankTab, setSeedBankTab] = useState<BankTab | undefined>(undefined);
+  const [seedBankTab, setSeedBankTab] = useState<BankTab | undefined>(initial.tab);
   const [seedPaperId, setSeedPaperId] = useState<number | undefined>(undefined);
-  const [seedJumpNonce, setSeedJumpNonce] = useState(0);
+  const [seedJumpNonce, setSeedJumpNonce] = useState(initial.tab ? 1 : 0);
   const [mobileQuizFocus, setMobileQuizFocus] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [quickOpen, setQuickOpen] = useState(false);
@@ -106,7 +165,6 @@ export function App() {
     window.setTimeout(() => setGlobalToast((cur) => (cur === msg ? null : cur)), ms);
   }, []);
 
-  // Sync data-theme + meta theme-color across all 4 themes
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     const metaTheme = document.querySelector('meta[name="theme-color"]');
@@ -115,7 +173,6 @@ export function App() {
     }
   }, [theme]);
 
-  // Automatic Beijing-time (UTC+8) 4-theme schedule watcher
   useEffect(() => {
     const syncByBeijingClock = () => {
       const next = loadEffectiveTheme();
@@ -128,7 +185,7 @@ export function App() {
             window.requestAnimationFrame(() => root.classList.remove('theme-switching'));
           });
           flashToast(
-            `北京时间 ${next.scheduled.timeLabel}（${next.scheduled.slotLabel}），已自动切换至：${THEME_META[next.theme].label}`,
+            `北京时间 ${next.scheduled.timeLabel} · ${next.scheduled.slotLabel}，已自动切换至：${THEME_META[next.theme].label}`,
             3000,
           );
           return next;
@@ -171,7 +228,6 @@ export function App() {
     });
   }, [themeState.theme, flashToast]);
 
-  // Prompt-type SW update listener
   useEffect(() => {
     const onSwUpdate = (e: Event) => {
       const worker = (e as CustomEvent<{ worker?: ServiceWorker }>).detail?.worker ?? null;
@@ -181,7 +237,6 @@ export function App() {
     return () => window.removeEventListener('optics-sw-update', onSwUpdate);
   }, []);
 
-  // Scroll state for topbar elevation
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 4);
     onScroll();
@@ -189,7 +244,6 @@ export function App() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Restore vault session
   useEffect(() => {
     let active = true;
     tryRestoreVaultSession()
@@ -215,7 +269,6 @@ export function App() {
     };
   }, []);
 
-  // Load question bank JSON after unlock
   useEffect(() => {
     if (!unlocked) return;
     let active = true;
@@ -235,7 +288,6 @@ export function App() {
     };
   }, [unlocked]);
 
-  // Global keyboard shortcuts: Ctrl/Cmd+K, ?
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -301,6 +353,128 @@ export function App() {
     });
   }, []);
 
+  const handleApplySrsOutcome = useCallback((questionId: string, isCorrect: boolean) => {
+    setSrsState((prev) => {
+      const next = applySrsOutcome(prev, questionId, isCorrect);
+      saveSrsState(next);
+      return next;
+    });
+  }, []);
+
+  const handleChangeExamDate = useCallback((nextDate: string) => {
+    setExamDate(nextDate);
+    saveExamDate(nextDate);
+  }, []);
+
+  const handleExportUnifiedBackup = useCallback(() => {
+    const json = serializeUnifiedBackup({
+      practice,
+      srsState,
+      examDate,
+      reinforcement: loadStoredReinforcementMap(),
+    });
+    downloadTextFile(
+      `optics-study-backup-${new Date().toISOString().slice(0, 10)}.json`,
+      json,
+      'application/json;charset=utf-8',
+    );
+    flashToast('已导出完整进度备份 JSON，含刷题记录、SRS 周期、倒计时与强化队列');
+  }, [practice, srsState, examDate, flashToast]);
+
+  const handleImportUnifiedBackup = useCallback(
+    (rawText: string): { ok: boolean; message: string } => {
+      const parsed = parseUnifiedBackup(rawText);
+      if (!parsed.ok) return { ok: false, message: parsed.message };
+      if (parsed.practice) {
+        setPractice((prev) => {
+          const merged: PracticeState = {
+            ...prev,
+            ...parsed.practice,
+            paperRounds: parsed.practice?.paperRounds ?? prev.paperRounds,
+            paperSubmissions: parsed.practice?.paperSubmissions ?? prev.paperSubmissions,
+          };
+          savePracticeState(merged);
+          return merged;
+        });
+      }
+      if (parsed.srsState) {
+        setSrsState(parsed.srsState);
+        saveSrsState(parsed.srsState);
+      }
+      if (parsed.examDate !== undefined) {
+        setExamDate(parsed.examDate);
+        saveExamDate(parsed.examDate);
+      }
+      if (parsed.reinforcement) {
+        saveStoredReinforcementMap(parsed.reinforcement);
+        setReinfReloadNonce((n) => n + 1);
+      }
+      return { ok: true, message: parsed.message };
+    },
+    [],
+  );
+
+  const handleExportNotesMd = useCallback(() => {
+    if (!dataset) {
+      flashToast('题库尚未加载完成，请稍后重试');
+      return;
+    }
+    const notedCount = dataset.questions.filter(
+      (q) =>
+        (practice.selfDrafts[q.id] || practice.selfNotes[q.id] || '').trim().length > 0 ||
+        Boolean(practice.bookmarkedKeys[q.id]),
+    ).length;
+    if (notedCount === 0) {
+      flashToast('当前还没有推导草稿笔记或收藏题目');
+      return;
+    }
+    const md = buildNotesMarkdown(dataset.questions, practice, dataset.papers);
+    downloadTextFile(`optics-study-notes-${new Date().toISOString().slice(0, 10)}.md`, md);
+    flashToast(`已导出 ${notedCount} 道题的个人笔记与收藏 Markdown`);
+  }, [dataset, practice, flashToast]);
+
+  const handlePrintNotes = useCallback(() => {
+    if (!dataset) {
+      flashToast('题库尚未加载完成，请稍后重试');
+      return;
+    }
+    const noted = dataset.questions.filter(
+      (q) =>
+        (practice.selfDrafts[q.id] || practice.selfNotes[q.id] || '').trim().length > 0 ||
+        Boolean(practice.bookmarkedKeys[q.id]),
+    );
+    if (noted.length === 0) {
+      flashToast('当前还没有可打印的个人笔记或收藏题目');
+      return;
+    }
+    const win = window.open('', '_blank');
+    if (!win) {
+      flashToast('浏览器拦截了打印窗口，可改用「导出笔记 MD」');
+      return;
+    }
+    const escapeHtml = (s: string) =>
+      s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const bodyHtml = noted
+      .map((q, idx) => {
+        const note = (practice.selfDrafts[q.id] || practice.selfNotes[q.id] || '').trim();
+        return `<section style="margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid #ddd;">
+          <h3 style="margin:0 0 6px;font-size:15px;">${idx + 1}. [${escapeHtml(q.id)}] ${escapeHtml(q.title)}</h3>
+          <div style="font-size:13px;color:#333;white-space:pre-wrap;margin-bottom:6px;">${escapeHtml(q.stemMarkdown)}</div>
+          ${note ? `<div style="background:#f8f5ee;padding:8px 10px;border-left:3px solid #1c1b18;font-size:13px;white-space:pre-wrap;"><strong>我的笔记：</strong>\n${escapeHtml(note)}</div>` : ''}
+        </section>`;
+      })
+      .join('');
+    win.document.write(`<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>光学刷题笔记打印稿</title></head>
+      <body style="font-family:system-ui,-apple-system,sans-serif;max-width:780px;margin:24px auto;padding:0 16px;color:#111;">
+        <h1 style="font-size:20px;margin-bottom:4px;">光学衍射刷题笔记与收藏汇总</h1>
+        <p style="font-size:12px;color:#666;margin-top:0;">打印日期：${new Date().toISOString().slice(0, 10)} · 共 ${noted.length} 题</p>
+        ${bodyHtml}
+      </body></html>`);
+    win.document.close();
+    win.focus();
+    window.setTimeout(() => win.print(), 200);
+  }, [dataset, practice, flashToast]);
+
   const handleJumpQuestion = useCallback(
     (qid: string) => {
       switchView('mockbank');
@@ -325,12 +499,17 @@ export function App() {
     [switchView],
   );
 
-  // Live topbar progress metrics
+  // Live topbar progress, SRS due count, and weakest track stats
   const topbarStats = useMemo(() => {
     const total = dataset?.summary.totalQuestions ?? 119;
     let done = 0;
     let dueSrs = 0;
     const nowTs = Date.now();
+    let weakTracksCount = 0;
+    let weakestTrackLabel = 'Paper 01 · 基础引理';
+    let weakestPaperId = dataset?.papers[0]?.id ?? 1;
+    let remainingSetsCount = dataset?.papers.length ?? 9;
+
     if (dataset) {
       for (const q of dataset.questions) {
         if (
@@ -340,79 +519,127 @@ export function App() {
         ) {
           done += 1;
         }
-        const due = practice.srsNextDue[q.id];
-        if (due !== undefined && due <= nowTs) dueSrs += 1;
+        if (isSrsDue(srsState[q.id], nowTs)) {
+          dueSrs += 1;
+        }
+      }
+
+      let lowestRatio = 2;
+      let remSets = 0;
+      const trackStats = new Map<string, { done: number; total: number; firstPaperId: number }>();
+      for (const p of dataset.papers) {
+        const pDone = p.questionIds.filter(
+          (id) =>
+            Boolean(practice.doneKeys[id]) ||
+            Boolean(practice.submittedKeys[id]) ||
+            Boolean(practice.selfRatings[id]),
+        ).length;
+        if (pDone < p.questionCount) remSets += 1;
+        const prev = trackStats.get(p.track) ?? { done: 0, total: 0, firstPaperId: p.id };
+        prev.done += pDone;
+        prev.total += p.questionCount;
+        trackStats.set(p.track, prev);
+      }
+      remainingSetsCount = remSets;
+      for (const [track, st] of trackStats.entries()) {
+        const ratio = st.total > 0 ? st.done / st.total : 1;
+        if (ratio < 0.8) weakTracksCount += 1;
+        if (ratio < lowestRatio) {
+          lowestRatio = ratio;
+          weakestTrackLabel = track;
+          weakestPaperId = st.firstPaperId;
+        }
       }
     }
+
     const latestAcc =
       practice.paperSubmissions.length > 0
-        ? practice.paperSubmissions[practice.paperSubmissions.length - 1].accuracyPct
-        : null;
-    return { total, done, dueSrs, latestAcc };
-  }, [dataset, practice]);
+        ? `${practice.paperSubmissions[practice.paperSubmissions.length - 1].accuracyPct}%`
+        : '—';
 
-  // Command palette items
+    return {
+      total,
+      done,
+      dueSrs,
+      latestAcc,
+      weakTracksCount,
+      weakestTrackLabel,
+      weakestPaperId,
+      remainingSetsCount,
+    };
+  }, [dataset, practice, srsState]);
+
+  const paletteExpanded = useMemo(() => expandSearchQuery(quickQuery), [quickQuery]);
+
   const paletteItems = useMemo<PaletteItem[]>(() => {
-    const kw = quickQuery.trim().toLowerCase();
+    const hasQuery = paletteExpanded.terms.length > 0;
     const out: PaletteItem[] = [];
     if (dataset) {
       dataset.papers
-        .filter(
-          (p) =>
-            !kw ||
-            p.code.toLowerCase().includes(kw) ||
-            p.title.toLowerCase().includes(kw) ||
-            p.track.toLowerCase().includes(kw),
-        )
-        .slice(0, kw ? 4 : 3)
-        .forEach((p) => {
+        .map((p) => ({
+          p,
+          score: hasQuery
+            ? scoreSmartText(`${p.code} ${p.title} ${p.subtitle} ${p.track}`, paletteExpanded)
+            : 3,
+        }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score || a.p.id - b.p.id)
+        .slice(0, hasQuery ? 4 : 3)
+        .forEach(({ p, score }) => {
           out.push({
             kind: 'paper',
             id: p.id,
             title: `${p.code} · ${p.title}`,
             meta: `专题套卷 · ${p.track} · ${p.questionCount} 题`,
+            score,
           });
         });
 
       dataset.questions
-        .filter(
-          (q) =>
-            !kw ||
-            q.id.toLowerCase().includes(kw) ||
-            q.title.toLowerCase().includes(kw) ||
-            q.moduleTag.toLowerCase().includes(kw) ||
-            q.proofNode.toLowerCase().includes(kw),
-        )
-        .slice(0, kw ? 7 : 4)
-        .forEach((q) => {
+        .map((q) => ({
+          q,
+          score: hasQuery
+            ? scoreSmartText(
+                `${q.id} ${q.title} ${q.moduleTag} ${q.proofNode} ${q.stemMarkdown}`,
+                paletteExpanded,
+              )
+            : 3,
+        }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .slice(0, hasQuery ? 7 : 4)
+        .forEach(({ q, score }) => {
           out.push({
             kind: 'question',
             id: q.id,
             title: `${q.id} · ${q.title}`,
             meta: `${q.type} · ${q.moduleTag} · ${q.proofNode}`,
+            score,
           });
         });
     }
 
-    PDF_CATALOG.filter(
-      (d) =>
-        !kw ||
-        d.shortTitle.toLowerCase().includes(kw) ||
-        d.title.toLowerCase().includes(kw) ||
-        d.authorOrMeta.toLowerCase().includes(kw),
-    )
-      .slice(0, kw ? 6 : 3)
-      .forEach((d) => {
+    PDF_CATALOG.map((d) => ({
+      d,
+      score: hasQuery
+        ? scoreSmartText(`${d.shortTitle} ${d.title} ${d.authorOrMeta} ${d.subGroup}`, paletteExpanded)
+        : 3,
+    }))
+      .filter((x) => x.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, hasQuery ? 6 : 3)
+      .forEach(({ d, score }) => {
         out.push({
           kind: 'doc',
           id: d.id,
           title: d.shortTitle,
           meta: `加密原书 PDF · ${d.subGroup} · ${d.pages} 页`,
+          score,
         });
       });
 
     return out;
-  }, [quickQuery, dataset]);
+  }, [paletteExpanded, dataset]);
 
   useEffect(() => {
     setQuickActiveIdx(0);
@@ -481,8 +708,8 @@ export function App() {
   const sch = themeState.scheduled;
   const themeTooltip = `当前：${THEME_META[theme].label} · ${
     themeState.isManual
-      ? `手动切换中（北京时间 ${sch.timeLabel}）`
-      : `按北京时间 ${sch.timeLabel} 自动生效（${sch.slotLabel}）`
+      ? `手动切换中，北京时间 ${sch.timeLabel}`
+      : `按北京时间 ${sch.timeLabel} 自动生效，${sch.slotLabel}`
   } · 点击切换至「${THEME_META[nextTheme].short}」`;
 
   return (
@@ -503,19 +730,7 @@ export function App() {
               switchView('mockbank');
             }}
           >
-            <span className="brand__mark" aria-hidden="true">
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
-                <path d="M2 12h4M18 12h4" stroke="currentColor" strokeWidth="2" />
-                <rect x="7" y="4" width="2.4" height="5.5" fill="currentColor" />
-                <rect x="7" y="14.5" width="2.4" height="5.5" fill="currentColor" />
-                <path
-                  d="M11 12c1.6-5.5 3.1-5.5 4.4 0 1.2 4.5 2.1 4.5 2.6 0"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </span>
+            <OpticsBrandMark />
             <span className="brand__name">光学刷题工作台</span>
           </a>
 
@@ -548,8 +763,8 @@ export function App() {
               type="button"
               className="topbar-search-btn"
               onClick={() => setQuickOpen(true)}
-              aria-label="打开全局快搜与直达（快捷键 Ctrl+K）"
-              title="打开全局快搜与直达（Ctrl/⌘ K）"
+              aria-label="打开全局快搜与直达，快捷键 Ctrl+K"
+              title="打开全局快搜与直达，支持中英文同义词与缩写"
             >
               <Search size={15} aria-hidden="true" />
               <span className="topbar-search-btn__label">搜索</span>
@@ -561,36 +776,35 @@ export function App() {
                 type="button"
                 className="srs-due-pill num"
                 onClick={handleJumpToSrs}
-                title="点击前往今日待复习错题"
+                title="点击前往今日到期复习错题"
               >
                 今日待复习 {topbarStats.dueSrs} 题
               </button>
             )}
 
-            <button
-              type="button"
-              className="progress-widget"
-              onClick={() => switchView('mockbank')}
-              title={`已练习 ${topbarStats.done}/${topbarStats.total} 题`}
-            >
-              <ProgressRing value={topbarStats.done} max={topbarStats.total} size={20} />
-              <span className="progress-widget__text num">
-                {topbarStats.done}/{topbarStats.total}
-              </span>
-              {topbarStats.latestAcc !== null && (
-                <>
-                  <span className="progress-widget__sep">·</span>
-                  <span className="progress-widget__acc num">{topbarStats.latestAcc}%</span>
-                </>
-              )}
-            </button>
+            <ExamCountdownPopover
+              doneCount={topbarStats.done}
+              totalQuestions={topbarStats.total}
+              latestRoundAcc={topbarStats.latestAcc}
+              examDate={examDate}
+              onChangeExamDate={handleChangeExamDate}
+              weakTracksCount={topbarStats.weakTracksCount}
+              weakestTrackLabel={topbarStats.weakestTrackLabel}
+              remainingSetsCount={topbarStats.remainingSetsCount}
+              dueSrsCount={topbarStats.dueSrs}
+              onJumpToWeakest={() => handleJumpToPaper(topbarStats.weakestPaperId)}
+              onJumpToProofMap={() => switchView('proofmap')}
+              onExportNotesMd={handleExportNotesMd}
+              onPrintNotes={handlePrintNotes}
+              onExportBackup={handleExportUnifiedBackup}
+            />
 
             <button
               type="button"
               className="icon-btn topbar-help-btn"
               onClick={() => setShortcutsOpen(true)}
-              aria-label="键盘快捷键速查（按 ?）"
-              title="键盘快捷键速查（?）"
+              aria-label="键盘快捷键速查"
+              title="键盘快捷键速查"
             >
               <Keyboard size={16} aria-hidden="true" />
             </button>
@@ -627,6 +841,12 @@ export function App() {
         </div>
       </header>
 
+      <WeChatNoticeBanner
+        visible={!wechatDismissed}
+        onDismiss={() => setWechatDismissed(true)}
+        onExportBackup={handleExportUnifiedBackup}
+      />
+
       <main id="main-workspace" className="workspace">
         <div
           id={`panel-${view}`}
@@ -648,7 +868,12 @@ export function App() {
             <MockExamBank
               dataset={dataset}
               practice={practice}
+              srsState={srsState}
               onChangePractice={handleChangePractice}
+              onApplySrsOutcome={handleApplySrsOutcome}
+              onExportUnifiedBackup={handleExportUnifiedBackup}
+              onImportUnifiedBackup={handleImportUnifiedBackup}
+              reinfReloadNonce={reinfReloadNonce}
               onOpenDrawer={setDrawerTarget}
               jumpQuestionId={jumpQuestionId}
               onClearJump={() => setJumpQuestionId(null)}
@@ -672,7 +897,6 @@ export function App() {
         </div>
       </main>
 
-      {/* Mobile Bottom Navigation Bar */}
       <nav className="mobile-bottom-nav" role="tablist" aria-label="移动端主导航">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
@@ -696,7 +920,7 @@ export function App() {
 
       <ProvenanceDrawer target={drawerTarget} onClose={() => setDrawerTarget(null)} />
 
-      {/* Ctrl+K Command Palette Modal (matching DS Exam Studio) */}
+      {/* Ctrl+K Command Palette Modal with Smart Optics Synonym Search */}
       {quickOpen && (
         <div
           className="modal-backdrop"
@@ -714,7 +938,7 @@ export function App() {
                 ref={quickInputRef}
                 type="search"
                 className="palette-modal__input"
-                placeholder="搜题号、定理名、A1/A2/A3 专题或 120 份原书 PDF，例如：分支点、拉盖尔、刀口、Steck…"
+                placeholder="搜题号、定理名、A1/A2/A3、缩写或 120 份原书 PDF，例如：sinc、刀口、舒尔补、Steck…"
                 value={quickQuery}
                 onChange={(e) => setQuickQuery(e.target.value)}
               />
@@ -732,6 +956,17 @@ export function App() {
                 ESC
               </button>
             </div>
+
+            {paletteExpanded.expandedAliases.length > 0 && (
+              <div className="smart-alias-hint" style={{ margin: '8px 14px 4px' }}>
+                <span>已自动扩展同义词与缩写：</span>
+                {paletteExpanded.expandedAliases.slice(0, 4).map((al) => (
+                  <span key={al} className="badge badge--accent badge--xs">
+                    {al}
+                  </span>
+                ))}
+              </div>
+            )}
 
             <div className="palette-modal__list" role="listbox" aria-label="快捷跳转结果">
               {paletteItems.length === 0 ? (
@@ -805,7 +1040,7 @@ export function App() {
             <div className="shortcuts-modal__body">
               {(
                 [
-                  ['Ctrl / ⌘ + K', '打开全局快搜与直达面板，直达题目、套卷或 120 份原书 PDF'],
+                  ['Ctrl / ⌘ + K', '打开全局快搜与直达面板，支持中英文同义词、拼音缩写与 120 份原书 PDF'],
                   ['?', '打开或关闭键盘快捷键速查弹窗'],
                   ['A – D 或 1 – 4', '单题刷题模式下快速选择当前题选项'],
                   ['← / →', '切换上一题或下一题'],

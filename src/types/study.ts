@@ -80,6 +80,7 @@ export type SelfRating = 'mastered' | 'fuzzy' | 'missed';
 
 export interface AttemptRecord {
   ts: number;
+  round?: number;
   mode: 'instant' | 'exam';
   selected?: string[];
   isCorrect?: boolean;
@@ -92,10 +93,12 @@ export interface PaperSubmission {
   paperTitle: string;
   round?: number;
   ts: number;
+  totalQuestions?: number;
   objectiveCorrect: number;
   objectiveTotal: number;
   openMastered: number;
   openRated: number;
+  openTotal?: number;
   accuracyPct: number;
   wrongQuestionIds: string[];
 }
