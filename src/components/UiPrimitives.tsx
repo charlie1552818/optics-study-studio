@@ -361,7 +361,7 @@ export function PaperCombobox({
               ref={inputRef}
               type="search"
               className="combobox__input"
-              placeholder="搜索套卷编号、方向 A1/A2/A3 或证明主题…"
+              placeholder="搜索套卷编号、光学专题或推导主题…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />

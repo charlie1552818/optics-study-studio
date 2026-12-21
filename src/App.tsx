@@ -73,7 +73,7 @@ const NAV_ITEMS: Array<{
     id: 'proofmap',
     label: '证明链导览',
     shortLabel: '证明链',
-    title: '按 A1、A2、A3 命题引理依赖关系逐层跳转刷题与原文定位',
+    title: '按远场主极大、菲涅尔缺级劈裂与有限光圈反演的逻辑依赖逐层跳转刷题与原文定位',
     icon: GitBranch,
   },
   {
@@ -938,7 +938,7 @@ export function App() {
                 ref={quickInputRef}
                 type="search"
                 className="palette-modal__input"
-                placeholder="搜题号、定理名、A1/A2/A3、缩写或 120 份原书 PDF，例如：sinc、刀口、舒尔补、Steck…"
+                placeholder="搜题号、定理名、关键词或 120 份原书 PDF，例如：sinc、刀口、舒尔补、Steck…"
                 value={quickQuery}
                 onChange={(e) => setQuickQuery(e.target.value)}
               />

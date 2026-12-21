@@ -71,13 +71,13 @@ export const EXAM_100_PRESET_META: Array<{
 }> = [
   {
     id: 'balanced',
-    label: 'A1/A2/A3 均衡全真卷',
-    desc: '按 9 套专题卷均匀抽题，完整覆盖远场主极大、菲涅耳缺级劈裂与有限孔径模糊学习',
+    label: '全专题均衡全真卷',
+    desc: '按 9 套专题卷均匀抽题，完整覆盖远场主极大、菲涅耳缺级劈裂与有限孔径反演',
   },
   {
     id: 'fresnel_aperture',
-    label: 'A2 菲涅耳与 A3 光圈重心卷',
-    desc: '按核心难点分布，将约三分之二题量集中在菲涅耳劈裂、有限光圈反演与待测实验诊断',
+    label: '菲涅耳劈裂与光圈反演重心卷',
+    desc: '按核心难点分布，将约三分之二题量集中在菲涅耳劈裂、有限光圈反演与光学标定实验设计',
   },
   {
     id: 'weak_unseen',
@@ -736,7 +736,7 @@ export function buildAiTutorPrompt(
   shuffledNote?: string,
 ): string {
   const parts: string[] = [
-    '我正在系统学习双缝与多缝衍射报告的 A1 远场主极大、A2 菲涅耳区缺级劈裂与 A3 有限光圈反演专题，请逐行讲透下面这道题的推导前提、关键技巧、易错点以及对应的光学教材定理：',
+    '我正在系统学习双缝与多缝衍射中的远场主极大求解、菲涅耳区缺级劈裂与有限光圈反演专题，请逐行讲透下面这道题的推导前提、关键技巧、易错点以及对应的光学教材定理：',
     '',
     `题目信息：${q.id} · ${q.title} · ${q.type} · ${q.moduleTag} · ${q.proofNode}`,
     `题干：\n${q.stemMarkdown.trim()}`,
