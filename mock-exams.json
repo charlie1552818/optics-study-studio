@@ -713,11 +713,11 @@
       "paperId": 1,
       "num": 3,
       "type": "单选题",
-      "title": "复指数增量模长上界的证明",
+      "title": "证明不等式 $|\\mathrm{e}^{\\mathrm{j}u} - 1| \\le |u|$",
       "moduleTag": "复分析基础",
-      "proofNode": "复指数增量不等式",
+      "proofNode": "不等式证明",
       "difficulty": "基础",
-      "stemMarkdown": "设 $\\mathrm{j}$ 为虚数单位，对任意实数 $u \\in \\mathbb{R}$，复指数增量满足不等式 $|\\mathrm{e}^{\\mathrm{j}u} - 1| \\le |u|$。利用复平面弦长或半角公式，下列哪一项是最直接的恒等变形与放缩过程？",
+      "stemMarkdown": "设 $\\mathrm{j}$ 为虚数单位，对任意实数 $u \\in \\mathbb{R}$，证明 $|\\mathrm{e}^{\\mathrm{j}u} - 1| \\le |u|$。下列哪一项恒等变形与放缩过程正确？",
       "options": [
         {
           "key": "A",
@@ -850,7 +850,7 @@
       "stemMarkdown": "设单缝宽为 $a$、入射光波长为 $\\lambda$、波数 $k = 2\\pi/\\lambda$，缝中心到观测点 $(D, x)$ 的距离为 $r_0 = \\sqrt{D^2 + x^2} \\ge D$。在单缝夫琅禾费近似中保留线性相位 $-\\frac{k x z}{r_0}$ 并忽略二次相位 $\\Phi_2(z) = \\frac{k z^2}{2 r_0} = \\frac{\\pi z^2}{\\lambda r_0}$。记单缝复振幅按缝宽取平均后的值为 $U = \\frac{1}{a}\\int_{-a/2}^{a/2}\\exp\\!\\left(-\\mathrm{j}\\frac{kxz}{r_0} + \\mathrm{j}\\Phi_2(z)\\right)\\mathrm{d}z$，对应夫琅禾费近似值为 $U_0 = \\frac{1}{a}\\int_{-a/2}^{a/2}\\exp\\!\\left(-\\mathrm{j}\\frac{kxz}{r_0}\\right)\\mathrm{d}z$。请写出完整的三步放缩链，证明振幅误差上界为\n$$|U - U_0| \\le \\frac{\\pi a^2}{12 \\lambda D}$$\n并说明系数 $\\frac{1}{12}$ 与最大二次相位上界 $\\frac{\\pi a^2}{4\\lambda D}$ 之间相差 $3$ 倍的数学原因。",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**标准推导与答案：**\n1. 写出复振幅之差，记 $u_0(z) = \\exp(-\\mathrm{j} k x z / r_0)$，其模长为 $1$：\n   $$U - U_0 = \\frac{1}{a}\\int_{-a/2}^{a/2} u_0(z)\\left(\\mathrm{e}^{\\mathrm{j}\\Phi_2(z)} - 1\\right)\\mathrm{d}z$$\n2. 依次应用复值积分三角不等式与复指数增量不等式 $|\\mathrm{e}^{\\mathrm{j}\\Phi_2} - 1| \\le |\\Phi_2|$：\n   $$|U - U_0| \\le \\frac{1}{a}\\int_{-a/2}^{a/2} \\left|\\mathrm{e}^{\\mathrm{j}\\Phi_2(z)} - 1\\right|\\mathrm{d}z \\le \\frac{1}{a}\\int_{-a/2}^{a/2} \\frac{\\pi z^2}{\\lambda r_0}\\,\\mathrm{d}z$$\n3. 直接计算偶函数幂积分并利用 $r_0 = \\sqrt{D^2+x^2} \\ge D$：\n   $$\\frac{1}{a}\\cdot\\frac{\\pi}{\\lambda r_0}\\cdot\\left[\\frac{z^3}{3}\\right]_{-a/2}^{a/2} = \\frac{\\pi}{a\\lambda r_0}\\cdot\\frac{a^3}{12} = \\frac{\\pi a^2}{12\\lambda r_0} \\le \\frac{\\pi a^2}{12\\lambda D}$$\n4. 系数差异原因：最大二次相位出现在缝边缘 $|z| = a/2$，值为 $\\Phi_{2,\\max} = \\frac{\\pi (a/2)^2}{\\lambda D} = \\frac{\\pi a^2}{4\\lambda D}$；在全缝区间 $[-a/2, a/2]$ 上对 $z^2$ 取平均时，$\\frac{1}{a}\\int_{-a/2}^{a/2} z^2\\,\\mathrm{d}z = \\frac{1}{3}(a/2)^2$，平均效应带来因子 $\\frac{1}{3}$，因此误差上界收紧至 $\\frac{1}{3}\\Phi_{2,\\max} = \\frac{\\pi a^2}{12\\lambda D}$。",
+      "answerMarkdown": "**标准推导与答案：**\n1. 写出复振幅之差，记 $u_0(z) = \\exp(-\\mathrm{j} k x z / r_0)$，其模长为 $1$：\n   $$U - U_0 = \\frac{1}{a}\\int_{-a/2}^{a/2} u_0(z)\\left(\\mathrm{e}^{\\mathrm{j}\\Phi_2(z)} - 1\\right)\\mathrm{d}z$$\n2. 依次应用复值积分三角不等式与不等式 $|\\mathrm{e}^{\\mathrm{j}\\Phi_2} - 1| \\le |\\Phi_2|$：\n   $$|U - U_0| \\le \\frac{1}{a}\\int_{-a/2}^{a/2} \\left|\\mathrm{e}^{\\mathrm{j}\\Phi_2(z)} - 1\\right|\\mathrm{d}z \\le \\frac{1}{a}\\int_{-a/2}^{a/2} \\frac{\\pi z^2}{\\lambda r_0}\\,\\mathrm{d}z$$\n3. 直接计算偶函数幂积分并利用 $r_0 = \\sqrt{D^2+x^2} \\ge D$：\n   $$\\frac{1}{a}\\cdot\\frac{\\pi}{\\lambda r_0}\\cdot\\left[\\frac{z^3}{3}\\right]_{-a/2}^{a/2} = \\frac{\\pi}{a\\lambda r_0}\\cdot\\frac{a^3}{12} = \\frac{\\pi a^2}{12\\lambda r_0} \\le \\frac{\\pi a^2}{12\\lambda D}$$\n4. 系数差异原因：最大二次相位出现在缝边缘 $|z| = a/2$，值为 $\\Phi_{2,\\max} = \\frac{\\pi (a/2)^2}{\\lambda D} = \\frac{\\pi a^2}{4\\lambda D}$；在全缝区间 $[-a/2, a/2]$ 上对 $z^2$ 取平均时，$\\frac{1}{a}\\int_{-a/2}^{a/2} z^2\\,\\mathrm{d}z = \\frac{1}{3}(a/2)^2$，平均效应带来因子 $\\frac{1}{3}$，因此误差上界收紧至 $\\frac{1}{3}\\Phi_{2,\\max} = \\frac{\\pi a^2}{12\\lambda D}$。",
       "provenance": [
         {
           "docId": "report-main-78p",
@@ -1025,7 +1025,7 @@
       "paperId": 1,
       "num": 8,
       "type": "单选题",
-      "title": "理想 $N$ 缝远场光强因子分解与阵列定理",
+      "title": "理想 $N$ 缝远场光强的因子分解",
       "moduleTag": "远场衍射基础",
       "proofNode": "多缝远场因子分解",
       "difficulty": "基础",
@@ -3971,7 +3971,7 @@
       "type": "单选题",
       "title": "完整卷积光强的双导数消失条件与经典双点分辨判据的关系",
       "moduleTag": "极大消失临界条件",
-      "proofNode": "双导数临界条件",
+      "proofNode": "一二阶导数为零条件",
       "difficulty": "进阶",
       "stemMarkdown": "设以条纹周期为单位坐标 $\\xi$ 下的入射光强为 $I_F(\\xi)$，光圈宽度与条纹间距之比为 $w_0 = w/\\Delta x$。在保留完整衍射光强形式的条件下，对光圈中心位于 $\\xi_2$ 处的平均观测光强\n$$\\mathring{I}(\\xi_2) = \\frac{1}{w_0}\\int_{\\xi_2 - w_0/2}^{\\xi_2 + w_0/2} I_F(\\xi)\\,\\mathrm{d}\\xi$$\n施加单缝零点附近较小极大与相邻极小重合消失的临界条件 $\\mathring{I}'(\\xi_2) = 0$ 与 $\\mathring{I}''(\\xi_2) = 0$，该条件等价于哪一组端点方程，并与哪种经典光学分辨判据具有相同数学形式？",
       "options": [
