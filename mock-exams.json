@@ -776,11 +776,11 @@
       "moduleTag": "远场衍射",
       "proofNode": "泰勒余项",
       "difficulty": "进阶",
-      "stemMarkdown": "设单缝宽为 $a$、缝中心位于 $z = 0$，观测点位于 $(D, x)$，记缝中心到观测点的距离为 $r_0 = \\sqrt{D^2 + x^2}$。对缝内任意点 $z \\in [-a/2, a/2]$，光程写作 $r(z) = \\sqrt{D^2 + (x-z)^2} = r_0 \\sqrt{1 + h}$，其中 $h = \\frac{z^2 - 2xz}{r_0^2}$。在远场相位误差证明中，为何施加前提 $0 < a \\le \\frac{1}{2} D$ 并对 $g(h) = \\sqrt{1+h}$ 作带拉格朗日余项的有限阶泰勒展开？",
+      "stemMarkdown": "设单缝宽为 $a$、缝中心位于 $z = 0$，观测点位于 $(D, x)$，记缝中心到观测点的距离为 $r_0 = \\sqrt{D^2 + x^2}$。对缝内任意点 $z \\in [-a/2, a/2]$，光程写作 $r(z) = \\sqrt{D^2 + (x-z)^2} = r_0 \\sqrt{1 + h}$，其中 $h = \\frac{z^2 - 2xz}{r_0^2}$。为了证明光程近似的绝对误差 $\\left|r(z) - \\left(r_0 - \\frac{xz}{r_0} + \\frac{z^2}{2r_0}\\right)\\right|$ 存在常数倍的 $\\frac{a^3}{r_0^2}$ 上界，为何施加前提 $0 < a \\le \\frac{1}{2} D$ 并对 $g(h) = \\sqrt{1+h}$ 作带拉格朗日余项的二阶泰勒展开？",
       "options": [
         {
           "key": "A",
-          "text": "确保 $h$ 严格远离分支点 $-1$，在 $|h| \\le h_{\\max} < 1$ 上给出 $g^{(3)}(\\theta h)$ 对某个 $\\theta \\in (0, 1)$ 的显式常数上界，得到严格的三阶余项上界"
+          "text": "确保 $h$ 在全体 $x \\in \\mathbb{R}$ 与 $z \\in [-a/2, a/2]$ 上严格大于 $-1$ 且有常数上下界，从而对 $\\theta \\in (0, 1)$ 给出 $g^{(3)}(\\theta h)$ 的显式常数上界，得到严格的三阶余项上界"
         },
         {
           "key": "B",
@@ -792,13 +792,13 @@
         },
         {
           "key": "D",
-          "text": "为了把二次相位项 $z^2/(2r_0)$ 彻底消为零"
+          "text": "为了把光程展开中的二次项 $z^2/(2r_0)$ 消为零"
         }
       ],
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 当 $|z| \\le a/2 \\le D/4$ 且 $|x| \\le r_0$ 时，可给出 $h$ 严格大于 $-1$ 且小于 $1$ 的上下界，从而 $1 + \\theta h$ 严格远离奇点 $0$。\n2. 在该闭区间上 $g^{(3)}(t) = \\frac{3}{8}(1+t)^{-5/2}$ 单调递减，可把三阶拉格朗日余项与 $h^2$ 的其余高阶项全部显式控制为常数倍的 $\\frac{a^3}{r_0^2}$。\n3. 该证明由此避开含糊的 $O(\\cdot)$ 渐近符号，给出显式数值上界 $0.778\\frac{a^3}{r_0^2} < \\frac{a^3}{D^2}$。",
+      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 当 $|z| \\le a/2 \\le D/4$ 且 $|x| \\le r_0$ 时，可给出 $h$ 严格大于 $-1$ 且小于 $1$ 的上下界，从而 $1 + \\theta h$ 严格远离奇点 $0$。\n2. 在该闭区间上 $g^{(3)}(t) = \\frac{3}{8}(1+t)^{-5/2}$ 单调递减，可把三阶拉格朗日余项与 $h^2$ 的其余高阶项全部显式控制为常数倍的 $\\frac{a^3}{r_0^2}$。\n3. 由此避开含糊的 $O(\\cdot)$ 渐近符号，给出显式上界 $\\left|r(z) - \\left(r_0 - \\frac{xz}{r_0} + \\frac{z^2}{2r_0}\\right)\\right| \\le 0.778\\frac{a^3}{r_0^2} < \\frac{a^3}{D^2}$。",
       "provenance": [
         {
           "docId": "report-main-78p",
@@ -1313,33 +1313,33 @@
       "paperId": 1,
       "num": 13,
       "type": "单选题",
-      "title": "相位坐标 $\\phi$ 与参数 $\\varphi$、$\\psi$、$\\eta$ 的定义",
+      "title": "探测光圈与两缝中心投影偏移的相位坐标表达",
       "moduleTag": "实验与菲涅尔数",
       "proofNode": "菲涅尔数",
       "difficulty": "基础",
-      "stemMarkdown": "在双缝衍射与有限宽矩形光圈扫描测量中，设入射光波长为 $\\lambda$、缝宽为 $a$、缝距为 $d$、双缝到接收面的距离为 $D$、入射波前曲率半径为 $R$、矩形探测光圈宽度为 $w$，条纹间距为 $\\Delta x = \\frac{\\lambda D}{d}$，记相位坐标 $\\phi = \\frac{2\\pi(x - x_0)}{\\Delta x}$。下列哪一项准确给出了 $\\varphi$、$\\psi$ 与 $\\eta$ 的物理意义？",
+      "stemMarkdown": "在双缝衍射与矩形光圈扫描测量中，设入射光波长为 $\\lambda$、缝宽为 $a$、缝距为 $d$、双缝到接收面的距离为 $D$、入射球面波曲率半径为 $R$、矩形探测光圈宽度为 $w$，干涉条纹间距为 $\\Delta x = \\frac{\\lambda D}{d}$。将观测位置折合到相位坐标 $\\phi = \\frac{2\\pi(x - x_0)}{\\Delta x}$ 后，探测光圈宽度在 $\\phi$ 坐标下的跨度 $\\varphi$，以及两条单缝几何投影中心 $\\pm\\frac{d}{2}\\left(1 + \\frac{D}{R}\\right)$ 相对原点在 $\\phi$ 坐标下的偏移量 $\\psi$，下列哪一组表达式正确？",
       "options": [
         {
           "key": "A",
-          "text": "$\\varphi = \\frac{2\\pi w}{\\Delta x}$ 为探测光圈宽度折合到相位坐标后的宽度；$\\psi = 2\\pi\\tau = \\frac{\\pi d^2}{\\lambda D}(1 + D/R)$ 为两条单缝衍射中心在接收面上相对中心横向错开所对应的相位偏移，其中 $\\tau$ 为以 $\\Delta x$ 为单位的偏移量；$\\eta = a/d$ 为缝宽与缝距之比"
+          "text": "$\\varphi = \\frac{2\\pi w}{\\Delta x} = \\frac{2\\pi w d}{\\lambda D}$，$\\psi = \\frac{2\\pi}{\\Delta x}\\cdot\\frac{d}{2}\\left(1 + \\frac{D}{R}\\right) = \\frac{\\pi d^2}{\\lambda D}\\left(1 + \\frac{D}{R}\\right)$"
         },
         {
           "key": "B",
-          "text": "$\\varphi$ 为两缝衍射中心横向错开对应的相位偏移；$\\psi$ 为探测光圈相位宽度；$\\eta = d/a$"
+          "text": "$\\varphi = \\frac{2\\pi w \\Delta x}{\\lambda D}$，$\\psi = \\frac{\\pi a^2}{\\lambda D}\\left(1 + \\frac{D}{R}\\right)$"
         },
         {
           "key": "C",
-          "text": "$\\varphi = \\frac{w}{d}$ 为光圈宽度与缝距之比；$\\psi = \\frac{2\\pi a}{\\lambda}$；$\\eta = w/\\Delta x$"
+          "text": "$\\varphi = \\frac{w}{d}$，$\\psi = \\frac{2\\pi d}{\\lambda}\\left(1 + \\frac{R}{D}\\right)$"
         },
         {
           "key": "D",
-          "text": "$\\varphi$ 与 $\\psi$ 均表示单缝衍射因子中的自变量 $\\frac{\\pi a x}{\\lambda D}$"
+          "text": "$\\varphi = \\frac{\\pi w d}{\\lambda D}$，$\\psi = \\frac{2\\pi d^2}{\\lambda D}\\left(1 - \\frac{D}{R}\\right)$"
         }
       ],
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 在相位坐标中，一个干涉周期对应 $2\\pi$，对应空间长度 $\\Delta x = \\lambda D/d$。\n2. 探测光圈宽 $w$ 折合到相位坐标为 $\\varphi = 2\\pi w / \\Delta x = 2\\pi w_0$，其中 $w_0 = w/\\Delta x$，矩形光圈对周期项的平均系数为 $\\operatorname{sinc}(\\varphi/2) = \\operatorname{sinc}(\\pi w_0)$。\n3. 双缝各自单缝衍射中心在屏上相对原点横向错开 $\\pm d/2$，再乘以有限入射波前曲率半径 $R$ 引入的因子 $(1+D/R)$，折合为以条纹间距 $\\Delta x$ 为单位的偏移量 $\\tau = \\frac{d^2}{2\\lambda D}(1+D/R)$，对应相位偏移 $\\psi = 2\\pi\\tau$。",
+      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 在相位坐标 $\\phi = \\frac{2\\pi(x - x_0)}{\\Delta x}$ 中，单位空间位移 $\\Delta x = \\frac{\\lambda D}{d}$ 对应相位变化 $2\\pi$，即空间长度乘以 $\\frac{2\\pi}{\\Delta x} = \\frac{2\\pi d}{\\lambda D}$ 即可折合到 $\\phi$ 坐标。\n2. 将探测光圈宽度 $w$ 乘以 $\\frac{2\\pi}{\\Delta x}$，得到 $\\varphi = \\frac{2\\pi w}{\\Delta x} = \\frac{2\\pi w d}{\\lambda D}$。\n3. 将两条单缝几何投影中心偏移量 $\\frac{d}{2}\\left(1 + \\frac{D}{R}\\right)$ 乘以 $\\frac{2\\pi}{\\Delta x}$，得到 $\\psi = \\frac{\\pi d^2}{\\lambda D}\\left(1 + \\frac{D}{R}\\right)$。",
       "provenance": [
         {
           "docId": "report-main-78p",
@@ -1392,7 +1392,7 @@
       "options": [
         {
           "key": "A",
-          "text": "单缝透射区间有限使远场振幅为全实轴无限次可微的带限整函数，矩形光圈空间平均则将连续入射光强变为至少一阶连续可微的光滑曲线"
+          "text": "单缝透射区间有限使远场振幅在 $\\mathbb{R}$ 上无限次可微且为带限整函数，矩形光圈空间平均则将连续入射光强变为至少一阶连续可微的光滑曲线"
         },
         {
           "key": "B",
@@ -1410,7 +1410,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 紧支集透射函数的傅里叶变换是 Paley-Wiener 带限整函数，在全实轴无限次可微，这是应用拉盖尔不等式与伯恩斯坦不等式的前提。\n2. 连续函数 $I(\\phi)$ 经矩形光圈空间平均后，由微积分基本定理变为至少一阶连续可微，其导数为 $\\bar{I}'(\\phi) = \\frac{1}{\\varphi}[I(\\phi+\\varphi/2) - I(\\phi-\\varphi/2)]$。\n3. 选项 B 混淆了 $|\\operatorname{sinc} u|$ 与 $\\operatorname{sinc}^2 u$，后者在零点处保持光滑；选项 D 忽略单缝衍射项的调制，实际频谱分布于三个有限宽频带。",
+      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 紧支集透射函数的傅里叶变换是 Paley-Wiener 带限整函数，在 $\\mathbb{R}$ 上无限次可微，这是应用拉盖尔不等式与伯恩斯坦不等式的前提。\n2. 连续函数 $I(\\phi)$ 经矩形光圈空间平均后，由微积分基本定理变为至少一阶连续可微，其导数为 $\\bar{I}'(\\phi) = \\frac{1}{\\varphi}[I(\\phi+\\varphi/2) - I(\\phi-\\varphi/2)]$。\n3. 选项 B 混淆了 $|\\operatorname{sinc} u|$ 与 $\\operatorname{sinc}^2 u$，后者在零点处保持光滑；选项 D 忽略单缝衍射项的调制，实际频谱分布于三个有限宽频带。",
       "provenance": [
         {
           "docId": "optics-ref-30-osgood-2007-lecture-notes-ee261",
