@@ -76,8 +76,8 @@ export const EXAM_100_PRESET_META: Array<{
   },
   {
     id: 'fresnel_aperture',
-    label: '菲涅耳劈裂与光圈反演重心卷',
-    desc: '按核心难点分布，将约三分之二题量集中在菲涅耳劈裂、有限光圈反演与光学标定实验设计',
+    label: '菲涅耳与光圈反演重心卷',
+    desc: '按核心难点分布，将约三分之二题量集中在菲涅耳区缺级极大消失、有限光圈反演与光学标定实验设计',
   },
   {
     id: 'weak_unseen',
