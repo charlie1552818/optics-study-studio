@@ -57,6 +57,7 @@ import { expandSearchQuery, scoreSmartText } from '../utils/smartSearch';
 import {
   EXAM_100_PRESET_META,
   appendReinforcementForMisses,
+  backfillMissingRelatedReinforcement,
   buildAiTutorPrompt,
   buildStandardExam100,
   buildStandardExam100Markdown,
@@ -696,6 +697,24 @@ export function MockExamBank({
       reinfSeqRef.current = Math.max(reinfSeqRef.current, saved.seq || 1);
       const hydrated = saved.cleared ? [] : hydrateReinforceEntries(saved.entries ?? [], qById);
       const savedAttempts = saved.cleared ? {} : saved.attempts ?? {};
+      if (!saved.cleared && hydrated.length > 0) {
+        const bf = backfillMissingRelatedReinforcement({
+          allQuestions: dataset.questions,
+          baseDeckIds: new Set(activeQuestions.map((q) => q.id)),
+          existingQueue: hydrated,
+          attemptMap: savedAttempts,
+          seqStart: reinfSeqRef.current,
+        });
+        if (bf.changed) {
+          reinfSeqRef.current = bf.nextSeq;
+          reinforceQueueRef.current = bf.nextQueue;
+          reinforceAttemptsRef.current = savedAttempts;
+          setReinforceQueue(bf.nextQueue);
+          setReinforceAttempts(savedAttempts);
+          persistReinforceState(deckReinfKey, bf.nextQueue, savedAttempts, false);
+          return;
+        }
+      }
       reinforceQueueRef.current = hydrated;
       reinforceAttemptsRef.current = savedAttempts;
       setReinforceQueue(hydrated);

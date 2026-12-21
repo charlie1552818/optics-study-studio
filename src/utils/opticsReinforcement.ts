@@ -310,45 +310,352 @@ export function hydrateReinforceEntries(
   return out;
 }
 
+interface OpticsKnowledgeNode {
+  id: string;
+  label: string;
+  patterns: RegExp[];
+  coreKeywords: string[];
+}
+
+const OPTICS_KNOWLEDGE_TAXONOMY: readonly OpticsKnowledgeNode[] = [
+  {
+    id: 'opt-fresnel-num',
+    label: '菲涅尔数与远场近场判据',
+    patterns: [
+      /(菲涅尔数|F_a|F_d|双尺度|远场条件|夫琅禾费.*误差上界|拉格朗日余项|a\^2\/\(\\lambda D\)|光程.*泰勒展开)/i,
+    ],
+    coreKeywords: ['菲涅尔数', '夫琅禾费', '远场', '近场', '拉格朗日余项', '单缝'],
+  },
+  {
+    id: 'opt-farfield-shift',
+    label: '多缝远场主极大偏移与驻点方程',
+    patterns: [
+      /(主极大.*偏移|驻点方程|g_\\ell|g_k|\\Delta\\phi|向中央|向外侧|旁瓣.*不对称|tan x_m|N\\cot|余切|一阶偏移公式|三次修正)/i,
+    ],
+    coreKeywords: ['主极大', '偏移', '驻点方程', '旁瓣', '余切', '多缝'],
+  },
+  {
+    id: 'opt-complex-pade',
+    label: '复分支点、收敛半径与帕德逼近',
+    patterns: [
+      /(分支点|收敛半径|帕德|Froissart|Nuttall|Stahl|拉格朗日反演|拉普拉斯极限|开普勒|幂级数.*发散|虚假.*极点|y_\{\\mathrm\{br\}\}|复平面|解分支)/i,
+    ],
+    coreKeywords: ['分支点', '收敛半径', '帕德', '幂级数', '拉格朗日反演', '复平面'],
+  },
+  {
+    id: 'opt-missing-split',
+    label: '单缝零点缺级与较小极大消失',
+    patterns: [
+      /(缺级|劈裂|内侧.*极大|s_0\^4|8\s*q_2\^3|四次多项式|斯帕罗|Sparrow|临界宽度|较小极大.*消失|4\.899|一阶与二阶导数同时为零)/i,
+    ],
+    coreKeywords: ['缺级', '较小极大', '劈裂', '斯帕罗', '临界宽度', '四次多项式'],
+  },
+  {
+    id: 'opt-fresnel-tau',
+    label: '有限距离两缝中心错开与菲涅尔偏移',
+    patterns: [
+      /(\\tau|中心错开|球面波|光源到双缝中点的距离|会聚透镜|薄透镜|N\s*=\s*3|塔尔博特|冷中子|Zeilinger|Sanz|z_m\^2|菲涅尔衍射)/i,
+    ],
+    coreKeywords: ['中心错开', '球面波', '透镜', '菲涅尔', '多缝', '冷中子'],
+  },
+  {
+    id: 'opt-dark-fringe',
+    label: '暗纹光强分解与退相干排查',
+    patterns: [
+      /(暗纹光强|三项表达式|150 条|两缝宽度不等|杂散.*背景|I_T|退相干|暗纹.*大于零|暗纹确定)/i,
+    ],
+    coreKeywords: ['暗纹', '杂散', '退相干', '三项表达式', '两缝宽度不等'],
+  },
+  {
+    id: 'opt-aperture-conv',
+    label: '光圈卷积核、滑动平均与对比度反相',
+    patterns: [
+      /(卷积核|h_\\varphi|h_w|h_0|H_\\varphi|H_0|示性函数|变分法基本引理|滑动平均|传递函数|对比度.*反相|明暗条纹互换|w\s*>\s*\\Delta x|点扩散|阶连续可微)/i,
+    ],
+    coreKeywords: ['卷积核', '滑动平均', '传递函数', '明暗条纹互换', '光圈', '点扩散'],
+  },
+  {
+    id: 'opt-aperture-shift',
+    label: '光圈较宽时亮暗纹反方向偏移与拟合',
+    patterns: [
+      /(相反方向偏移|亮纹.*暗纹.*中点|\\overline\{\\Delta\\phi|4\.09|全曲线拟合|整条曲线拟合|w_\{\\mathrm\{eff\}\}|纯余弦|零级漂移)/i,
+    ],
+    coreKeywords: ['亮纹', '暗纹', '中点', '整条曲线拟合', '相反方向偏移'],
+  },
+  {
+    id: 'opt-variable-slit',
+    label: '可变双缝与空间相干对比度衰减',
+    patterns: [
+      /(可变双缝|特征函数|M\(\\phi\)|对比度.*降至零|范西特|泽尼克|迈克尔逊可见度|复相干度|空间相干|对比度首次归零)/i,
+    ],
+    coreKeywords: ['可变双缝', '特征函数', '对比度', '相干度', '迈克尔逊', '范西特'],
+  },
+  {
+    id: 'opt-fourier-analysis',
+    label: '傅里叶变换、带限性与伯恩斯坦不等式',
+    patterns: [
+      /(傅里叶变换|伯恩斯坦|Bernstein|带限|三个支集|0\s*<\s*\\eta\s*<\s*0\.5|调制传递函数|MTF|有限区间取到|无限次可微)/i,
+    ],
+    coreKeywords: ['傅里叶变换', '伯恩斯坦', '带限', '支集', '调制传递函数'],
+  },
+  {
+    id: 'opt-math-tools',
+    label: '实分析与复分析证明不等式',
+    patterns: [
+      /(拉盖尔|Laguerre|柯西-施瓦茨|积分三角不等式|对数凹|微积分基本定理|四种数学工具|常用数学工具|\\mathrm\{e\}\^\{\\mathrm\{j\}u\}\s*-\s*1)/i,
+    ],
+    coreKeywords: ['拉盖尔', '柯西-施瓦茨', '对数凹', '不等式', '微积分基本定理'],
+  },
+  {
+    id: 'opt-detector-noise',
+    label: '探测器噪声方差、量化与电路响应',
+    patterns: [
+      /(光电二极管|噪声方差|16 位|模数转换|饱和上限|时间常数|\\tau_\{\\mathrm\{RC\}\}|扫速|高速扫描|波形拉宽|防饱和)/i,
+    ],
+    coreKeywords: ['光电二极管', '噪声方差', '模数转换', '时间常数', '扫速', '饱和'],
+  },
+  {
+    id: 'opt-fitting-stats',
+    label: '加权最小二乘、信息准则与统计检验',
+    patterns: [
+      /(最小二乘|Levenberg|Marquardt|AIC|BIC|交叉验证|留出|置换检验|逐步加入|残差.*差异|方差倒数加权|曲线拟合)/i,
+    ],
+    coreKeywords: ['最小二乘', 'AIC', 'BIC', '交叉验证', '置换检验', '残差'],
+  },
+  {
+    id: 'opt-param-ident',
+    label: '参数辨识、费雪信息与舒尔补正交约束',
+    patterns: [
+      /(剖面似然|费雪信息|舒尔补|正交约束|方差膨胀因子|模糊回归|高斯隶属度|残差项.*卷积前|R_0\s*>\s*0|联合估计|岭正则)/i,
+    ],
+    coreKeywords: ['剖面似然', '费雪信息', '舒尔补', '模糊回归', '方差膨胀因子', '高斯隶属度'],
+  },
+  {
+    id: 'opt-uncertainty',
+    label: '不确定度传播、蒙特卡洛与 En 判据',
+    patterns: [
+      /(不确定度|E_n|蒙特卡洛|单距离反推|来源分解|JCGM|GUM)/i,
+    ],
+    coreKeywords: ['不确定度', '蒙特卡洛', 'GUM', '来源分解'],
+  },
+  {
+    id: 'opt-calibration-exp',
+    label: '实验标定、刀口测宽与增补验证设计',
+    patterns: [
+      /(刀口|显微镜|波长.*刻度|铭牌|激光安全|变距离|实验机时|四项.*实验|标定.*实验|实验顺序)/i,
+    ],
+    coreKeywords: ['刀口', '显微镜', '标定', '实验设计', '变距离'],
+  },
+] as const;
+
+const OPTICS_NODE_BY_ID: Record<string, OpticsKnowledgeNode> = Object.fromEntries(
+  OPTICS_KNOWLEDGE_TAXONOMY.map((n) => [n.id, n]),
+);
+
+interface OpticsQuestionProfile {
+  categories: string[];
+  keywords: Set<string>;
+  nonReportDocs: Set<string>;
+  allDocs: Set<string>;
+}
+
+const opticsProfileCache = new Map<string, OpticsQuestionProfile>();
+
+function classifyOpticsQuestion(q: StudyQuestion): OpticsQuestionProfile {
+  const cached = opticsProfileCache.get(q.id);
+  if (cached) return cached;
+
+  const hay = [
+    q.title,
+    q.moduleTag,
+    q.proofNode,
+    q.stemMarkdown,
+    q.options.map((o) => o.text).join(' '),
+    q.answerMarkdown.slice(0, 320),
+  ].join(' ');
+  const hayLower = hay.toLowerCase();
+
+  const scored: Array<{ id: string; sc: number }> = [];
+  for (const node of OPTICS_KNOWLEDGE_TAXONOMY) {
+    let sc = 0;
+    for (const pat of node.patterns) {
+      if (pat.test(hay)) sc += 6;
+    }
+    for (const kw of node.coreKeywords) {
+      if (hayLower.includes(kw.toLowerCase())) sc += 2;
+    }
+    if (sc >= 6) scored.push({ id: node.id, sc });
+  }
+  scored.sort((a, b) => b.sc - a.sc);
+  const topSc = scored[0]?.sc ?? 0;
+  const categories = scored
+    .filter((c, idx) => idx === 0 || (idx < 3 && c.sc >= Math.max(8, topSc - 4)))
+    .map((c) => c.id);
+
+  const keywords = new Set<string>();
+  for (const node of OPTICS_KNOWLEDGE_TAXONOMY) {
+    for (const kw of node.coreKeywords) {
+      if (hayLower.includes(kw.toLowerCase())) keywords.add(kw.toLowerCase());
+    }
+  }
+
+  const nonReportDocs = new Set<string>();
+  const allDocs = new Set<string>();
+  for (const a of q.provenance) {
+    allDocs.add(a.docId);
+    if (a.role !== '主报告原文') nonReportDocs.add(a.docId);
+  }
+
+  const profile: OpticsQuestionProfile = { categories, keywords, nonReportDocs, allDocs };
+  opticsProfileCache.set(q.id, profile);
+  return profile;
+}
+
 function findRelatedOpticsQuestions(
   wrongQ: StudyQuestion,
   allQuestions: StudyQuestion[],
   excludedIds: Set<string>,
-  maxRelated = 4,
+  maxRelated = 5,
 ): Array<{ question: StudyQuestion; reasons: string[]; score: number }> {
-  const wrongDocs = new Set(wrongQ.provenance.map((a) => a.docId));
+  const wp = classifyOpticsQuestion(wrongQ);
+  const wrongCatSet = new Set(wp.categories);
+  const wrongIsMcq = isOpticsMcq(wrongQ);
   const scored: Array<{ question: StudyQuestion; reasons: string[]; score: number }> = [];
 
   for (const cand of allQuestions) {
     if (cand.id === wrongQ.id || excludedIds.has(cand.id)) continue;
+    const cp = classifyOpticsQuestion(cand);
     let score = 0;
     const reasons: string[] = [];
 
+    const sharedCats = cp.categories.filter((id) => wrongCatSet.has(id));
+    if (sharedCats.length > 0) {
+      score += 40 * sharedCats.length;
+      const lbl = OPTICS_NODE_BY_ID[sharedCats[0]]?.label ?? sharedCats[0];
+      reasons.push(`同知识点 · ${lbl}`);
+    }
     if (cand.proofNode && wrongQ.proofNode && cand.proofNode === wrongQ.proofNode) {
-      score += 5;
+      score += 36;
       reasons.push(`同证明节点 · ${cand.proofNode}`);
     }
     if (cand.moduleTag && wrongQ.moduleTag && cand.moduleTag === wrongQ.moduleTag) {
-      score += 3;
+      score += 24;
       reasons.push(`同专题模块 · ${cand.moduleTag}`);
     }
-    if (cand.paperId === wrongQ.paperId) {
-      score += 2;
-      if (reasons.length === 0) reasons.push(`同专题卷 · Paper ${cand.paperId}`);
-    }
-    const sharedDoc = cand.provenance.find((a) => a.role !== '主报告原文' && wrongDocs.has(a.docId));
+    const sharedDoc = cand.provenance.find(
+      (a) => a.role !== '主报告原文' && wp.nonReportDocs.has(a.docId),
+    );
     if (sharedDoc) {
-      score += 2;
+      score += 16;
       reasons.push(`同教材溯源 · ${sharedDoc.docTitle.slice(0, 14)}`);
     }
+    const sharedKws: string[] = [];
+    for (const kw of cp.keywords) {
+      if (wp.keywords.has(kw)) sharedKws.push(kw);
+    }
+    if (sharedKws.length > 0) {
+      score += Math.min(24, sharedKws.length * 6);
+      if (reasons.length === 0) {
+        reasons.push(`核心词关联 · ${sharedKws.slice(0, 2).join(' / ')}`);
+      }
+    }
 
-    if (score >= 3) {
-      scored.push({ question: cand, reasons: reasons.slice(0, 2), score });
+    if (score >= 12) {
+      const typeBonus = wrongIsMcq && isOpticsMcq(cand) ? 6 : 0;
+      scored.push({ question: cand, reasons: reasons.slice(0, 2), score: score + typeBonus });
     }
   }
 
-  scored.sort((a, b) => b.score - a.score || a.question.paperId - b.question.paperId);
+  scored.sort(
+    (a, b) =>
+      b.score - a.score ||
+      Math.abs(a.question.paperId - wrongQ.paperId) - Math.abs(b.question.paperId - wrongQ.paperId),
+  );
   return scored.slice(0, maxRelated);
+}
+
+/**
+ * Automatically backfills missing cross-paper related questions for any already-cached
+ * wrong-question retries that currently have 0 related entries in localStorage.
+ */
+export function backfillMissingRelatedReinforcement(opts: {
+  allQuestions: StudyQuestion[];
+  baseDeckIds: Set<string>;
+  existingQueue: ReinforceEntry[];
+  attemptMap: Record<string, ReinforceAttemptState>;
+  seqStart: number;
+}): {
+  changed: boolean;
+  nextQueue: ReinforceEntry[];
+  nextSeq: number;
+} {
+  const { allQuestions, baseDeckIds, existingQueue, attemptMap } = opts;
+  let seq = opts.seqStart;
+  if (existingQueue.length === 0) {
+    return { changed: false, nextQueue: existingQueue, nextSeq: seq };
+  }
+
+  const qById = new Map(allQuestions.map((q) => [q.id, q]));
+  const originsWithRetry = new Set<string>();
+  const originsWithRelated = new Set<string>();
+  const usedIds = new Set<string>(baseDeckIds);
+  for (const e of existingQueue) {
+    usedIds.add(e.question.id);
+    if (e.role === 'retry') originsWithRetry.add(e.originId);
+    if (e.role === 'related') originsWithRelated.add(e.originId);
+  }
+
+  const missingOrigins = Array.from(originsWithRetry).filter((id) => !originsWithRelated.has(id));
+  if (missingOrigins.length === 0) {
+    return { changed: false, nextQueue: existingQueue, nextSeq: seq };
+  }
+
+  const locked: ReinforceEntry[] = [];
+  const pending: ReinforceEntry[] = [];
+  for (const e of existingQueue) {
+    const st = attemptMap[e.uid];
+    if (st?.submitted || st?.rating) locked.push(e);
+    else pending.push(e);
+  }
+
+  const added: ReinforceEntry[] = [];
+  for (const originId of missingOrigins) {
+    const wrongQ = qById.get(originId);
+    if (!wrongQ) continue;
+    const matches = findRelatedOpticsQuestions(wrongQ, allQuestions, usedIds, 5);
+    for (const rel of matches) {
+      seq += 1;
+      usedIds.add(rel.question.id);
+      added.push({
+        uid: `rf-rel-${wrongQ.id}-${rel.question.id}-${seq}`,
+        role: 'related',
+        originId: wrongQ.id,
+        tag: rel.reasons[0] ?? wrongQ.moduleTag,
+        reasons: rel.reasons,
+        question: rel.question,
+      });
+    }
+  }
+
+  if (added.length === 0) {
+    return { changed: false, nextQueue: existingQueue, nextSeq: seq };
+  }
+
+  let prevKey = '';
+  let prevRun = 0;
+  for (const it of locked) {
+    if (it.question.id === prevKey) prevRun += 1;
+    else {
+      prevKey = it.question.id;
+      prevRun = 1;
+    }
+  }
+  const interleaved = interleavePendingReinforce([...pending, ...added], prevKey, prevRun);
+  return {
+    changed: true,
+    nextQueue: [...locked, ...interleaved],
+    nextSeq: seq,
+  };
 }
 
 function interleavePendingReinforce(
@@ -540,7 +847,7 @@ export function appendReinforcementForMisses(opts: {
       addedRepeats += 1;
     }
 
-    const relatedMatches = findRelatedOpticsQuestions(wrongQ, allQuestions, usedRelatedIds, 4);
+    const relatedMatches = findRelatedOpticsQuestions(wrongQ, allQuestions, usedRelatedIds, 5);
     for (const rel of relatedMatches) {
       seq += 1;
       usedRelatedIds.add(rel.question.id);
