@@ -980,7 +980,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 两缝复振幅在中心 $\\phi = 0$ 处同相叠加，$A_{\\mathrm{tot}}(0) = 2 A_s(0)$，光强与振幅模平方成正比，因此 $I_0 = |2 A_s(0)|^2 = 4 I_{0s}$。\n2. 取 $\\operatorname{sinc}(u) = \\frac{\\sin u}{u}$；由 $\\phi = \\frac{2\\pi d (x - x_0)}{\\lambda D}$ 可得单缝衍射因子中的自变量为 $\\frac{\\pi a (x - x_0)}{\\lambda D} = \\frac{a}{2d}\\phi = \\frac{\\eta\\phi}{2}$，由此得到 $I_s(\\phi) = I_{0s}\\operatorname{sinc}^2(\\eta\\phi/2)$。",
+      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 两缝复振幅在中心 $\\phi = 0$ 处同相叠加，$A_{\\mathrm{tot}}(0) = 2 A_s(0)$，光强与振幅模平方成正比，因此 $I_0 = |2 A_s(0)|^2 = 4 I_{0s}$。\n2. 取 $\\operatorname{sinc}(u) = \\frac{\\sin u}{u}$；由 $\\phi = \\frac{2\\pi d (x - x_0)}{\\lambda D}$ 可得$\\operatorname{sinc}^2(\\eta\\phi/2)$ 中的自变量为 $\\frac{\\pi a (x - x_0)}{\\lambda D} = \\frac{a}{2d}\\phi = \\frac{\\eta\\phi}{2}$，由此得到 $I_s(\\phi) = I_{0s}\\operatorname{sinc}^2(\\eta\\phi/2)$。",
       "provenance": [
         {
           "docId": "report-main-78p",
@@ -1051,7 +1051,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**推导过程：**\n1. 透射函数是单缝矩形函数与 $N$ 个等距冲激函数的卷积，傅里叶变换将卷积变为乘积。\n2. $N$ 缝相干叠加的等比数列求和为 $\\sum_{n=0}^{N-1} \\mathrm{e}^{-\\mathrm{j}n\\phi} = \\mathrm{e}^{-\\mathrm{j}(N-1)\\phi/2}\\frac{\\sin(N\\phi/2)}{\\sin(\\phi/2)}$。\n3. 除以中心峰值 $I_0 = N^2 I_{0s}$ 后，干涉因子写作 $\\left(\\frac{\\sin(N\\phi/2)}{N\\sin(\\phi/2)}\\right)^2$；当 $N = 2$ 时由倍角公式化简为 $\\cos^2(\\phi/2)$。",
+      "answerMarkdown": "**答案：A**\n\n**推导过程：**\n1. 透射函数是单缝矩形函数与 $N$ 个等距冲激函数的卷积，傅里叶变换将卷积变为乘积。\n2. $N$ 缝相干叠加的等比数列求和为 $\\sum_{n=0}^{N-1} \\mathrm{e}^{-\\mathrm{j}n\\phi} = \\mathrm{e}^{-\\mathrm{j}(N-1)\\phi/2}\\frac{\\sin(N\\phi/2)}{\\sin(\\phi/2)}$。\n3. 除以中心峰值 $I_0 = N^2 I_{0s}$ 后，多缝干涉项写作 $\\left(\\frac{\\sin(N\\phi/2)}{N\\sin(\\phi/2)}\\right)^2$；当 $N = 2$ 时由倍角公式化简为 $\\cos^2(\\phi/2)$。",
       "provenance": [
         {
           "docId": "report-main-78p",
@@ -1181,7 +1181,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 记单缝衍射项 $I_e(\\phi) = \\operatorname{sinc}^2(\\eta\\phi/2)$、干涉因子 $F_N(\\phi) = \\left(\\frac{\\sin(N\\phi/2)}{N\\sin(\\phi/2)}\\right)^2$，乘积函数 $I_N(\\phi) = I_0 I_e(\\phi) F_N(\\phi)$ 的极值条件要求 $\\frac{I_e'(\\phi)}{I_e(\\phi)} + \\frac{F_N'(\\phi)}{F_N(\\phi)} = 0$。\n2. 在理想干涉主极大 $\\phi = 2k\\pi$ 附近，$F_N(2k\\pi) = 1$ 且 $F_N'(\\phi)/F_N(\\phi) \\sim -\\frac{N^2-1}{6}(\\phi - 2k\\pi)$，故一阶偏移 $\\Delta\\phi$ 与 $\\frac{I_e'(2k\\pi)}{I_e(2k\\pi)}$ 同号。\n3. 中央主瓣内单缝衍射项单调下降，对数导数为负，故 $\\Delta\\phi < 0$；刚跨过单缝零点进入第一旁瓣上升段时单缝衍射项单调上升，对数导数为正，故 $\\Delta\\phi > 0$，越过旁瓣峰值后再次转为 $\\Delta\\phi < 0$。",
+      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 记 $I_e(\\phi) = \\operatorname{sinc}^2(\\eta\\phi/2)$、$F_N(\\phi) = \\left(\\frac{\\sin(N\\phi/2)}{N\\sin(\\phi/2)}\\right)^2$，乘积函数 $I_N(\\phi) = I_0 I_e(\\phi) F_N(\\phi)$ 的极值条件要求 $\\frac{I_e'(\\phi)}{I_e(\\phi)} + \\frac{F_N'(\\phi)}{F_N(\\phi)} = 0$。\n2. 在理想干涉主极大 $\\phi = 2k\\pi$ 附近，$F_N(2k\\pi) = 1$ 且 $F_N'(\\phi)/F_N(\\phi) \\sim -\\frac{N^2-1}{6}(\\phi - 2k\\pi)$，故一阶偏移 $\\Delta\\phi$ 与 $\\frac{I_e'(2k\\pi)}{I_e(2k\\pi)}$ 同号。\n3. 中央主瓣内单缝衍射项单调下降，对数导数为负，故 $\\Delta\\phi < 0$；刚跨过单缝零点进入第一旁瓣上升段时单缝衍射项单调上升，对数导数为正，故 $\\Delta\\phi > 0$，越过旁瓣峰值后再次转为 $\\Delta\\phi < 0$。",
       "provenance": [
         {
           "docId": "report-main-78p",
@@ -1214,33 +1214,33 @@
       "paperId": 1,
       "num": 11,
       "type": "单选题",
-      "title": "狭缝数 $N$ 增大时干涉峰曲率与主极大偏移的变化",
+      "title": "狭缝数 $N$ 增大时 $-F_N''(2k\\pi)$ 与主极大偏移的变化",
       "moduleTag": "多缝干涉",
       "proofNode": "主极大偏移",
       "difficulty": "基础",
-      "stemMarkdown": "在理想 $N$ 缝远场衍射光强 $I_N(\\phi) = I_0\\operatorname{sinc}^2(\\eta\\phi/2) F_N(\\phi)$ 中，设 $\\phi$ 为接收面相位坐标、缝宽与缝距之比为 $\\eta = a/d$、干涉光强因子为 $F_N(\\phi) = \\left(\\frac{\\sin(N\\phi/2)}{N\\sin(\\phi/2)}\\right)^2$。在一阶近似下，第 $k \\ge 1$ 级远场主极大相对 $2k\\pi$ 的偏移量 $|\\Delta\\phi|$ 与干涉峰自身的负曲率 $-F_N''(2k\\pi) / F_N(2k\\pi) = \\frac{N^2 - 1}{6}$ 成反比。固定 $\\eta$ 和级次 $k$，将狭缝数目从 $N = 2$ 增加到 $N = 5$，该负曲率增大了多少倍？相应的一阶主极大偏移幅度如何变化？",
+      "stemMarkdown": "在理想 $N$ 缝远场衍射光强 $I_N(\\phi) = I_0\\operatorname{sinc}^2(\\eta\\phi/2) F_N(\\phi)$ 中，设 $\\operatorname{sinc}(u) = \\frac{\\sin u}{u}$，$\\phi$ 为接收面相位坐标，$\\eta = a/d$ 为缝宽与缝距之比，记 $F_N(\\phi) = \\left(\\frac{\\sin(N\\phi/2)}{N\\sin(\\phi/2)}\\right)^2$。在一阶近似下，第 $k \\ge 1$ 级远场主极大相对 $2k\\pi$ 的偏移量 $|\\Delta\\phi|$ 与 $-F_N''(2k\\pi) = \\frac{N^2 - 1}{6}$ 成反比。固定 $\\eta$ 和级次 $k$，将狭缝数目从 $N = 2$ 增加到 $N = 5$，$-F_N''(2k\\pi)$ 增大为原来的多少倍？相应的一阶主极大偏移量 $|\\Delta\\phi|$ 变为原来的多少倍？",
       "options": [
         {
           "key": "A",
-          "text": "干涉峰曲率从 $0.5$ 增至 $4$，增大 $8$ 倍，主极大偏移幅度缩小至原来的 $0.125$ 倍"
+          "text": "$-F_N''(2k\\pi)$ 从 $0.5$ 增至 $4$，增大为原来的 $8$ 倍，$|\\Delta\\phi|$ 缩小为原来的 $0.125$ 倍"
         },
         {
           "key": "B",
-          "text": "干涉峰曲率增大 $2.5$ 倍，主极大偏移幅度缩小至原来的 $0.4$ 倍"
+          "text": "$-F_N''(2k\\pi)$ 增大为原来的 $2.5$ 倍，$|\\Delta\\phi|$ 缩小为原来的 $0.4$ 倍"
         },
         {
           "key": "C",
-          "text": "干涉峰曲率保持不变，主极大偏移幅度独立于缝数 $N$"
+          "text": "$-F_N''(2k\\pi)$ 保持不变，$|\\Delta\\phi|$ 独立于缝数 $N$"
         },
         {
           "key": "D",
-          "text": "干涉峰曲率缩小至原来的 $0.125$ 倍，主极大偏移幅度扩大 $8$ 倍"
+          "text": "$-F_N''(2k\\pi)$ 缩小为原来的 $0.125$ 倍，$|\\Delta\\phi|$ 增大为原来的 $8$ 倍"
         }
       ],
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**推导过程：**\n1. 将振幅因子 $f_N(\\phi) = \\frac{\\sin(N\\phi/2)}{N\\sin(\\phi/2)}$ 在 $\\phi = 2k\\pi + \\Delta\\phi$ 处展开到二阶：\n   $$f_N(2k\\pi+\\Delta\\phi) = \\pm\\left(1 - \\frac{N^2 - 1}{24}\\Delta\\phi^2 + O(\\Delta\\phi^4)\\right)$$\n2. 对 $F_N = f_N^2$ 取对数并求二阶导数，得 $-(\\ln F_N)''(2k\\pi) = \\frac{N^2 - 1}{6}$。\n3. 代入 $N = 2$ 得 $0.5$，代入 $N = 5$ 得 $4$，曲率放大 $8$ 倍，因此在相同单缝对数导数作用下偏移量按 $\\frac{6}{N^2-1}$ 显著缩小。",
+      "answerMarkdown": "**答案：A**\n\n**推导过程：**\n1. 记 $f_N(\\phi) = \\frac{\\sin(N\\phi/2)}{N\\sin(\\phi/2)}$，在 $\\phi = 2k\\pi + \\Delta\\phi$ 处展开到二阶：\n   $$f_N(2k\\pi+\\Delta\\phi) = \\pm\\left(1 - \\frac{N^2 - 1}{24}\\Delta\\phi^2 + O(\\Delta\\phi^4)\\right)$$\n2. 由 $F_N(\\phi) = f_N^2(\\phi)$ 可得 $F_N(2k\\pi + \\Delta\\phi) = 1 - \\frac{N^2 - 1}{12}\\Delta\\phi^2 + O(\\Delta\\phi^4)$，求二阶导数得 $-F_N''(2k\\pi) = \\frac{N^2 - 1}{6}$。\n3. 代入 $N = 2$ 得 $0.5$，代入 $N = 5$ 得 $4$，$-F_N''(2k\\pi)$ 增大为原来的 $8$ 倍，因此在相同单缝衍射函数 $\\operatorname{sinc}^2(\\eta\\phi/2)$ 作用下，一阶主极大偏移量 $|\\Delta\\phi|$ 按 $\\frac{6}{N^2-1}$ 缩小为原来的 $0.125$ 倍。",
       "provenance": [
         {
           "docId": "report-main-78p",
@@ -1273,14 +1273,14 @@
       "paperId": 1,
       "num": 12,
       "type": "推导步题",
-      "title": "推导 $N$ 缝干涉因子对数导数的泰勒展开",
+      "title": "推导 $\\ln|f_N(\\Delta\\phi)|$ 导数的泰勒展开",
       "moduleTag": "多缝干涉",
       "proofNode": "主极大偏移",
       "difficulty": "进阶",
-      "stemMarkdown": "记理想 $N$ 缝振幅干涉因子 $f_N(\\Delta\\phi) = \\frac{\\sin(N\\Delta\\phi/2)}{N\\sin(\\Delta\\phi/2)}$，其中 $\\Delta\\phi$ 为相对理想主极大 $2k\\pi$ 的相位偏移。请计算 $\\ln |f_N(\\Delta\\phi)|$ 的导数 $\\frac{\\mathrm{d}}{\\mathrm{d}\\Delta\\phi}\\ln |f_N(\\Delta\\phi)|$ 在 $\\Delta\\phi = 0$ 处的泰勒展开至 $\\Delta\\phi^3$ 项，验证如下系数：\n$$\\frac{N}{2}\\cot\\frac{N\\Delta\\phi}{2} - \\frac{1}{2}\\cot\\frac{\\Delta\\phi}{2} = -\\frac{N^2 - 1}{12}\\Delta\\phi - \\frac{N^4 - 1}{720}\\Delta\\phi^3 + O(\\Delta\\phi^5)$$",
+      "stemMarkdown": "在理想 $N$ 缝远场衍射中，记 $f_N(\\Delta\\phi) = \\frac{\\sin(N\\Delta\\phi/2)}{N\\sin(\\Delta\\phi/2)}$，其中 $\\Delta\\phi$ 为相对理想主极大 $2k\\pi$ 的相位偏移。请计算 $\\ln |f_N(\\Delta\\phi)|$ 的导数 $\\frac{\\mathrm{d}}{\\mathrm{d}\\Delta\\phi}\\ln |f_N(\\Delta\\phi)|$ 在 $\\Delta\\phi = 0$ 处的泰勒展开至 $\\Delta\\phi^3$ 项，验证如下系数：\n$$\\frac{N}{2}\\cot\\frac{N\\Delta\\phi}{2} - \\frac{1}{2}\\cot\\frac{\\Delta\\phi}{2} = -\\frac{N^2 - 1}{12}\\Delta\\phi - \\frac{N^4 - 1}{720}\\Delta\\phi^3 + O(\\Delta\\phi^5)$$",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**标准推导与答案：**\n1. 利用余切函数在零点处的洛朗展开：\n   $$\\cot t = \\frac{1}{t} - \\frac{t}{3} - \\frac{t^3}{45} + O(t^5)$$\n2. 分别代入 $t = \\frac{N\\Delta\\phi}{2}$ 与 $t = \\frac{\\Delta\\phi}{2}$：\n   $$\\frac{N}{2}\\cot\\frac{N\\Delta\\phi}{2} = \\frac{1}{\\Delta\\phi} - \\frac{N^2}{12}\\Delta\\phi - \\frac{N^4}{720}\\Delta\\phi^3 + O(\\Delta\\phi^5)$$\n   $$\\frac{1}{2}\\cot\\frac{\\Delta\\phi}{2} = \\frac{1}{\\Delta\\phi} - \\frac{1}{12}\\Delta\\phi - \\frac{1}{720}\\Delta\\phi^3 + O(\\Delta\\phi^5)$$\n3. 两式相减，极点项 $\\frac{1}{\\Delta\\phi}$ 精确抵消，直接得：\n   $$\\frac{N}{2}\\cot\\frac{N\\Delta\\phi}{2} - \\frac{1}{2}\\cot\\frac{\\Delta\\phi}{2} = -\\frac{N^2 - 1}{12}\\Delta\\phi - \\frac{N^4 - 1}{720}\\Delta\\phi^3 + O(\\Delta\\phi^5)$$\n4. 该式乘以 $2$ 即为光强干涉因子 $F_N = f_N^2$ 的对数导数 $\\frac{\\mathrm{d}}{\\mathrm{d}\\Delta\\phi}\\ln F_N(\\Delta\\phi) = -\\frac{N^2-1}{6}\\Delta\\phi - \\frac{N^4-1}{360}\\Delta\\phi^3 + O(\\Delta\\phi^5)$，直接给出求解各旁瓣主极大偏移所需的一阶项与三次修正项系数。",
+      "answerMarkdown": "**标准推导与答案：**\n1. 利用余切函数在零点处的洛朗展开：\n   $$\\cot t = \\frac{1}{t} - \\frac{t}{3} - \\frac{t^3}{45} + O(t^5)$$\n2. 分别代入 $t = \\frac{N\\Delta\\phi}{2}$ 与 $t = \\frac{\\Delta\\phi}{2}$：\n   $$\\frac{N}{2}\\cot\\frac{N\\Delta\\phi}{2} = \\frac{1}{\\Delta\\phi} - \\frac{N^2}{12}\\Delta\\phi - \\frac{N^4}{720}\\Delta\\phi^3 + O(\\Delta\\phi^5)$$\n   $$\\frac{1}{2}\\cot\\frac{\\Delta\\phi}{2} = \\frac{1}{\\Delta\\phi} - \\frac{1}{12}\\Delta\\phi - \\frac{1}{720}\\Delta\\phi^3 + O(\\Delta\\phi^5)$$\n3. 两式相减，极点项 $\\frac{1}{\\Delta\\phi}$ 精确抵消，直接得：\n   $$\\frac{N}{2}\\cot\\frac{N\\Delta\\phi}{2} - \\frac{1}{2}\\cot\\frac{\\Delta\\phi}{2} = -\\frac{N^2 - 1}{12}\\Delta\\phi - \\frac{N^4 - 1}{720}\\Delta\\phi^3 + O(\\Delta\\phi^5)$$\n4. 该式乘以 $2$ 即为 $F_N(\\Delta\\phi) = f_N^2(\\Delta\\phi)$ 的对数导数 $\\frac{\\mathrm{d}}{\\mathrm{d}\\Delta\\phi}\\ln F_N(\\Delta\\phi) = -\\frac{N^2-1}{6}\\Delta\\phi - \\frac{N^4-1}{360}\\Delta\\phi^3 + O(\\Delta\\phi^5)$，直接给出求解各旁瓣主极大偏移所需的一阶项与三次修正项系数。",
       "provenance": [
         {
           "docId": "report-main-78p",
@@ -1392,7 +1392,7 @@
       "options": [
         {
           "key": "A",
-          "text": "单缝透射区间有限使远场振幅在 $\\mathbb{R}$ 上无限次可微且为带限整函数，矩形光圈空间平均则将连续入射光强变为至少一阶连续可微的光滑曲线"
+          "text": "单缝透射区间有限使远场振幅在 $\\mathbb{R}$ 上无限次可微且频谱受限于有限区间，矩形光圈空间平均则将连续入射光强变为至少一阶连续可微的光滑曲线"
         },
         {
           "key": "B",
@@ -1669,7 +1669,7 @@
       "moduleTag": "多缝干涉",
       "proofNode": "主极大偏移",
       "difficulty": "基础",
-      "stemMarkdown": "在理想双缝 $N = 2$ 远场衍射中，记缝宽与缝距之比为 $\\eta = a/d$，$g(u) = \\cot u - \\frac{1}{u}$，$u_k = \\pi k\\eta$，$g_k = g(u_k)$，$g_k' = g'(u_k)$，第 $k \\ge 1$ 级理想干涉极大到最近的第 $m$ 个单缝衍射零点级次 $m/\\eta$ 的间距为 $\\delta = |m/\\eta - k|$。当 $\\delta$ 很小时，单缝零点逼近理想级次 $\\phi = 2k\\pi$，保留 $g_k$ 与 $g_k'$ 的一阶偏移公式 $\\Delta\\phi^{(1)} = \\frac{6\\eta g_k}{N^2 - 1 - 3\\eta^2 g_k'}$ 误差增大，需改用在单缝零点 $\\phi = 2m\\pi/\\eta$ 附近将 $\\operatorname{sinc}^2(\\eta\\phi/2)$ 展开至平方项再与干涉因子相乘求极值的局部展开公式。双缝数值计算中，这两套公式误差相等处的 $\\delta^*$ 以及推荐改用局部公式的分界值 $\\delta_{\\mathrm{sw}}$ 分别是多少？",
+      "stemMarkdown": "在理想双缝 $N = 2$ 远场衍射中，记缝宽与缝距之比为 $\\eta = a/d$，$g(u) = \\cot u - \\frac{1}{u}$，$u_k = \\pi k\\eta$，$g_k = g(u_k)$，$g_k' = g'(u_k)$，第 $k \\ge 1$ 级理想干涉极大到最近的第 $m$ 个单缝衍射零点级次 $m/\\eta$ 的间距为 $\\delta = |m/\\eta - k|$。当 $\\delta$ 很小时，单缝零点逼近理想级次 $\\phi = 2k\\pi$，保留 $g_k$ 与 $g_k'$ 的一阶偏移公式 $\\Delta\\phi^{(1)} = \\frac{6\\eta g_k}{N^2 - 1 - 3\\eta^2 g_k'}$ 误差增大，需改用在单缝零点 $\\phi = 2m\\pi/\\eta$ 附近将 $\\operatorname{sinc}^2(\\eta\\phi/2)$ 展开至平方项再与 $\\cos^2(\\phi/2)$ 相乘求极值的局部展开公式。双缝数值计算中，这两套公式误差相等处的 $\\delta^*$ 以及推荐改用局部公式的分界值 $\\delta_{\\mathrm{sw}}$ 分别是多少？",
       "options": [
         {
           "key": "A",
@@ -2677,10 +2677,10 @@
       "moduleTag": "缺级附近极值",
       "proofNode": "缺级附近极值",
       "difficulty": "进阶",
-      "stemMarkdown": "在理想 $N$ 缝远场衍射光强 $I_N(\\phi) = I_0\\operatorname{sinc}^2(\\eta\\phi/2) F_N(\\phi)$ 中，设 $\\operatorname{sinc}(u) = \\frac{\\sin u}{u}$、干涉因子 $F_N(\\phi) = \\left(\\frac{\\sin(N\\phi/2)}{N\\sin(\\phi/2)}\\right)^2$、缝宽与缝距之比为 $\\eta = a/d$、$\\phi$ 为接收面相位坐标，考察整数缺级条件 $1/\\eta = q \\in \\mathbb{Z}_+$，即第 $m \\ge 1$ 个单缝零点与理想主极大 $\\phi = 2mq\\pi$ 重合。在零点附近引入相对周期偏移 $\\xi_2 = \\frac{\\phi - 2mq\\pi}{2\\pi}$，证明在远场完全相干条件下，单缝 $\\operatorname{sinc}^2(\\eta\\phi/2)$ 在 $\\xi_2 = 0$ 处的主要形式与 $N$ 缝干涉因子乘积导出函数\n$$G_N(\\xi_2) = \\frac{\\xi_2^2\\sin^2(N\\pi\\xi_2)}{N^2\\sin^2(\\pi\\xi_2)}$$\n并写出 $N = 2$ 时化简后的 $G_2(\\xi_2)$、驻点方程及数值解。",
+      "stemMarkdown": "在理想 $N$ 缝远场衍射光强 $I_N(\\phi) = I_0\\operatorname{sinc}^2(\\eta\\phi/2) F_N(\\phi)$ 中，设 $\\operatorname{sinc}(u) = \\frac{\\sin u}{u}$、记 $F_N(\\phi) = \\left(\\frac{\\sin(N\\phi/2)}{N\\sin(\\phi/2)}\\right)^2$、缝宽与缝距之比为 $\\eta = a/d$、$\\phi$ 为接收面相位坐标，考察整数缺级条件 $1/\\eta = q \\in \\mathbb{Z}_+$，即第 $m \\ge 1$ 个单缝零点与理想主极大 $\\phi = 2mq\\pi$ 重合。在零点附近引入相对周期偏移 $\\xi_2 = \\frac{\\phi - 2mq\\pi}{2\\pi}$，证明在远场完全相干条件下，单缝 $\\operatorname{sinc}^2(\\eta\\phi/2)$ 在 $\\xi_2 = 0$ 处的主要形式与 $F_N(\\phi)$ 相乘导出函数\n$$G_N(\\xi_2) = \\frac{\\xi_2^2\\sin^2(N\\pi\\xi_2)}{N^2\\sin^2(\\pi\\xi_2)}$$\n并写出 $N = 2$ 时化简后的 $G_2(\\xi_2)$、驻点方程及数值解。",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**标准推导与答案：**\n1. 令 $\\phi = 2\\pi(mq + \\xi_2)$，则单缝衍射因子中的自变量为 $\\frac{\\eta\\phi}{2} = \\pi(m + \\eta\\xi_2)$，因此：\n   $$\\operatorname{sinc}^2\\!\\left(\\frac{\\eta\\phi}{2}\\right) = \\frac{\\sin^2(\\pi\\eta\\xi_2)}{\\pi^2(m + \\eta\\xi_2)^2} \\sim \\frac{\\eta^2\\xi_2^2}{m^2}$$\n2. 干涉因子以 $2\\pi$ 为周期，代入 $\\phi = 2\\pi(mq + \\xi_2)$ 后仅依赖 $\\xi_2$：\n   $$F_N(\\phi) = \\left(\\frac{\\sin(N\\pi\\xi_2)}{N\\sin(\\pi\\xi_2)}\\right)^2$$\n3. 提取独立于 $\\xi_2$ 的常数因子 $\\frac{\\eta^2}{m^2}$ 后，缺级附近光强形状由偶函数 $G_N(\\xi_2) = \\xi_2^2\\left(\\frac{\\sin(N\\pi\\xi_2)}{N\\sin(\\pi\\xi_2)}\\right)^2$ 决定。\n4. 当 $N = 2$ 时，$\\frac{\\sin(2\\pi\\xi_2)}{2\\sin(\\pi\\xi_2)} = \\cos(\\pi\\xi_2)$，故 $G_2(\\xi_2) = \\xi_2^2\\cos^2(\\pi\\xi_2)$。对其求导得驻点方程：\n   $$2\\xi_2\\cos(\\pi\\xi_2)\\bigl[\\cos(\\pi\\xi_2) - \\pi\\xi_2\\sin(\\pi\\xi_2)\\bigr] = 0 \\implies \\pi\\xi_2\\tan(\\pi\\xi_2) = 1$$\n   解得 $\\pi\\xi_2^*(2) = 0.86033$，即 $\\xi_2^*(2) = 0.27385$，对称给出单缝零点左右两侧的两个较小极大 $\\phi_\\pm = 2\\pi(mq \\pm 0.27385)$。",
+      "answerMarkdown": "**标准推导与答案：**\n1. 令 $\\phi = 2\\pi(mq + \\xi_2)$，则$\\operatorname{sinc}^2(\\eta\\phi/2)$ 中的自变量为 $\\frac{\\eta\\phi}{2} = \\pi(m + \\eta\\xi_2)$，因此：\n   $$\\operatorname{sinc}^2\\!\\left(\\frac{\\eta\\phi}{2}\\right) = \\frac{\\sin^2(\\pi\\eta\\xi_2)}{\\pi^2(m + \\eta\\xi_2)^2} \\sim \\frac{\\eta^2\\xi_2^2}{m^2}$$\n2. $F_N(\\phi)$ 以 $2\\pi$ 为周期，代入 $\\phi = 2\\pi(mq + \\xi_2)$ 后仅依赖 $\\xi_2$：\n   $$F_N(\\phi) = \\left(\\frac{\\sin(N\\pi\\xi_2)}{N\\sin(\\pi\\xi_2)}\\right)^2$$\n3. 提取独立于 $\\xi_2$ 的常数因子 $\\frac{\\eta^2}{m^2}$ 后，缺级附近光强形状由偶函数 $G_N(\\xi_2) = \\xi_2^2\\left(\\frac{\\sin(N\\pi\\xi_2)}{N\\sin(\\pi\\xi_2)}\\right)^2$ 决定。\n4. 当 $N = 2$ 时，$\\frac{\\sin(2\\pi\\xi_2)}{2\\sin(\\pi\\xi_2)} = \\cos(\\pi\\xi_2)$，故 $G_2(\\xi_2) = \\xi_2^2\\cos^2(\\pi\\xi_2)$。对其求导得驻点方程：\n   $$2\\xi_2\\cos(\\pi\\xi_2)\\bigl[\\cos(\\pi\\xi_2) - \\pi\\xi_2\\sin(\\pi\\xi_2)\\bigr] = 0 \\implies \\pi\\xi_2\\tan(\\pi\\xi_2) = 1$$\n   解得 $\\pi\\xi_2^*(2) = 0.86033$，即 $\\xi_2^*(2) = 0.27385$，对称给出单缝零点左右两侧的两个较小极大 $\\phi_\\pm = 2\\pi(mq \\pm 0.27385)$。",
       "provenance": [
         {
           "docId": "report-main-78p",
@@ -3371,7 +3371,7 @@
         },
         {
           "key": "C",
-          "text": "在菲涅尔区内余弦因子 $\\cos\\phi$ 的最小值严格大于 $-1$"
+          "text": "在菲涅尔区内 $\\cos\\phi$ 的最小值严格大于 $-1$"
         },
         {
           "key": "D",
@@ -3791,7 +3791,7 @@
       "moduleTag": "光圈卷积",
       "proofNode": "傅里叶变换",
       "difficulty": "进阶",
-      "stemMarkdown": "设实偶单位积分卷积核 $k(x)$ 的傅里叶变换为 $K(\\omega) = \\int_{-\\infty}^{\\infty} k(x)\\cos(\\omega x)\\,\\mathrm{d}x$。将光滑单缝衍射函数 $f(x)$ 与余弦函数 $\\cos x$ 的乘积 $f(x)\\cos x$ 与 $k$ 卷积并按各阶矩展开时，卷积核对观测光强斜率与曲率的影响分别由 $K(1)$、$K'(1)$、$K''(1)$ 决定。下列哪一项恒等式正确表达了 $K'(\\omega)$、$K''(\\omega)$ 与积分的关系？",
+      "stemMarkdown": "设实偶单位积分卷积核 $k(x)$ 的傅里叶变换为 $K(\\omega) = \\int_{-\\infty}^{\\infty} k(x)\\cos(\\omega x)\\,\\mathrm{d}x$。将光滑单缝衍射函数 $f(x)$ 与余弦函数 $\\cos x$ 的乘积 $f(x)\\cos x$ 与 $k$ 卷积并按各阶矩展开时，卷积核对观测光强一阶导数与二阶导数的影响分别由 $K(1)$、$K'(1)$、$K''(1)$ 决定。下列哪一项恒等式正确表达了 $K'(\\omega)$、$K''(\\omega)$ 与积分的关系？",
       "options": [
         {
           "key": "A",
@@ -3936,7 +3936,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 相对误差低于 $1\\%$ 的结果来源于封闭公式与局部四次截断式自身之间的对比，与完整三角函数 $\\cos\\phi$ 衍射公式之间的误差属于不同比较对象。\n2. 当间距达到 $\\delta = 0.40$ 时，相位偏离暗纹达到 $1.3\\,\\mathrm{rad}$，$\\cos\\phi$ 的四阶与六阶泰勒展开项显著降低极大处曲率，使真实临界光圈宽度小于四次截断估计值。\n3. 因此在分析中应区分两种工具的用途：封闭公式用于说明 $2/3$ 次幂关系与四个物理因素的共同作用，与实验定量比对的临界值则由完整衍射公式的数值求解给出。",
+      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 相对误差低于 $1\\%$ 的结果来源于封闭公式与局部四次截断式自身之间的对比，与完整三角函数 $\\cos\\phi$ 衍射公式之间的误差属于不同比较对象。\n2. 当间距达到 $\\delta = 0.40$ 时，相位偏离暗纹达到 $1.3\\,\\mathrm{rad}$，$\\cos\\phi$ 的四阶与六阶泰勒展开项显著减小极大处的二阶导数幅值，使真实临界光圈宽度小于四次截断估计值。\n3. 因此在分析中应区分两种工具的用途：封闭公式用于说明 $2/3$ 次幂关系与四个物理因素的共同作用，与实验定量比对的临界值则由完整衍射公式的数值求解给出。",
       "provenance": [
         {
           "docId": "report-main-78p",
@@ -4320,7 +4320,7 @@
       "moduleTag": "可变双缝",
       "proofNode": "特征函数",
       "difficulty": "进阶",
-      "stemMarkdown": "连续可变双缝保持单缝宽度 $a = 0.04\\,\\mathrm{mm}$ 恒定，两缝中心距沿激光光斑截面连续线性变化。记波长为 $\\lambda$、双缝到接收面的距离为 $D$、屏上横向坐标为 $x$、光斑中心对应的缝距均值为 $d$、屏上干涉相位坐标为 $\\phi = 2\\pi d x / (\\lambda D)$，并记 $\\operatorname{sinc}(u) = \\frac{\\sin u}{u}$。将光斑内缝距相对均值的偏移 $\\delta d$ 建模为概率密度 $\\mathcal{P}(\\delta d)$，假设不同高度切片作非相干光强叠加。请推导平均后的干涉因子，证明条纹对比度乘以概率分布 $\\mathcal{P}$ 的特征函数模长：\n$$M(\\phi) = \\left|\\int_{-\\infty}^{\\infty} \\mathcal{P}(\\delta d)\\,\\mathrm{e}^{\\mathrm{j}\\frac{\\phi}{d}\\delta d}\\,\\mathrm{d}(\\delta d)\\right|$$\n并分别写出区间宽为 $\\bar{d}$ 的均匀分布 $\\delta d \\in [-\\bar{d}/2, +\\bar{d}/2]$ 与标准差为 $s$ 的高斯分布 $\\mathcal{N}(0, s^2)$ 对应的 $M(\\phi)$ 闭式解。",
+      "stemMarkdown": "连续可变双缝保持单缝宽度 $a = 0.04\\,\\mathrm{mm}$ 恒定，两缝中心距沿激光光斑截面连续线性变化。记波长为 $\\lambda$、双缝到接收面的距离为 $D$、屏上横向坐标为 $x$、光斑中心对应的缝距均值为 $d$、屏上干涉相位坐标为 $\\phi = 2\\pi d x / (\\lambda D)$，并记 $\\operatorname{sinc}(u) = \\frac{\\sin u}{u}$。将光斑内缝距相对均值的偏移 $\\delta d$ 建模为概率密度 $\\mathcal{P}(\\delta d)$，假设不同高度切片作非相干光强叠加。请计算光斑内各高度切片叠加后的平均余弦项，证明条纹对比度乘以概率分布 $\\mathcal{P}$ 的特征函数模长：\n$$M(\\phi) = \\left|\\int_{-\\infty}^{\\infty} \\mathcal{P}(\\delta d)\\,\\mathrm{e}^{\\mathrm{j}\\frac{\\phi}{d}\\delta d}\\,\\mathrm{d}(\\delta d)\\right|$$\n并分别写出区间宽为 $\\bar{d}$ 的均匀分布 $\\delta d \\in [-\\bar{d}/2, +\\bar{d}/2]$ 与标准差为 $s$ 的高斯分布 $\\mathcal{N}(0, s^2)$ 对应的 $M(\\phi)$ 闭式解。",
       "options": [],
       "answerKeys": [],
       "answerMarkdown": "**标准推导与答案：**\n1. 当局部缝距为 $d + \\delta d$ 时，同一观测点 $x$ 对应的干涉相位为 $\\phi_{\\text{局}} = \\frac{2\\pi (d + \\delta d) x}{\\lambda D} = \\phi + \\frac{\\phi}{d}\\delta d$。\n2. 对激光光斑内所有高度切片作非相干光强平均，交换取实部运算与积分次序：\n   $$\\langle\\cos\\phi_{\\text{局}}\\rangle = \\operatorname{Re}\\left\\{\\mathrm{e}^{\\mathrm{j}\\phi}\\int_{-\\infty}^{\\infty} \\mathcal{P}(\\delta d)\\,\\mathrm{e}^{\\mathrm{j}\\frac{\\phi}{d}\\delta d}\\,\\mathrm{d}(\\delta d)\\right\\}$$\n3. 若 $\\mathcal{P}(\\delta d)$ 关于 $0$ 偶对称，则特征函数 $\\hat{\\mathcal{P}}(t) = \\mathbb{E}[\\mathrm{e}^{\\mathrm{j}t\\,\\delta d}]$ 为纯实函数，取 $t = \\phi/d$ 即得对比度衰减因子 $M(\\phi) = |\\hat{\\mathcal{P}}(\\phi/d)|$。\n4. 两种典型光斑分布的闭式解如下：\n   - 均匀光斑 $\\delta d \\sim U[-\\bar{d}/2, \\bar{d}/2]$：$M_{\\text{均}}(\\phi) = \\left|\\frac{1}{\\bar{d}}\\int_{-\\bar{d}/2}^{\\bar{d}/2}\\cos\\!\\left(\\frac{\\phi}{d}u\\right)\\mathrm{d}u\\right| = \\left|\\operatorname{sinc}\\!\\left(\\frac{\\bar{d}\\,\\phi}{2d}\\right)\\right|$；\n   - 高斯激光光斑 $\\delta d \\sim \\mathcal{N}(0, s^2)$：$M_{\\text{高}}(\\phi) = \\exp\\!\\left[-\\frac{1}{2}\\left(\\frac{s\\,\\phi}{d}\\right)^2\\right]$。",
@@ -4431,7 +4431,7 @@
       "moduleTag": "可变双缝",
       "proofNode": "可变双缝",
       "difficulty": "基础",
-      "stemMarkdown": "在连续可变双缝实验中，记波长为 $\\lambda$、双缝到接收面的距离为 $D$、光斑中心缝距为 $d$、光斑覆盖缝距跨度为 $\\bar{d}$、固定探测光圈宽度为 $w$、条纹间距为 $\\Delta x = \\lambda D / d$、$\\operatorname{sinc}(u) = \\frac{\\sin u}{u}$。在固定干涉级次 $k$ 即 $\\phi = 2k\\pi$ 处，均匀光斑下可变双缝特征函数对比度衰减因子 $\\left|\\operatorname{sinc}\\!\\left(\\frac{\\bar{d}\\phi}{2d}\\right)\\right|$ 的自变量 $\\frac{\\bar{d}\\phi}{2d} = \\frac{\\pi k \\bar{d}}{d}$ 反而随 $d$ 增大而减小；但实验在固定空间观测窗口内测得中心附近条纹对比度随 $d$ 增大从 $0.94$ 依次降至 $0.50$、$0.04$ 直至 $0$。造成这一现象的主导物理原因是哪一项？",
+      "stemMarkdown": "在连续可变双缝实验中，记波长为 $\\lambda$、双缝到接收面的距离为 $D$、光斑中心缝距为 $d$、光斑覆盖缝距跨度为 $\\bar{d}$、固定探测光圈宽度为 $w$、条纹间距为 $\\Delta x = \\lambda D / d$、$\\operatorname{sinc}(u) = \\frac{\\sin u}{u}$。在固定干涉级次 $k$ 即 $\\phi = 2k\\pi$ 处，均匀光斑下缝距变化引入的衰减系数为 $\\left|\\operatorname{sinc}\\!\\left(\\frac{\\bar{d}\\phi}{2d}\\right)\\right|$，其自变量 $\\frac{\\bar{d}\\phi}{2d} = \\frac{\\pi k \\bar{d}}{d}$ 反而随 $d$ 增大而减小；但实验在固定空间观测窗口内测得中心附近条纹对比度随 $d$ 增大从 $0.94$ 依次降至 $0.50$、$0.04$ 直至 $0$。造成这一现象的主导物理原因是哪一项？",
       "options": [
         {
           "key": "A",
@@ -5516,7 +5516,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 均匀量化噪声方差为 $B^2/12$，当信号幅值只占几个最小分度时，离散量化误差会明显改变微弱极值曲率的测量结果。\n2. 记中央零级主极大峰值光强为 $I_0$。实测采用 $6$ 个光圈宽度与低、中、高 $3$ 种增益组合扫描：低增益完整记录线性区内的中央主极大，高增益清晰分辨 $10^{-4} I_0$ 量级的暗纹极小与缺级处弱极大；剔除高增益饱和区后联合拟合，即可同时兼顾宽动态范围与弱光分辨率。",
+      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 均匀量化噪声方差为 $B^2/12$，当信号幅值只占几个最小分度时，离散量化误差会明显改变微弱极值附近二阶导数的测量结果。\n2. 记中央零级主极大峰值光强为 $I_0$。实测采用 $6$ 个光圈宽度与低、中、高 $3$ 种增益组合扫描：低增益完整记录线性区内的中央主极大，高增益清晰分辨 $10^{-4} I_0$ 量级的暗纹极小与缺级处弱极大；剔除高增益饱和区后联合拟合，即可同时兼顾宽动态范围与弱光分辨率。",
       "provenance": [
         {
           "docId": "optics-ref-01-pasco-os-8441-wireless-diffraction",
@@ -6099,7 +6099,7 @@
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 对任意频谱支集含于 $[-\\Omega, \\Omega]$ 的有界整函数，伯恩斯坦不等式及 1937 年 Duffin 与 Schaeffer 的推广结论保证 $\\sup_{x\\in\\mathbb{R}}|f'(x)| \\le \\Omega\\sup_{x\\in\\mathbb{R}}|f(x)|$，等号在纯正弦函数 $\\sin(\\Omega x)$ 处取到。\n2. 反复应用该结论可得任意 $k$ 阶导数上界 $\\|f^{(k)}\\|_\\infty \\le \\Omega^k\\|f\\|_\\infty$，从而严格约束带限衍射光强的局部曲率与高阶余项。",
+      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 对任意频谱支集含于 $[-\\Omega, \\Omega]$ 的有界整函数，伯恩斯坦不等式及 1937 年 Duffin 与 Schaeffer 的推广结论保证 $\\sup_{x\\in\\mathbb{R}}|f'(x)| \\le \\Omega\\sup_{x\\in\\mathbb{R}}|f(x)|$，等号在纯正弦函数 $\\sin(\\Omega x)$ 处取到。\n2. 反复应用该结论可得任意 $k$ 阶导数上界 $\\|f^{(k)}\\|_\\infty \\le \\Omega^k\\|f\\|_\\infty$，从而严格约束带限衍射光强的二阶导数与高阶余项。",
       "provenance": [
         {
           "docId": "optics-ref-44-duffin-schaeffer-1937-inequalities-functions",
@@ -6309,7 +6309,7 @@
       "stemMarkdown": "在双缝菲涅尔衍射的缺级区附近，记缝距为 $d$、波长为 $\\lambda$、双缝到接收面的距离为 $D$、入射波前曲率半径为 $R$，两缝衍射中心相对偏移参数为 $\\tau = \\frac{d^2}{2\\lambda D}(1 + D/R)$。当 $\\tau$ 从下方趋近于局域极大与相邻极小重合消失的临界值 $\\tau_c$ 时，较窄一侧局域极大的位置 $x_{\\text{峰}}$ 随参数移动的灵敏度发散，满足 $\\left|\\frac{\\mathrm{d}x_{\\text{峰}}}{\\mathrm{d}\\tau}\\right| \\sim (\\tau_c - \\tau)^{-1/2} \\to \\infty$。记光强分布为 $I(x; \\tau)$、读数噪声标准差为 $\\sigma(x)$，整条曲线的费雪信息定义为 $\\mathcal{F}(\\tau) = \\int \\frac{1}{\\sigma^2(x)}\\left(\\frac{\\partial I(x; \\tau)}{\\partial \\tau}\\right)^2\\mathrm{d}x$，对应无偏估计方差的克拉美-罗下界为 $1/\\mathcal{F}(\\tau)$。一种常见直觉认为把实验调至临界值附近可以获得发散的费雪信息与趋于零的克拉美-罗下界，实现超高精度测量 $\\tau$。请从峰顶定位方差和整条曲线费雪信息两个角度，证明为何在临界值附近实际测量精度保持有限。",
       "options": [],
       "answerKeys": [],
-      "answerMarkdown": "**标准推导与答案：**\n1. 从峰顶定位误差来看，灵敏度发散与峰顶曲率趋零互相抵消：\n   - 在局域极大与极小重合消失的临界值 $\\tau \\to \\tau_c^-$ 附近，局部光强呈三次拐点形态，峰顶二阶导数幅值按平方根规律趋于零：$|I''(x_{\\text{峰}})| \\sim (\\tau_c - \\tau)^{1/2} \\to 0$。\n   - 在标准差为 $\\sigma_{\\text{噪}}$ 的加性噪声下，寻找峰顶位置 $I'(x_{\\text{峰}}) = 0$ 的统计不确定度满足 $\\sigma(x_{\\text{峰}}) \\propto \\frac{\\sigma_{\\text{噪}}}{|I''(x_{\\text{峰}})|} \\sim (\\tau_c - \\tau)^{-1/2} \\to \\infty$。\n   - 将峰值位置换算为参数 $\\tau$ 的估计不确定度时，两个奇异指数精确抵消：\n   $$\\sigma(\\hat{\\tau}) \\sim \\frac{\\sigma(x_{\\text{峰}})}{|\\mathrm{d}x_{\\text{峰}}/\\mathrm{d}\\tau|} \\sim \\frac{(\\tau_c - \\tau)^{-1/2}}{(\\tau_c - \\tau)^{-1/2}} = O(1)$$\n2. 从整条曲线的费雪信息来看：\n   - 连续光强 $I(x; \\tau)$ 是 $\\tau$ 的光滑解析函数，费雪信息积分\n   $$\\mathcal{F}(\\tau) = \\int \\frac{1}{\\sigma^2(x)}\\left(\\frac{\\partial I(x; \\tau)}{\\partial \\tau}\\right)^2\\mathrm{d}x$$\n   在跨过临界值 $\\tau_c = 0.224$ 时始终保持光滑有界，连续过渡。\n   - 定量计算还表明，单个缺级窗口仅包含 $41\\%$ 至 $44\\%$ 的单光子散粒噪声费雪信息。因此临界值附近只适合定性判断极大值是否存在，整条曲线的克拉美-罗下界精度始终有限。",
+      "answerMarkdown": "**标准推导与答案：**\n1. 从峰顶定位误差来看，灵敏度发散与峰顶二阶导数幅值 $|I''(x_{\\text{峰}})|$ 趋零互相抵消：\n   - 在局域极大与极小重合消失的临界值 $\\tau \\to \\tau_c^-$ 附近，局部光强呈三次拐点形态，峰顶二阶导数幅值按平方根规律趋于零：$|I''(x_{\\text{峰}})| \\sim (\\tau_c - \\tau)^{1/2} \\to 0$。\n   - 在标准差为 $\\sigma_{\\text{噪}}$ 的加性噪声下，寻找峰顶位置 $I'(x_{\\text{峰}}) = 0$ 的统计不确定度满足 $\\sigma(x_{\\text{峰}}) \\propto \\frac{\\sigma_{\\text{噪}}}{|I''(x_{\\text{峰}})|} \\sim (\\tau_c - \\tau)^{-1/2} \\to \\infty$。\n   - 将峰值位置换算为参数 $\\tau$ 的估计不确定度时，两个奇异指数精确抵消：\n   $$\\sigma(\\hat{\\tau}) \\sim \\frac{\\sigma(x_{\\text{峰}})}{|\\mathrm{d}x_{\\text{峰}}/\\mathrm{d}\\tau|} \\sim \\frac{(\\tau_c - \\tau)^{-1/2}}{(\\tau_c - \\tau)^{-1/2}} = O(1)$$\n2. 从整条曲线的费雪信息来看：\n   - 连续光强 $I(x; \\tau)$ 是 $\\tau$ 的光滑解析函数，费雪信息积分\n   $$\\mathcal{F}(\\tau) = \\int \\frac{1}{\\sigma^2(x)}\\left(\\frac{\\partial I(x; \\tau)}{\\partial \\tau}\\right)^2\\mathrm{d}x$$\n   在跨过临界值 $\\tau_c = 0.224$ 时始终保持光滑有界，连续过渡。\n   - 定量计算还表明，单个缺级窗口仅包含 $41\\%$ 至 $44\\%$ 的单光子散粒噪声费雪信息。因此临界值附近只适合定性判断极大值是否存在，整条曲线的克拉美-罗下界精度始终有限。",
       "provenance": [
         {
           "docId": "study-ly-fisher",
@@ -6595,11 +6595,11 @@
       "paperId": 8,
       "num": 10,
       "type": "单选题",
-      "title": "峰顶曲率下界 $R_0$ 的作用",
+      "title": "二阶导数下界 $-I''(\\phi^*) \\ge R_0 > 0$ 的作用",
       "moduleTag": "参数估计",
       "proofNode": "峰顶曲率下界",
       "difficulty": "基础",
-      "stemMarkdown": "记衍射光强关于相位 $\\phi$ 的函数为 $I(\\phi)$，其局域极大值位置为 $\\phi^*$。分析微小扰动 $\\delta I(\\phi)$ 引起的极值位置偏移 $\\Delta\\phi$ 时，常要求峰顶负二阶导数满足 $-I''(\\phi^*) \\ge R_0 > 0$。为何必须要求 $R_0 > 0$？",
+      "stemMarkdown": "记衍射光强关于相位 $\\phi$ 的函数为 $I(\\phi)$，其局域极大值位置为 $\\phi^*$。分析微小扰动 $\\delta I(\\phi)$ 引起的极值位置偏移 $\\Delta\\phi$ 时，常要求 $-I''(\\phi^*) \\ge R_0 > 0$。为何必须要求 $R_0 > 0$？",
       "options": [
         {
           "key": "A",
@@ -6607,7 +6607,7 @@
         },
         {
           "key": "B",
-          "text": "峰顶负二阶导数下界 $R_0$ 与入射激光波前曲率半径 $R$ 是同一个物理量"
+          "text": "下界 $R_0$ 与入射激光波前曲率半径 $R$ 是同一个物理量"
         },
         {
           "key": "C",
@@ -6615,13 +6615,13 @@
         },
         {
           "key": "D",
-          "text": "峰顶负二阶导数越大，极值位置测量结果对随机光强噪声越敏感"
+          "text": "$-I''(\\phi^*)$ 越大，极值位置测量结果对随机光强噪声越敏感"
         }
       ],
       "answerKeys": [
         "A"
       ],
-      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 设原光强函数在 $\\phi^*$ 处满足 $I'(\\phi^*) = 0$ 且 $I''(\\phi^*) \\le -R_0 < 0$；加入微扰 $\\delta I$ 后，新驻点满足 $0 = I'(\\phi^* + \\Delta\\phi) + \\delta I'(\\phi^* + \\Delta\\phi) \\sim I''(\\phi^*)\\Delta\\phi + \\delta I'(\\phi^*)$，由此可得 $|\\Delta\\phi| \\le \\frac{\\|\\delta I'\\|_\\infty}{R_0}$。\n2. 这一关系同时说明了三件事：多缝主极大处二阶导数幅值随缝数 $N$ 按 $(N^2-1)/6$ 增长时峰位偏移迅速缩小，缺级临界值处峰顶曲率趋零时峰位定位方差发散，以及曲线拟合中峰位误差随峰顶曲率增大而减小。",
+      "answerMarkdown": "**答案：A**\n\n**解析：**\n1. 设原光强函数在 $\\phi^*$ 处满足 $I'(\\phi^*) = 0$ 且 $I''(\\phi^*) \\le -R_0 < 0$；加入微扰 $\\delta I$ 后，新驻点满足 $0 = I'(\\phi^* + \\Delta\\phi) + \\delta I'(\\phi^* + \\Delta\\phi) \\sim I''(\\phi^*)\\Delta\\phi + \\delta I'(\\phi^*)$，由此可得 $|\\Delta\\phi| \\le \\frac{\\|\\delta I'\\|_\\infty}{R_0}$。\n2. 这一关系同时说明了三件事：多缝主极大处 $-F_N''(2k\\pi)$ 随缝数 $N$ 按 $(N^2-1)/6$ 增长时峰位偏移迅速缩小，缺级临界值处 $|I''(\\phi^*)|$ 趋零时峰位定位方差发散，以及曲线拟合中峰位误差随 $|I''(\\phi^*)|$ 增大而减小。",
       "provenance": [
         {
           "docId": "report-main-78p",
@@ -6742,7 +6742,7 @@
         "C",
         "D"
       ],
-      "answerMarkdown": "**答案：A、B、C、D**\n\n**解析：**\n1. Laguerre 不等式保证零点全为实数的衍射因子满足严格对数凹性，配合对称水平截线的中点性质可确定单个主极大区间内极值点唯一。\n2. 变分法基本引理将积分恒等式转化为逐点相等关系，从而唯一确定矩形光圈的点扩散核形式。\n3. Bernstein 不等式依据频谱带限特性给出衍射光强曲线斜率与高阶导数的上界。\n4. 舒尔补与 KKT 条件下的正交约束在联合最小二乘中消除残差项与物理雅可比列空间的交叉项，保持物理参数块海森矩阵正定。",
+      "answerMarkdown": "**答案：A、B、C、D**\n\n**解析：**\n1. Laguerre 不等式保证零点全为实数的 $\\operatorname{sinc}(\\eta\\phi/2)$ 与 $\\cos(\\phi/2)$满足严格对数凹性，配合对称水平截线的中点性质可确定单个主极大区间内极值点唯一。\n2. 变分法基本引理将积分恒等式转化为逐点相等关系，从而唯一确定矩形光圈的点扩散核形式。\n3. Bernstein 不等式依据频谱带限特性给出衍射光强曲线斜率与高阶导数的上界。\n4. 舒尔补与 KKT 条件下的正交约束在联合最小二乘中消除残差项与物理雅可比列空间的交叉项，保持物理参数块海森矩阵正定。",
       "provenance": [
         {
           "docId": "study-cardon-laguerre",
@@ -7416,7 +7416,7 @@
       "options": [
         {
           "key": "A",
-          "text": "薄透镜方案保持完全同一片物理狭缝 $(a, d)$ 与同一探测光圈不变，排除了不同狭缝盘之间缝宽与缝距之比 $a/d$ 加工差异的干扰，只改变波前因子 $(1+D/R)$ 即可在 $4\\text{–}6$ 学时内增大或减小 $\\tau$"
+          "text": "薄透镜方案保持完全同一片物理狭缝 $(a, d)$ 与同一探测光圈不变，排除了不同狭缝盘之间缝宽与缝距之比 $a/d$ 加工差异的干扰，只改变 $(1 + D/R)$ 即可在 $4\\text{–}6$ 学时内增大或减小 $\\tau$"
         },
         {
           "key": "B",
