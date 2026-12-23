@@ -23,6 +23,9 @@ import {
   Layers,
   List,
   Loader2,
+  Maximize2,
+  GitBranch,
+  Link2,
   Pause,
   Play,
   RotateCcw,
@@ -44,6 +47,7 @@ import type {
   PaperSubmission,
   PracticeState,
   ProvenanceAnchor,
+  QuestionFigure,
   QuestionType,
   SelfRating,
   StudyDataset,
@@ -65,9 +69,11 @@ import {
   buildStandardExam100Markdown,
   buildWrongBookMarkdown,
   downloadTextFile,
+  getQuestionConnections,
   hydrateReinforceEntries,
   loadShuffleEnabled,
   loadStoredReinforcementMap,
+  resolvePendingRetriesForQuestion,
   saveShuffleEnabled,
   saveStoredReinforcementMap,
   serializeReinforceEntries,
@@ -391,10 +397,14 @@ export function MockExamBank({
   const reinforceAttemptsRef = useRef<Record<string, ReinforceAttemptState>>({});
   const reinfSeqRef = useRef<number>(1);
 
-  // Wrong / SRS redo session unlock state
+  // Wrong / SRS / Custom redo session unlock state
   const [tabRedoAnswered, setTabRedoAnswered] = useState<Record<string, boolean>>({});
+  const [tabRedoDraftSelected, setTabRedoDraftSelected] = useState<Record<string, string[]>>({});
   const [retainedReviewIds, setRetainedReviewIds] = useState<string[]>([]);
   const [reviewRedoNonce, setReviewRedoNonce] = useState(0);
+  const [customRedoMode, setCustomRedoMode] = useState(false);
+  const [customReturnPaperId, setCustomReturnPaperId] = useState<number | null>(null);
+  const [lightboxFig, setLightboxFig] = useState<QuestionFigure | null>(null);
 
   // Custom quiz builder state
   const allTracks = useMemo(
@@ -531,7 +541,8 @@ export function MockExamBank({
     return out;
   }, [dataset.papers, practice]);
 
-  const isReviewRedoTab = bankTab === 'wrong' || bankTab === 'srs';
+  const isReviewRedoTab =
+    bankTab === 'wrong' || bankTab === 'srs' || (bankTab === 'custom' && customRedoMode);
 
   // Active deck metadata
   const activeDeckInfo = useMemo(() => {
@@ -934,6 +945,59 @@ export function MockExamBank({
     [deckReinfKey, persistReinforceState],
   );
 
+  // Close figure lightbox on Escape
+  useEffect(() => {
+    if (!lightboxFig) return;
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxFig(null);
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => window.removeEventListener('keydown', onEsc);
+  }, [lightboxFig]);
+
+  const jumpToQuestionInPaper = useCallback(
+    (qid: string) => {
+      const targetQ = qById.get(qid);
+      if (!targetQ) return;
+      const pqs = dataset.questions.filter((q) => q.paperId === targetQ.paperId);
+      const idx = Math.max(
+        0,
+        pqs.findIndex((q) => q.id === targetQ.id),
+      );
+      setCustomRedoMode(false);
+      setBrowseReturnActive(false);
+      setBankTab('paper');
+      setSelectedPaperId(targetQ.paperId);
+      setTypeFilter('all');
+      setCurIndex(idx);
+      setLastSubmission(null);
+      window.setTimeout(() => {
+        quizAreaRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
+    },
+    [qById, dataset.questions],
+  );
+
+  const currentConnections = useMemo(() => {
+    if (!currentQ) return { prevStep: null, nextStep: null, related: [] };
+    return getQuestionConnections(currentQ, dataset.questions, 4);
+  }, [currentQ, dataset.questions]);
+
+  const cleanupMasteredRetries = useCallback(
+    (masteredQid: string) => {
+      const res = resolvePendingRetriesForQuestion(
+        reinforceQueueRef.current,
+        reinforceAttemptsRef.current,
+        masteredQid,
+      );
+      if (!res.changed) return;
+      reinforceQueueRef.current = res.nextQueue;
+      setReinforceQueue(res.nextQueue);
+      persistReinforceState(deckReinfKey, res.nextQueue, reinforceAttemptsRef.current, false);
+    },
+    [deckReinfKey, persistReinforceState],
+  );
+
   // Option pick handler
   const handlePickOption = (origKey: string) => {
     if (!currentQ || !currentSlot) return;
@@ -960,14 +1024,17 @@ export function MockExamBank({
       if (autoGrade && !ok) {
         triggerReinforcementForMisses([currentQ], true, safeIndex - activeQuestions.length);
       } else if (autoGrade && ok) {
-        showToast('强化巩固答对！');
+        onApplySrsOutcome(currentQ.id, true);
+        showToast('强化巩固答对，已推进复习进度！');
       }
       return;
     }
 
     if (!isFreshRedoSlot && practice.submittedKeys[currentQ.id]) return;
 
-    const prevSel = isFreshRedoSlot ? [] : practice.selectedOptions[currentQ.id] ?? [];
+    const prevSel = isFreshRedoSlot
+      ? (tabRedoDraftSelected[currentQ.id] ?? [])
+      : (practice.selectedOptions[currentQ.id] ?? []);
     const nextSel = isMulti
       ? prevSel.includes(origKey)
         ? prevSel.filter((k) => k !== origKey)
@@ -977,9 +1044,18 @@ export function MockExamBank({
     const shouldGradeNow = !isMulti && (quizRuleMode === 'instant' || isReviewRedoTab);
     const isOk = shouldGradeNow ? isExactMatch(nextSel, currentQ.answerKeys) : false;
 
+    if (isFreshRedoSlot && isMulti) {
+      setTabRedoDraftSelected((prev) => ({ ...prev, [currentQ.id]: nextSel }));
+    }
+
     if (isReviewRedoTab && shouldGradeNow) {
       setRetainedReviewIds((prev) => (prev.includes(currentQ.id) ? prev : [...prev, currentQ.id]));
       setTabRedoAnswered((prev) => ({ ...prev, [currentQ.id]: true }));
+      setTabRedoDraftSelected((prev) => {
+        const next = { ...prev };
+        delete next[currentQ.id];
+        return next;
+      });
     }
 
     onChangePractice((prev) => {
@@ -1011,8 +1087,11 @@ export function MockExamBank({
       onApplySrsOutcome(currentQ.id, isOk);
       if (!isOk) {
         triggerReinforcementForMisses([currentQ], false);
-      } else if (isReviewRedoTab) {
-        showToast('错题重做答对，已推进 1/3/7 天复习阶段！');
+      } else {
+        cleanupMasteredRetries(currentQ.id);
+        if (isReviewRedoTab) {
+          showToast('重做答对，已推进 1/3/7 天复习阶段！');
+        }
       }
     }
   };
@@ -1027,20 +1106,29 @@ export function MockExamBank({
       if (!ok) {
         triggerReinforcementForMisses([currentQ], true, safeIndex - activeQuestions.length);
       } else {
-        showToast('多选强化答对！');
+        onApplySrsOutcome(currentQ.id, true);
+        showToast('多选强化答对，已推进复习进度！');
       }
       return;
     }
 
-    const picked = practice.selectedOptions[currentQ.id] ?? [];
+    const picked = isFreshRedoSlot
+      ? (tabRedoDraftSelected[currentQ.id] ?? [])
+      : (practice.selectedOptions[currentQ.id] ?? []);
     if (picked.length === 0) return;
     const ok = isExactMatch(picked, currentQ.answerKeys);
     if (isReviewRedoTab) {
       setRetainedReviewIds((prev) => (prev.includes(currentQ.id) ? prev : [...prev, currentQ.id]));
       setTabRedoAnswered((prev) => ({ ...prev, [currentQ.id]: true }));
+      setTabRedoDraftSelected((prev) => {
+        const next = { ...prev };
+        delete next[currentQ.id];
+        return next;
+      });
     }
     onChangePractice((prev) => ({
       ...prev,
+      selectedOptions: { ...prev.selectedOptions, [currentQ.id]: picked },
       submittedKeys: { ...prev.submittedKeys, [currentQ.id]: true },
       doneKeys: { ...prev.doneKeys, [currentQ.id]: true },
       attemptHistory: {
@@ -1060,6 +1148,11 @@ export function MockExamBank({
     onApplySrsOutcome(currentQ.id, ok);
     if (!ok) {
       triggerReinforcementForMisses([currentQ], false);
+    } else {
+      cleanupMasteredRetries(currentQ.id);
+      if (isReviewRedoTab) {
+        showToast('多选重做答对，已推进复习阶段！');
+      }
     }
   };
 
@@ -1078,6 +1171,9 @@ export function MockExamBank({
       }));
       if (rating === 'missed') {
         triggerReinforcementForMisses([currentQ], true, safeIndex - activeQuestions.length);
+      } else if (rating === 'mastered') {
+        onApplySrsOutcome(currentQ.id, true);
+        showToast('强化推导已标记掌握，已推进复习进度！');
       }
       return;
     }
@@ -1107,8 +1203,11 @@ export function MockExamBank({
     onApplySrsOutcome(currentQ.id, rating === 'mastered');
     if (rating === 'missed') {
       triggerReinforcementForMisses([currentQ], false);
-    } else if (rating === 'mastered' && isReviewRedoTab) {
-      showToast('推导题已标记掌握，复习阶段已推进！');
+    } else if (rating === 'mastered') {
+      cleanupMasteredRetries(currentQ.id);
+      if (isReviewRedoTab) {
+        showToast('推导题已标记掌握，复习阶段已推进！');
+      }
     }
   };
 
@@ -1138,6 +1237,11 @@ export function MockExamBank({
         selectedOptions: nextSel,
         selfRatings: nextRate,
       };
+    });
+    setTabRedoDraftSelected((prev) => {
+      const next = { ...prev };
+      delete next[currentQ.id];
+      return next;
     });
     if (isReviewRedoTab) {
       setTabRedoAnswered((prev) => {
@@ -1446,13 +1550,21 @@ export function MockExamBank({
     showToast(`已开启第 ${currentRound + 1} 轮重刷，选项已重新乱序`);
   };
 
-  const handleDrillIds = (ids: string[], label: string, fromBrowse = false) => {
+  const handleDrillIds = (ids: string[], label: string, fromBrowse = false, redoMode = false) => {
     const picked = ids.map((id) => qById.get(id)).filter((x): x is StudyQuestion => Boolean(x));
     if (picked.length === 0) return;
     const nextSid = customSessionId + 1;
     setCustomSessionId(nextSid);
     setCustomSessionIds(picked.map((q) => q.id));
     setCustomSessionTitle(label);
+    setCustomRedoMode(redoMode);
+    setCustomReturnPaperId(bankTab === 'paper' ? selectedPaperId : null);
+    if (redoMode) {
+      setTabRedoAnswered({});
+      setTabRedoDraftSelected({});
+      setRetainedReviewIds([]);
+      setReviewRedoNonce((n) => n + 1);
+    }
     setTypeFilter('all');
     setBrowseReturnActive(fromBrowse);
     setBankTab('custom');
@@ -1629,7 +1741,7 @@ export function MockExamBank({
     const sel = isReinforceSlot
       ? retryLocal?.selected ?? []
       : isFreshRedoSlot
-        ? []
+        ? (tabRedoDraftSelected[currentQ.id] ?? [])
         : practice.selectedOptions[currentQ.id] ?? [];
     const submitted = isReinforceSlot
       ? Boolean(retryLocal?.submitted)
@@ -2104,6 +2216,8 @@ export function MockExamBank({
                 handleDrillIds(
                   deckWrongQuestions.map((q) => q.id),
                   `错题重做 · ${activeDeckInfo.title} · ${deckWrongQuestions.length} 题`,
+                  false,
+                  true,
                 );
                 onSelectCell?.();
               }}
@@ -2133,6 +2247,7 @@ export function MockExamBank({
               className="btn btn--secondary btn--full"
               onClick={() => {
                 setTabRedoAnswered({});
+                setTabRedoDraftSelected({});
                 setRetainedReviewIds([]);
                 setShowAnswerMap({});
                 setReviewRedoNonce((n) => n + 1);
@@ -2196,7 +2311,7 @@ export function MockExamBank({
             题、推导与诊断{' '}
             {(dataset.summary.typeCounts['推导步题'] ?? 0) +
               (dataset.summary.typeCounts['实验诊断题'] ?? 0)}{' '}
-            题及 {dataset.summary.totalProvenanceLinks} 处原书切片溯源，支持 100 分全真组卷、三遍穿插强化与多轮乱序重刷。
+            题及 {dataset.summary.totalProvenanceLinks} 处原书切片溯源，支持 100 分全真组卷、错题穿插强化与多轮乱序重刷。
           </p>
         </div>
         <div className="page-header__meta">
@@ -2235,7 +2350,7 @@ export function MockExamBank({
             <Upload size={14} aria-hidden="true" />
             <span>导入备份</span>
           </button>
-          <UsageTipPopover summary="支持即时判分与整卷模考双模式；键盘 A–D 或 1–4 可快速作答，← / → 切换上一题与下一题。答错后自动在答题卡末尾穿插追加 3 遍原题重刷与同考点关联题，并支持 100 分全真组卷与一键导出。" />
+          <UsageTipPopover summary="支持即时判分与整卷模考双模式；键盘 A–D 或 1–4 可快速作答，← / → 切换上一题与下一题。答错后自动在答题卡末尾穿插追加 2 遍原题重刷与 3 道同考点关联题，并支持 100 分全真组卷、前后流程直跳与一键截图复制。" />
           <input
             ref={importInputRef}
             type="file"
@@ -3029,6 +3144,8 @@ export function MockExamBank({
                   handleDrillIds(
                     lastSubmission.wrongQuestionIds,
                     `消灭错题 · ${lastSubmission.wrongQuestionIds.length} 题`,
+                    false,
+                    true,
                   )
                 }
               >
@@ -3039,13 +3156,13 @@ export function MockExamBank({
         </section>
       )}
 
-      {/* Wrong / SRS Redo Banner */}
+      {/* Wrong / SRS / Custom Redo Banner */}
       {isReviewRedoTab && activeQuestions.length > 0 && (
         <div className="reinforce-banner wrong-redo-banner" role="region" aria-label="错题重做控制栏">
           <div className="reinforce-banner__main">
             <RotateCcw size={16} aria-hidden="true" />
             <span>
-              <strong>错题重做模式已自动解锁：</strong>
+              <strong>{bankTab === 'custom' ? `${customSessionTitle}已解锁：` : '错题重做模式已自动解锁：'}</strong>
               所有选项已自动解锁并重新乱序，直接点击选项即可重做；当前已重做{' '}
               <strong className="num">
                 {Object.keys(tabRedoAnswered).length}/{activeQuestions.length}
@@ -3053,20 +3170,38 @@ export function MockExamBank({
               题。
             </span>
           </div>
-          <button
-            type="button"
-            className="btn btn--primary btn--xs"
-            onClick={() => {
-              setTabRedoAnswered({});
-              setRetainedReviewIds([]);
-              setShowAnswerMap({});
-              setReviewRedoNonce((n) => n + 1);
-              setCurIndex(0);
-              showToast('已重新乱序当前页错题队列');
-            }}
-          >
-            重新乱序再刷一轮
-          </button>
+          <div className="btn-group">
+            {bankTab === 'custom' && customReturnPaperId !== null && (
+              <button
+                type="button"
+                className="btn btn--secondary btn--xs"
+                onClick={() => {
+                  setCustomRedoMode(false);
+                  setBankTab('paper');
+                  setSelectedPaperId(customReturnPaperId);
+                  setCurIndex(0);
+                }}
+              >
+                <ArrowLeft size={13} aria-hidden="true" />
+                <span>返回原套卷</span>
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn btn--primary btn--xs"
+              onClick={() => {
+                setTabRedoAnswered({});
+                setTabRedoDraftSelected({});
+                setRetainedReviewIds([]);
+                setShowAnswerMap({});
+                setReviewRedoNonce((n) => n + 1);
+                setCurIndex(0);
+                showToast('已重新乱序当前重做队列');
+              }}
+            >
+              重新乱序再刷一轮
+            </button>
+          </div>
         </div>
       )}
 
@@ -3139,7 +3274,44 @@ export function MockExamBank({
                 const srsStatus = formatSrsStatus(srsState[currentQ.id], nowTs);
                 return (
                   <section className="quiz-main" aria-label="当前刷题作答区">
-                    {/* Screenshot Capture Scope: Title + Stem + Options + User Answer ONLY (excludes solution & provenance) */}
+                    {/* Reinforcement Context Strip when practicing a retry/related slot */}
+                    {currentSlot.isReinforce && currentSlot.reinforceEntry && (
+                      <div className="reinf-context-bar" role="status">
+                        <div className="reinf-context-bar__text">
+                          <Zap size={14} aria-hidden="true" />
+                          <span>
+                            <strong>
+                              {currentSlot.reinforceEntry.role === 'retry'
+                                ? '错题原题巩固'
+                                : '关联考点加练'}
+                            </strong>
+                            {' · '}
+                            {currentSlot.reinforceEntry.reasons.join(' · ')}
+                          </span>
+                        </div>
+                        {currentSlot.reinforceEntry.originId !== currentQ.id && (
+                          <button
+                            type="button"
+                            className="btn btn--secondary btn--xs"
+                            onClick={() => {
+                              const originIdx = activeQuestions.findIndex(
+                                (q) => q.id === currentSlot.reinforceEntry?.originId,
+                              );
+                              if (originIdx >= 0) {
+                                setCurIndex(originIdx);
+                              } else if (currentSlot.reinforceEntry) {
+                                jumpToQuestionInPaper(currentSlot.reinforceEntry.originId);
+                              }
+                            }}
+                          >
+                            <ArrowLeft size={12} aria-hidden="true" />
+                            <span>查看触发原题 {currentSlot.reinforceEntry.originId}</span>
+                          </button>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Screenshot Capture Scope: Title + Stem + Embedded Figures + Options + User Answer ONLY (excludes solution & provenance) */}
                     <div ref={captureAreaRef} className="quiz-capture-scope">
                     {/* Question Meta Header */}
                     <header className="quiz-card-head">
@@ -3289,6 +3461,66 @@ export function MockExamBank({
                       <div className="exam-rich">
                         <RichMathMarkdown content={currentQ.stemMarkdown} />
                       </div>
+                      {currentQ.figures && currentQ.figures.length > 0 && (
+                        <div className="q-figures-gallery" aria-label="题目引用原图与原表">
+                          {currentQ.figures.map((fig) => (
+                            <figure key={fig.id} className="q-figure-card">
+                              <div className="q-figure-card__head">
+                                <span className="q-figure-card__label">
+                                  <span className="badge badge--accent badge--xs">{fig.label}</span>
+                                  <span className="q-figure-card__cap">{fig.caption}</span>
+                                </span>
+                                <div className="btn-group" data-capture-exclude="true">
+                                  <button
+                                    type="button"
+                                    className="btn btn--secondary btn--xs"
+                                    onClick={() => setLightboxFig(fig)}
+                                  >
+                                    <Maximize2 size={12} aria-hidden="true" />
+                                    <span>放大查看</span>
+                                  </button>
+                                  <button
+                                    type="button"
+                                    className="btn btn--ghost btn--xs"
+                                    onClick={() =>
+                                      onOpenDrawer({
+                                        docId: 'report-main-78p',
+                                        page: fig.page,
+                                        initialMode: 'full',
+                                        role: '主报告原文',
+                                        whyRelevant: `查看 ${fig.label} 所在报告第 ${fig.page} 页`,
+                                      })
+                                    }
+                                  >
+                                    <BookOpen size={12} aria-hidden="true" />
+                                    <span>p.{fig.page}</span>
+                                  </button>
+                                </div>
+                              </div>
+                              <div
+                                className="q-figure-card__img-wrap"
+                                onClick={() => setLightboxFig(fig)}
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`点击放大查看 ${fig.label}`}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    setLightboxFig(fig);
+                                  }
+                                }}
+                              >
+                                <img
+                                  src={fig.src}
+                                  alt={`${fig.label} ${fig.caption}`}
+                                  className="q-figure-card__img"
+                                  loading="eager"
+                                />
+                              </div>
+                            </figure>
+                          ))}
+                        </div>
+                      )}
                     </div>
 
                     {/* Selectable Option Cards */}
@@ -3297,7 +3529,7 @@ export function MockExamBank({
                       const sel = isReinforceSlot
                         ? retryLocal?.selected ?? []
                         : isFreshRedoSlot
-                          ? []
+                          ? (tabRedoDraftSelected[currentQ.id] ?? [])
                           : practice.selectedOptions[currentQ.id] ?? [];
                       const submitted = isReinforceSlot
                         ? Boolean(retryLocal?.submitted)
@@ -3618,6 +3850,113 @@ export function MockExamBank({
                             </div>
                           ))}
                         </div>
+                      </section>
+                    )}
+
+                    {/* Always-Accessible Flow & Related Questions Panel */}
+                    {(currentConnections.prevStep ||
+                      currentConnections.nextStep ||
+                      currentConnections.related.length > 0) && (
+                      <section className="related-panel" aria-label="前后流程衔接与关联题目">
+                        <div className="related-panel__head">
+                          <span className="related-panel__title">
+                            <Link2 size={15} aria-hidden="true" />
+                            <span>前后流程衔接与关联题目</span>
+                          </span>
+                          {currentConnections.related.length > 0 && (
+                            <button
+                              type="button"
+                              className="btn btn--secondary btn--xs"
+                              onClick={() => {
+                                const bundleIds = [
+                                  currentQ.id,
+                                  ...currentConnections.related.map((r) => r.question.id),
+                                ];
+                                handleDrillIds(
+                                  bundleIds,
+                                  `联刷专练 · ${currentQ.id} 与 ${currentConnections.related.length} 道关联题`,
+                                  false,
+                                  true,
+                                );
+                              }}
+                            >
+                              <RotateCcw size={12} aria-hidden="true" />
+                              <span>联刷该题与关联题</span>
+                            </button>
+                          )}
+                        </div>
+
+                        {(currentConnections.prevStep || currentConnections.nextStep) && (
+                          <div className="flow-neighbors">
+                            {currentConnections.prevStep && (
+                              <button
+                                type="button"
+                                className="flow-neighbor-btn"
+                                onClick={() => jumpToQuestionInPaper(currentConnections.prevStep!.id)}
+                              >
+                                <span className="flow-neighbor-btn__kicker">
+                                  <ArrowLeft size={12} aria-hidden="true" />
+                                  上一环 · {currentConnections.prevStep.id}
+                                </span>
+                                <span className="flow-neighbor-btn__title">
+                                  <RichMathMarkdown content={currentConnections.prevStep.title} inline />
+                                </span>
+                              </button>
+                            )}
+                            {currentConnections.nextStep && (
+                              <button
+                                type="button"
+                                className="flow-neighbor-btn flow-neighbor-btn--next"
+                                onClick={() => jumpToQuestionInPaper(currentConnections.nextStep!.id)}
+                              >
+                                <span className="flow-neighbor-btn__kicker">
+                                  下一环 · {currentConnections.nextStep.id}
+                                  <ArrowRight size={12} aria-hidden="true" />
+                                </span>
+                                <span className="flow-neighbor-btn__title">
+                                  <RichMathMarkdown content={currentConnections.nextStep.title} inline />
+                                </span>
+                              </button>
+                            )}
+                          </div>
+                        )}
+
+                        {currentConnections.related.length > 0 && (
+                          <div className="related-grid">
+                            {currentConnections.related.map((item) => {
+                              const rq = item.question;
+                              const g = getGradeResult(rq, practice);
+                              const sr = practice.selfRatings[rq.id];
+                              const statusBadge =
+                                g === 'correct' || sr === 'mastered'
+                                  ? { cls: 'badge badge--success badge--xs', txt: '已掌握' }
+                                  : g === 'wrong' || sr === 'missed'
+                                    ? { cls: 'badge badge--error badge--xs', txt: '待消灭错题' }
+                                    : { cls: 'badge badge--xs', txt: '未做' };
+                              return (
+                                <button
+                                  key={rq.id}
+                                  type="button"
+                                  className="related-card"
+                                  onClick={() => jumpToQuestionInPaper(rq.id)}
+                                >
+                                  <div className="related-card__top">
+                                    <span className="badge badge--accent badge--xs num">{rq.id}</span>
+                                    <span className="badge badge--xs">{rq.type}</span>
+                                    <span className={statusBadge.cls}>{statusBadge.txt}</span>
+                                  </div>
+                                  <div className="related-card__title">
+                                    <RichMathMarkdown content={rq.title} inline />
+                                  </div>
+                                  <div className="related-card__reason">
+                                    <GitBranch size={11} aria-hidden="true" />
+                                    <span>{item.relationTag}</span>
+                                  </div>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        )}
                       </section>
                     )}
 
@@ -4038,7 +4377,7 @@ export function MockExamBank({
                     <button
                       type="button"
                       className="btn btn--primary btn--xs"
-                      onClick={() => handleDrillIds([q.id], `单题精练 · ${q.id}`, true)}
+                      onClick={() => handleDrillIds([q.id], `单题精练 · ${q.id}`, true, false)}
                     >
                       <Play size={12} aria-hidden="true" />
                       <span>单题刷该题</span>
@@ -4069,6 +4408,60 @@ export function MockExamBank({
               ))}
             </div>
           )}
+        </div>
+      )}
+      {/* Fullscreen Figure / Table Lightbox */}
+      {lightboxFig && (
+        <div
+          className="q-lightbox"
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${lightboxFig.label} 放大查看`}
+          onClick={() => setLightboxFig(null)}
+        >
+          <div className="q-lightbox__card" onClick={(e) => e.stopPropagation()}>
+            <div className="q-lightbox__head">
+              <div className="q-lightbox__title">
+                <span className="badge badge--accent">{lightboxFig.label}</span>
+                <span>{lightboxFig.caption}</span>
+              </div>
+              <div className="btn-group">
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--xs"
+                  onClick={() => {
+                    const target = lightboxFig;
+                    setLightboxFig(null);
+                    onOpenDrawer({
+                      docId: 'report-main-78p',
+                      page: target.page,
+                      initialMode: 'full',
+                      role: '主报告原文',
+                      whyRelevant: `定位至 ${target.label} 所在第 ${target.page} 页`,
+                    });
+                  }}
+                >
+                  <BookOpen size={13} aria-hidden="true" />
+                  <span>打开原文 p.{lightboxFig.page}</span>
+                </button>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  aria-label="关闭大图"
+                  onClick={() => setLightboxFig(null)}
+                >
+                  <X size={18} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+            <div className="q-lightbox__body">
+              <img
+                src={lightboxFig.src}
+                alt={`${lightboxFig.label} ${lightboxFig.caption}`}
+                className="q-lightbox__img"
+              />
+            </div>
+          </div>
         </div>
       )}
     </div>

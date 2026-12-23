@@ -123,6 +123,27 @@ export async function renderQuestionScreenshotBlob(
     }
   }
 
+  // Ensure all embedded figures/tables finish loading and decoding before rasterizing PNG
+  const imgs = Array.from(clone.querySelectorAll('img'));
+  await Promise.all(
+    imgs.map(async (img) => {
+      img.loading = 'eager';
+      if (!img.complete) {
+        await new Promise<void>((resolve) => {
+          img.addEventListener('load', () => resolve(), { once: true });
+          img.addEventListener('error', () => resolve(), { once: true });
+        });
+      }
+      if (typeof img.decode === 'function') {
+        try {
+          await img.decode();
+        } catch {
+          // ignore decode errors on already painted images
+        }
+      }
+    }),
+  );
+
   // Ensure display math blocks do not draw scrollbars inside static PNG
   clone.querySelectorAll<HTMLElement>('.math-display').forEach((el) => {
     el.style.overflowX = 'hidden';

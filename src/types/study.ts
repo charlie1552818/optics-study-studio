@@ -20,6 +20,15 @@ export interface QuestionOption {
   text: string;
 }
 
+export interface QuestionFigure {
+  id: string;
+  src: string;
+  label: string;
+  caption: string;
+  page: number;
+  kind: 'figure' | 'table';
+}
+
 export interface StudyQuestion {
   id: string;
   paperId: number;
@@ -30,10 +39,15 @@ export interface StudyQuestion {
   proofNode: string;
   difficulty: '基础' | '进阶' | '困难';
   stemMarkdown: string;
+  figures?: QuestionFigure[];
   options: QuestionOption[];
   answerKeys: string[];
   answerMarkdown: string;
   provenance: ProvenanceAnchor[];
+  prevStepId?: string;
+  nextStepId?: string;
+  relatedIds?: string[];
+  flowStage?: string;
 }
 
 export interface StudyPaper {

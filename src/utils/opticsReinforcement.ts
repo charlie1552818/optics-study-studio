@@ -72,7 +72,7 @@ export const EXAM_100_PRESET_META: Array<{
   {
     id: 'balanced',
     label: '全专题均衡全真卷',
-    desc: '按 10 套专题卷均匀抽题，完整覆盖远场主极大、菲涅耳缺级劈裂、变距与透镜调控及有限孔径反演',
+    desc: '按全套专题卷均匀抽题，覆盖全局流程、远场主极大、菲涅耳缺级劈裂、变距与透镜调控、反相区偏移及全部图表考点',
   },
   {
     id: 'fresnel_aperture',
@@ -446,6 +446,22 @@ const OPTICS_KNOWLEDGE_TAXONOMY: readonly OpticsKnowledgeNode[] = [
     ],
     coreKeywords: ['刀口', '显微镜', '标定', '实验设计', '变距离'],
   },
+  {
+    id: 'opt-global-flow',
+    label: '全局流程、因果演变与模块衔接',
+    patterns: [
+      /(全局流程|最开始|下一步|随后变为|演变为|逻辑主线|研究路径|三项实验发现|引理链|先后顺序|状态转变|流程梳理)/i,
+    ],
+    coreKeywords: ['全局流程', '演变', '逻辑主线', '状态转变', '引理链', '先后顺序'],
+  },
+  {
+    id: 'opt-appendix-lit',
+    label: '文献对照、实验数据表与符号体系',
+    patterns: [
+      /(符号定义表|公式定义表|文献对照|40\s*个.*区间|n_\{\\mathrm\{obs\}\}|中灵敏度档|低灵敏度档|阶段性.*E_n|消融对比|PASCO\s*Capstone)/i,
+    ],
+    coreKeywords: ['符号定义表', '公式定义表', '文献对照', '40 个', '阶段性', '消融对比'],
+  },
 ] as const;
 
 const OPTICS_NODE_BY_ID: Record<string, OpticsKnowledgeNode> = Object.fromEntries(
@@ -457,6 +473,8 @@ interface OpticsQuestionProfile {
   keywords: Set<string>;
   nonReportDocs: Set<string>;
   allDocs: Set<string>;
+  figureIds: Set<string>;
+  figureLabelById: Map<string, string>;
 }
 
 const opticsProfileCache = new Map<string, OpticsQuestionProfile>();
@@ -469,9 +487,11 @@ function classifyOpticsQuestion(q: StudyQuestion): OpticsQuestionProfile {
     q.title,
     q.moduleTag,
     q.proofNode,
+    q.flowStage ?? '',
     q.stemMarkdown,
     q.options.map((o) => o.text).join(' '),
     q.answerMarkdown.slice(0, 320),
+    (q.figures ?? []).map((f) => `${f.label} ${f.caption}`).join(' '),
   ].join(' ');
   const hayLower = hay.toLowerCase();
 
@@ -506,20 +526,42 @@ function classifyOpticsQuestion(q: StudyQuestion): OpticsQuestionProfile {
     if (a.role !== '主报告原文') nonReportDocs.add(a.docId);
   }
 
-  const profile: OpticsQuestionProfile = { categories, keywords, nonReportDocs, allDocs };
+  const figureIds = new Set<string>();
+  const figureLabelById = new Map<string, string>();
+  for (const fig of q.figures ?? []) {
+    figureIds.add(fig.id);
+    figureLabelById.set(fig.id, fig.label);
+  }
+
+  const profile: OpticsQuestionProfile = {
+    categories,
+    keywords,
+    nonReportDocs,
+    allDocs,
+    figureIds,
+    figureLabelById,
+  };
   opticsProfileCache.set(q.id, profile);
   return profile;
 }
 
-function findRelatedOpticsQuestions(
+export interface QuestionConnectionItem {
+  question: StudyQuestion;
+  relationTag: string;
+  reasons: string[];
+  score: number;
+}
+
+export function findRelatedOpticsQuestions(
   wrongQ: StudyQuestion,
   allQuestions: StudyQuestion[],
   excludedIds: Set<string>,
-  maxRelated = 5,
+  maxRelated = 3,
 ): Array<{ question: StudyQuestion; reasons: string[]; score: number }> {
   const wp = classifyOpticsQuestion(wrongQ);
   const wrongCatSet = new Set(wp.categories);
   const wrongIsMcq = isOpticsMcq(wrongQ);
+  const explicitRelSet = new Set(wrongQ.relatedIds ?? []);
   const scored: Array<{ question: StudyQuestion; reasons: string[]; score: number }> = [];
 
   for (const cand of allQuestions) {
@@ -528,9 +570,31 @@ function findRelatedOpticsQuestions(
     let score = 0;
     const reasons: string[] = [];
 
+    if (wrongQ.prevStepId === cand.id) {
+      score += 85;
+      reasons.push('前置推导环节');
+    } else if (wrongQ.nextStepId === cand.id) {
+      score += 85;
+      reasons.push('后续推进环节');
+    } else if (explicitRelSet.has(cand.id) || (cand.relatedIds ?? []).includes(wrongQ.id)) {
+      score += 75;
+      reasons.push('直接关联考点');
+    }
+
+    const sharedFigs: string[] = [];
+    for (const fid of cp.figureIds) {
+      if (wp.figureIds.has(fid)) {
+        sharedFigs.push(cp.figureLabelById.get(fid) ?? fid);
+      }
+    }
+    if (sharedFigs.length > 0) {
+      score += 62;
+      reasons.push(`同图表考点 · ${sharedFigs.slice(0, 2).join(' / ')}`);
+    }
+
     const sharedCats = cp.categories.filter((id) => wrongCatSet.has(id));
     if (sharedCats.length > 0) {
-      score += 40 * sharedCats.length;
+      score += 40 * Math.min(2, sharedCats.length);
       const lbl = OPTICS_NODE_BY_ID[sharedCats[0]]?.label ?? sharedCats[0];
       reasons.push(`同知识点 · ${lbl}`);
     }
@@ -546,7 +610,7 @@ function findRelatedOpticsQuestions(
       (a) => a.role !== '主报告原文' && wp.nonReportDocs.has(a.docId),
     );
     if (sharedDoc) {
-      score += 16;
+      score += 14;
       reasons.push(`同教材溯源 · ${sharedDoc.docTitle.slice(0, 14)}`);
     }
     const sharedKws: string[] = [];
@@ -554,15 +618,20 @@ function findRelatedOpticsQuestions(
       if (wp.keywords.has(kw)) sharedKws.push(kw);
     }
     if (sharedKws.length > 0) {
-      score += Math.min(24, sharedKws.length * 6);
+      score += Math.min(20, sharedKws.length * 5);
       if (reasons.length === 0) {
         reasons.push(`核心词关联 · ${sharedKws.slice(0, 2).join(' / ')}`);
       }
     }
 
-    if (score >= 12) {
+    if (score >= 16) {
       const typeBonus = wrongIsMcq && isOpticsMcq(cand) ? 6 : 0;
-      scored.push({ question: cand, reasons: reasons.slice(0, 2), score: score + typeBonus });
+      const crossPaperBonus = cand.paperId !== wrongQ.paperId ? 4 : 0;
+      scored.push({
+        question: cand,
+        reasons: reasons.slice(0, 2),
+        score: score + typeBonus + crossPaperBonus,
+      });
     }
   }
 
@@ -572,6 +641,59 @@ function findRelatedOpticsQuestions(
       Math.abs(a.question.paperId - wrongQ.paperId) - Math.abs(b.question.paperId - wrongQ.paperId),
   );
   return scored.slice(0, maxRelated);
+}
+
+/**
+ * Computes structured navigation links for the on-card "关联题目与前后流程" panel:
+ * explicit previous/next workflow steps plus up to 4 tightly matched related questions.
+ */
+export function getQuestionConnections(
+  currentQ: StudyQuestion,
+  allQuestions: StudyQuestion[],
+  maxRelated = 4,
+): {
+  prevStep: StudyQuestion | null;
+  nextStep: StudyQuestion | null;
+  related: QuestionConnectionItem[];
+} {
+  const byId = new Map(allQuestions.map((q) => [q.id, q]));
+  const prevStep = currentQ.prevStepId ? (byId.get(currentQ.prevStepId) ?? null) : null;
+  const nextStep = currentQ.nextStepId ? (byId.get(currentQ.nextStepId) ?? null) : null;
+
+  const excluded = new Set<string>([currentQ.id]);
+  if (prevStep) excluded.add(prevStep.id);
+  if (nextStep) excluded.add(nextStep.id);
+
+  const matches = findRelatedOpticsQuestions(currentQ, allQuestions, excluded, maxRelated);
+  const related: QuestionConnectionItem[] = matches.map((m) => ({
+    question: m.question,
+    relationTag: m.reasons[0] ?? '关联考点',
+    reasons: m.reasons,
+    score: m.score,
+  }));
+
+  return { prevStep, nextStep, related };
+}
+
+/**
+ * Removes unattempted retry copies of a mastered question from the reinforcement queue
+ * so redoing a wrong question and getting it right immediately cleans stale retries.
+ */
+export function resolvePendingRetriesForQuestion(
+  existingQueue: ReinforceEntry[],
+  attemptMap: Record<string, ReinforceAttemptState>,
+  masteredQuestionId: string,
+): { changed: boolean; nextQueue: ReinforceEntry[] } {
+  const nextQueue = existingQueue.filter((entry) => {
+    if (entry.role !== 'retry' || entry.originId !== masteredQuestionId) return true;
+    const st = attemptMap[entry.uid];
+    // Keep already-attempted retries in history; remove unattempted pending duplicates
+    return Boolean(st?.submitted || st?.rating);
+  });
+  return {
+    changed: nextQueue.length !== existingQueue.length,
+    nextQueue,
+  };
 }
 
 /**
@@ -622,7 +744,7 @@ export function backfillMissingRelatedReinforcement(opts: {
   for (const originId of missingOrigins) {
     const wrongQ = qById.get(originId);
     if (!wrongQ) continue;
-    const matches = findRelatedOpticsQuestions(wrongQ, allQuestions, usedIds, 5);
+    const matches = findRelatedOpticsQuestions(wrongQ, allQuestions, usedIds, 3);
     for (const rel of matches) {
       seq += 1;
       usedIds.add(rel.question.id);
@@ -823,31 +945,40 @@ export function appendReinforcementForMisses(opts: {
     );
     if (alreadyTriggered && !allowRetrigger) continue;
 
-    const repeatCount = allowRetrigger ? 2 : 3;
+    // Cap pending unattempted retries for the same question to prevent queue snowballing
+    const pendingRetriesForQ = pending.filter(
+      (e) => e.originId === wrongQ.id && e.role === 'retry',
+    ).length;
+    const targetNewRetries = allowRetrigger
+      ? Math.max(0, Math.min(1, 2 - pendingRetriesForQ))
+      : Math.max(0, 2 - pendingRetriesForQ);
+    const repeatTotal = pendingRetriesForQ + targetNewRetries;
     const batch: ReinforceEntry[] = [];
 
-    for (let repIdx = 1; repIdx <= repeatCount; repIdx += 1) {
+    for (let repIdx = 1; repIdx <= targetNewRetries; repIdx += 1) {
       seq += 1;
+      const shownIdx = pendingRetriesForQ + repIdx;
       batch.push({
-        uid: `rf-retry-${wrongQ.id}-r${repIdx}-${seq}`,
+        uid: `rf-retry-${wrongQ.id}-r${shownIdx}-${seq}`,
         role: 'retry',
         originId: wrongQ.id,
-        repeatIndex: repIdx,
-        repeatTotal: repeatCount,
+        repeatIndex: shownIdx,
+        repeatTotal,
         tag: allowRetrigger
-          ? `原题再刷 ${repIdx}/${repeatCount}`
-          : `原题重刷 ${repIdx}/${repeatCount}`,
+          ? `原题再刷 ${shownIdx}/${repeatTotal}`
+          : `原题重刷 ${shownIdx}/${repeatTotal}`,
         reasons: [
           allowRetrigger
-            ? `强化区再错原题重练 · 第 ${repIdx}/${repeatCount} 遍`
-            : `错题原题乱序重刷 · 第 ${repIdx}/${repeatCount} 遍`,
+            ? `强化区再错巩固 · 来源 ${wrongQ.id} 第 ${shownIdx}/${repeatTotal} 遍`
+            : `错题乱序重刷 · 来源 ${wrongQ.id} 第 ${shownIdx}/${repeatTotal} 遍`,
         ],
         question: wrongQ,
       });
       addedRepeats += 1;
     }
 
-    const relatedMatches = findRelatedOpticsQuestions(wrongQ, allQuestions, usedRelatedIds, 5);
+    const relLimit = allowRetrigger ? 1 : 3;
+    const relatedMatches = findRelatedOpticsQuestions(wrongQ, allQuestions, usedRelatedIds, relLimit);
     for (const rel of relatedMatches) {
       seq += 1;
       usedRelatedIds.add(rel.question.id);
@@ -856,7 +987,7 @@ export function appendReinforcementForMisses(opts: {
         role: 'related',
         originId: wrongQ.id,
         tag: rel.reasons[0] ?? wrongQ.moduleTag,
-        reasons: rel.reasons,
+        reasons: [`针对 ${wrongQ.id} 推荐`, ...rel.reasons].slice(0, 2),
         question: rel.question,
       });
       addedRelated += 1;

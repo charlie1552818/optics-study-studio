@@ -52,6 +52,7 @@ import { MockExamBank, type BankTab } from './components/MockExamBank';
 import { PasswordGate } from './components/PasswordGate';
 import { ProofMapView } from './components/ProofMapView';
 import { ProvenanceDrawer } from './components/ProvenanceDrawer';
+import { RichMathMarkdown } from './components/RichMathMarkdown';
 import { SkeletonCards, ToastNotice } from './components/UiPrimitives';
 import { WeChatNoticeBanner } from './components/WeChatNoticeBanner';
 
@@ -66,7 +67,7 @@ const NAV_ITEMS: Array<{
     id: 'mockbank',
     label: '在线刷题',
     shortLabel: '刷题',
-    title: '10 套卷 133 道证明与诊断题，支持单题翻页、答题卡、100 分组卷、三遍强化与原书切片溯源',
+    title: '17 套卷 237 道证明、全局流程与全图表考点题，支持单题翻页、答题卡、100 分组卷、错题强化与原书切片溯源',
     icon: BookOpenCheck,
   },
   {
@@ -501,14 +502,14 @@ export function App() {
 
   // Live topbar progress, SRS due count, and weakest track stats
   const topbarStats = useMemo(() => {
-    const total = dataset?.summary.totalQuestions ?? 133;
+    const total = dataset?.summary.totalQuestions ?? 237;
     let done = 0;
     let dueSrs = 0;
     const nowTs = Date.now();
     let weakTracksCount = 0;
     let weakestTrackLabel = 'Paper 01 · 基础引理';
     let weakestPaperId = dataset?.papers[0]?.id ?? 1;
-    let remainingSetsCount = dataset?.papers.length ?? 10;
+    let remainingSetsCount = dataset?.papers.length ?? 17;
 
     if (dataset) {
       for (const q of dataset.questions) {
@@ -861,7 +862,7 @@ export function App() {
           )}
 
           {!dataset && !dataError && view !== 'library' && (
-            <SkeletonCards count={4} label="正在加载 119 道光学证明题库与溯源索引…" />
+            <SkeletonCards count={4} label="正在加载 237 道光学题库与原图溯源索引…" />
           )}
 
           {dataset && view === 'mockbank' && (
@@ -994,7 +995,9 @@ export function App() {
                         )}
                       </span>
                       <span className="palette-item__body">
-                        <span className="palette-item__title">{item.title}</span>
+                        <span className="palette-item__title">
+                          <RichMathMarkdown content={item.title} inline />
+                        </span>
                         <span className="palette-item__meta">{item.meta}</span>
                       </span>
                       <ArrowRight size={14} className="palette-item__go" aria-hidden="true" />

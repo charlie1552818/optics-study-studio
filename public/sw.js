@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'optics-study-shell-v17';
-const RUNTIME_CACHE = 'optics-study-runtime-v17';
+const SHELL_CACHE = 'optics-study-shell-v18';
+const RUNTIME_CACHE = 'optics-study-runtime-v18';
 const BASE = self.registration.scope;
 
 self.addEventListener('install', (event) => {
@@ -57,7 +57,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (/\.(?:js|css|woff2?|svg|png|json|webmanifest)$/i.test(url.pathname)) {
+  if (/\.(?:js|css|woff2?|svg|png|webp|json|webmanifest)$/i.test(url.pathname)) {
     event.respondWith(
       caches.open(RUNTIME_CACHE).then(async (cache) => {
         const cached = await cache.match(req);

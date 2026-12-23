@@ -1,5 +1,6 @@
 import { ArrowUpRight, BookOpen, CheckCircle2, GitBranch } from 'lucide-react';
 import type { DrawerTarget, PracticeState, StudyDataset } from '../types/study';
+import { RichMathMarkdown } from './RichMathMarkdown';
 
 interface ProofMapViewProps {
   dataset: StudyDataset;
@@ -96,7 +97,9 @@ export function ProofMapView({
                               {isDone && <CheckCircle2 size={12} />}
                               <span className="mono">{qid}</span>
                               <span className="q-pill__type">{q.type}</span>
-                              <span className="q-pill__title">{q.title}</span>
+                              <span className="q-pill__title">
+                                <RichMathMarkdown content={q.title} inline />
+                              </span>
                               <ArrowUpRight size={12} />
                             </button>
                           );
