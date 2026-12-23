@@ -6,6 +6,7 @@ import {
   Award,
   Bookmark,
   BookOpen,
+  Camera,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -21,6 +22,7 @@ import {
   History,
   Layers,
   List,
+  Loader2,
   Pause,
   Play,
   RotateCcw,
@@ -75,6 +77,7 @@ import {
   type StandardExam100Deck,
 } from '../utils/opticsReinforcement';
 import { RichMathMarkdown } from './RichMathMarkdown';
+import { copyQuestionScreenshot } from '../utils/questionScreenshot';
 import {
   EmptyState,
   MobileSheet,
@@ -365,6 +368,7 @@ export function MockExamBank({
   const [showAnswerMap, setShowAnswerMap] = useState<Record<string, boolean>>({});
   const [retryNonceMap, setRetryNonceMap] = useState<Record<string, number>>({});
   const [historyExpandedUid, setHistoryExpandedUid] = useState<string | null>(null);
+  const [shotStatus, setShotStatus] = useState<'idle' | 'capturing' | 'copied'>('idle');
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const [lastSubmission, setLastSubmission] = useState<PaperSubmission | null>(null);
   const [lastSubmissionElapsedSec, setLastSubmissionElapsedSec] = useState<number | null>(null);
@@ -427,6 +431,8 @@ export function MockExamBank({
   const sessionSalt = useMemo(() => getSessionShuffleSalt(), []);
   const importInputRef = useRef<HTMLInputElement | null>(null);
   const quizAreaRef = useRef<HTMLDivElement | null>(null);
+  const captureAreaRef = useRef<HTMLDivElement | null>(null);
+  const shotTimerRef = useRef<number | null>(null);
   const autoSubmitRef = useRef<() => void>(() => undefined);
 
   const showToast = useCallback((msg: string) => {
@@ -809,6 +815,23 @@ export function MockExamBank({
   useEffect(() => {
     onQuizFocusChange(bankTab !== 'browse' && displaySlots.length > 0);
   }, [bankTab, displaySlots.length, onQuizFocusChange]);
+
+  useEffect(() => {
+    if (shotTimerRef.current !== null) {
+      window.clearTimeout(shotTimerRef.current);
+      shotTimerRef.current = null;
+    }
+    setShotStatus('idle');
+  }, [currentSlot?.uid]);
+
+  useEffect(
+    () => () => {
+      if (shotTimerRef.current !== null) {
+        window.clearTimeout(shotTimerRef.current);
+      }
+    },
+    [],
+  );
 
   useEffect(() => {
     if (bankTab === 'paper' && activeDeckInfo.paper) {
@@ -1597,6 +1620,57 @@ export function MockExamBank({
       showToast('已复制精讲提问词，可直接粘贴深挖该题');
     } catch {
       showToast('复制失败，请检查剪贴板权限');
+    }
+  };
+
+  const handleCopyQuestionScreenshot = async () => {
+    if (!currentQ || !currentSlot || !captureAreaRef.current || shotStatus === 'capturing') return;
+    const mcq = isMcq(currentQ);
+    const sel = isReinforceSlot
+      ? retryLocal?.selected ?? []
+      : isFreshRedoSlot
+        ? []
+        : practice.selectedOptions[currentQ.id] ?? [];
+    const submitted = isReinforceSlot
+      ? Boolean(retryLocal?.submitted)
+      : isFreshRedoSlot
+        ? false
+        : Boolean(practice.submittedKeys[currentQ.id]);
+    const selectedDisplayLabels = currentShuffled
+      ? sel.map((k) => currentShuffled.origToDisplay[k] ?? k).sort()
+      : [...sel].sort();
+    const draftText = isReinforceSlot
+      ? retryLocal?.note ?? ''
+      : practice.selfDrafts[currentQ.id] ?? '';
+
+    if (shotTimerRef.current !== null) {
+      window.clearTimeout(shotTimerRef.current);
+      shotTimerRef.current = null;
+    }
+    setShotStatus('capturing');
+
+    try {
+      const outcome = await copyQuestionScreenshot(captureAreaRef.current, {
+        questionId: currentQ.id,
+        isMcq: mcq,
+        isSubmitted: submitted,
+        selectedDisplayLabels,
+        draftText,
+      });
+      setShotStatus('copied');
+      if (outcome.mode === 'clipboard') {
+        showToast('已复制题目与作答截图到剪贴板，可直接粘贴');
+      } else {
+        showToast('当前浏览器限制写入图片剪贴板，已改为下载 PNG 图片');
+      }
+      shotTimerRef.current = window.setTimeout(() => {
+        setShotStatus('idle');
+        shotTimerRef.current = null;
+      }, 1800);
+    } catch (err) {
+      console.error('Failed to capture question screenshot:', err);
+      setShotStatus('idle');
+      showToast('截图生成失败，请稍后重试');
     }
   };
 
@@ -3065,6 +3139,8 @@ export function MockExamBank({
                 const srsStatus = formatSrsStatus(srsState[currentQ.id], nowTs);
                 return (
                   <section className="quiz-main" aria-label="当前刷题作答区">
+                    {/* Screenshot Capture Scope: Title + Stem + Options + User Answer ONLY (excludes solution & provenance) */}
+                    <div ref={captureAreaRef} className="quiz-capture-scope">
                     {/* Question Meta Header */}
                     <header className="quiz-card-head">
                       <div className="badge-row">
@@ -3072,6 +3148,7 @@ export function MockExamBank({
                           <button
                             type="button"
                             className="btn btn--secondary btn--xs"
+                            data-capture-exclude="true"
                             onClick={() => {
                               setBrowseReturnActive(false);
                               setBankTab('browse');
@@ -3120,7 +3197,34 @@ export function MockExamBank({
                         )}
                       </div>
 
-                      <div className="btn-group">
+                      <div className="btn-group" data-capture-exclude="true">
+                        <button
+                          type="button"
+                          className={
+                            shotStatus === 'copied'
+                              ? 'btn btn--secondary btn--xs quiz-shot-btn quiz-shot-btn--copied'
+                              : 'btn btn--secondary btn--xs quiz-shot-btn'
+                          }
+                          disabled={shotStatus === 'capturing'}
+                          aria-label="截取当前题目、选项与我的作答并复制到剪贴板，不含解析"
+                          title="截取当前题目、选项与我的作答并复制到剪贴板，不含解析"
+                          onClick={() => void handleCopyQuestionScreenshot()}
+                        >
+                          {shotStatus === 'capturing' ? (
+                            <Loader2 size={14} className="quiz-shot-spin" aria-hidden="true" />
+                          ) : shotStatus === 'copied' ? (
+                            <Check size={14} aria-hidden="true" />
+                          ) : (
+                            <Camera size={14} aria-hidden="true" />
+                          )}
+                          <span>
+                            {shotStatus === 'capturing'
+                              ? '截图中…'
+                              : shotStatus === 'copied'
+                                ? '已复制图片'
+                                : '截图复制'}
+                          </span>
+                        </button>
                         <button
                           type="button"
                           className={
@@ -3175,7 +3279,9 @@ export function MockExamBank({
                             </span>
                           )}
                         </div>
-                        <span className="kbd-tip">快捷键：A–D / 1–4 作答 · ← / → 切题</span>
+                        <span className="kbd-tip" data-capture-exclude="true">
+                          快捷键：A–D / 1–4 作答 · ← / → 切题
+                        </span>
                       </div>
                       <h2 className="q-stem-title">
                         <RichMathMarkdown content={currentQ.title} inline />
@@ -3275,6 +3381,7 @@ export function MockExamBank({
                               <button
                                 type="button"
                                 className="btn btn--ghost btn--xs"
+                                data-capture-exclude="true"
                                 onClick={handleResetCurrentQuestion}
                               >
                                 <RotateCcw size={13} aria-hidden="true" />
@@ -3289,6 +3396,7 @@ export function MockExamBank({
                               <button
                                 type="button"
                                 className="btn btn--primary btn--sm"
+                                data-capture-exclude="true"
                                 style={{ alignSelf: 'flex-start' }}
                                 disabled={sel.length === 0}
                                 onClick={handleSubmitMulti}
@@ -3319,7 +3427,7 @@ export function MockExamBank({
                       return (
                         <div className="practice-draft-wrap">
                           <div className="practice-draft-head">
-                            <span className="section-hint">
+                            <span className="section-hint" data-capture-exclude="true">
                               推导草稿与诊断作答区，输入内容自动保存并在答题卡标注
                             </span>
                             {subjRating === 'mastered' ? (
@@ -3355,7 +3463,7 @@ export function MockExamBank({
                               }
                             }}
                           />
-                          <div className="practice-draft-actions">
+                          <div className="practice-draft-actions" data-capture-exclude="true">
                             <button
                               type="button"
                               className="btn btn--primary btn--sm"
@@ -3398,6 +3506,7 @@ export function MockExamBank({
                         </div>
                       );
                     })()}
+                    </div>
 
                     {/* Peek Answer for unsubmitted MCQ */}
                     {isMcq(currentQ) &&

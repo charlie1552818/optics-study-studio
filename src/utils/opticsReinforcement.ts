@@ -72,7 +72,7 @@ export const EXAM_100_PRESET_META: Array<{
   {
     id: 'balanced',
     label: '全专题均衡全真卷',
-    desc: '按 9 套专题卷均匀抽题，完整覆盖远场主极大、菲涅耳缺级劈裂与有限孔径反演',
+    desc: '按 10 套专题卷均匀抽题，完整覆盖远场主极大、菲涅耳缺级劈裂、变距与透镜调控及有限孔径反演',
   },
   {
     id: 'fresnel_aperture',
@@ -354,9 +354,9 @@ const OPTICS_KNOWLEDGE_TAXONOMY: readonly OpticsKnowledgeNode[] = [
     id: 'opt-fresnel-tau',
     label: '有限距离两缝中心错开与菲涅尔偏移',
     patterns: [
-      /(\\tau|中心错开|球面波|光源到双缝中点的距离|会聚透镜|薄透镜|N\s*=\s*3|塔尔博特|冷中子|Zeilinger|Sanz|z_m\^2|菲涅尔衍射)/i,
+      /(\\tau|中心错开|球面波|光源到双缝中点的距离|会聚透镜|薄透镜|焦距|凹透镜|傅里叶焦面|改变距离|N\s*=\s*3|塔尔博特|冷中子|Zeilinger|Sanz|z_m\^2|菲涅尔衍射)/i,
     ],
-    coreKeywords: ['中心错开', '球面波', '透镜', '菲涅尔', '多缝', '冷中子'],
+    coreKeywords: ['中心错开', '球面波', '透镜', '焦距', '菲涅尔', '改变距离', '多缝', '冷中子'],
   },
   {
     id: 'opt-dark-fringe',

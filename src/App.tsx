@@ -66,7 +66,7 @@ const NAV_ITEMS: Array<{
     id: 'mockbank',
     label: '在线刷题',
     shortLabel: '刷题',
-    title: '9 套卷 119 道证明与诊断题，支持单题翻页、答题卡、100 分组卷、三遍强化与原书切片溯源',
+    title: '10 套卷 133 道证明与诊断题，支持单题翻页、答题卡、100 分组卷、三遍强化与原书切片溯源',
     icon: BookOpenCheck,
   },
   {
@@ -501,14 +501,14 @@ export function App() {
 
   // Live topbar progress, SRS due count, and weakest track stats
   const topbarStats = useMemo(() => {
-    const total = dataset?.summary.totalQuestions ?? 119;
+    const total = dataset?.summary.totalQuestions ?? 133;
     let done = 0;
     let dueSrs = 0;
     const nowTs = Date.now();
     let weakTracksCount = 0;
     let weakestTrackLabel = 'Paper 01 · 基础引理';
     let weakestPaperId = dataset?.papers[0]?.id ?? 1;
-    let remainingSetsCount = dataset?.papers.length ?? 9;
+    let remainingSetsCount = dataset?.papers.length ?? 10;
 
     if (dataset) {
       for (const q of dataset.questions) {

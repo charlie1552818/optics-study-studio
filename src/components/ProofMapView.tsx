@@ -33,7 +33,8 @@ export function ProofMapView({
           const allIds = chain.nodes.flatMap((n) => n.questionIds);
           const done = allIds.filter((id) => practice.doneKeys[id]).length;
           const pct = Math.round((done / Math.max(1, allIds.length)) * 100);
-          const docId = chain.code === 'EXP' ? 'report-supp-app' : 'report-main-78p';
+          const docId =
+            chain.code === 'EXP' || chain.code === 'CTRL' ? 'report-supp-app' : 'report-main-78p';
 
           return (
             <section key={chain.id} className="panel panel--framed chain-card">
