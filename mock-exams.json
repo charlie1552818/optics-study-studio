@@ -1,15 +1,15 @@
 {
   "summary": {
     "sourceTitle": "双缝与多缝衍射专题推导与实验题库",
-    "totalPapers": 9,
-    "totalQuestions": 119,
+    "totalPapers": 10,
+    "totalQuestions": 133,
     "typeCounts": {
-      "单选题": 83,
-      "多选题": 8,
-      "推导步题": 24,
-      "实验诊断题": 4
+      "单选题": 93,
+      "多选题": 9,
+      "推导步题": 26,
+      "实验诊断题": 5
     },
-    "totalProvenanceLinks": 281,
+    "totalProvenanceLinks": 319,
     "uniqueDocsCited": 71
   },
   "papers": [
@@ -238,6 +238,30 @@
         "P9-12",
         "P9-13",
         "P9-14"
+      ]
+    },
+    {
+      "id": 10,
+      "code": "PAPER 10",
+      "title": "改变距离 D 与加透镜调控参量 τ 完整计算专题",
+      "subtitle": "不设前置背景，从实验目的与几何投影起步，逐题推导改变距离 D 与加薄透镜两种方案的所需距离、焦距及可逆对照设计",
+      "track": "变距与透镜调控",
+      "questionCount": 14,
+      "questionIds": [
+        "P10-01",
+        "P10-02",
+        "P10-03",
+        "P10-04",
+        "P10-05",
+        "P10-06",
+        "P10-07",
+        "P10-08",
+        "P10-09",
+        "P10-10",
+        "P10-11",
+        "P10-12",
+        "P10-13",
+        "P10-14"
       ]
     }
   ],
@@ -559,6 +583,52 @@
             "P9-13",
             "P9-14"
           ]
+        }
+      ]
+    },
+    {
+      "id": "chain-tau-control",
+      "code": "CTRL",
+      "title": "变距与透镜调控 · 改变 D 与加透镜的完整计算与实验目的",
+      "summary": "不依赖前置知识，由单距离实验局限与几何投影出发，逐题核算改变距离 D 所需导轨长度、薄透镜焦距与镜组微调以及后置傅里叶焦面下限。",
+      "nodes": [
+        {
+          "label": "实验目的、可逆对照逻辑与参量 τ 几何建立",
+          "questionIds": [
+            "P10-01",
+            "P10-02",
+            "P10-03"
+          ],
+          "reportPage": 1
+        },
+        {
+          "label": "改变距离 D：双变量缩放、最小距离核算与发散极限",
+          "questionIds": [
+            "P10-04",
+            "P10-05",
+            "P10-06",
+            "P10-07"
+          ],
+          "reportPage": 1
+        },
+        {
+          "label": "双缝前加薄透镜：消偏移焦距、发散修正与镜组微调",
+          "questionIds": [
+            "P10-08",
+            "P10-09",
+            "P10-10",
+            "P10-11",
+            "P10-12"
+          ],
+          "reportPage": 1
+        },
+        {
+          "label": "双缝后置傅里叶焦面下限与四档可逆验证方案",
+          "questionIds": [
+            "P10-13",
+            "P10-14"
+          ],
+          "reportPage": 1
         }
       ]
     }
@@ -7585,6 +7655,898 @@
           "y1": 0.98,
           "whyRelevant": "分阶段机时分配与设备预约安排",
           "quote": "显微镜分辨极限、安全衰减与实验进度安排"
+        }
+      ]
+    },
+    {
+      "id": "P10-01",
+      "paperId": 10,
+      "num": 1,
+      "type": "单选题",
+      "title": "实验目的：单距离观测后为何还须主动改变 $\\tau$ 开展对照实验",
+      "moduleTag": "实验目的",
+      "proofNode": "实验目的与可逆对照设计",
+      "difficulty": "基础",
+      "stemMarkdown": "在波长 $\\lambda = 650\\,\\mathrm{nm}$、缝宽 $a = 0.10\\,\\mathrm{mm}$、缝距 $d = 0.50\\,\\mathrm{mm}$、光圈宽度 $w = 0.10\\,\\mathrm{mm}$、双缝平面到接收面距离 $D = 1.00\\,\\mathrm{m}$ 的扫描实验中，第一单缝零点内侧按远场公式应当出现的较小极大完全消失并退化为平缓下降肩台。理论分析认为，该现象源于有限距离下两单缝衍射主极大中心错开量 $\\tau = \\frac{d^2}{2\\lambda D}\\bigl(1 + \\frac{D}{R}\\bigr)$。既然单距离拟合已经能够解释当前波形，为什么还需要额外设计改变距离 $D$ 或加入透镜的实验？",
+      "options": [
+        {
+          "key": "A",
+          "text": "单距离拟合只能证明模型与已有数据相符，仍可能与狭缝加工缺陷、杂散背景或光圈模糊混淆；使用同一块双缝与同一光圈主动改变 $\\tau$，观测到内侧较小极大从消失转为重新出现、再重新消失的可逆变化，才能直接证实有限距离中心错开是主导机制"
+        },
+        {
+          "key": "B",
+          "text": "单距离实验无法测出条纹间距 $\\Delta x$，必须通过改变 $D$ 或加透镜才能首次读出明暗条纹的位置坐标"
+        },
+        {
+          "key": "C",
+          "text": "双缝在 $D = 1.00\\,\\mathrm{m}$ 时激光波长会发生漂移，加入透镜的目的在于稳定激光发射波长 $\\lambda$"
+        },
+        {
+          "key": "D",
+          "text": "改变 $D$ 或加透镜的目的在于把光圈宽度 $w$ 缩小为零，使后续分析省去光圈卷积步骤"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "answerMarkdown": "1. **单距离实验的推理局限**：只在一个固定距离 $D = 1.00\\,\\mathrm{m}$ 处观测到内侧较小极大消失，即使有限距离偏移模型拟合得很好，也仍属于事后模型比较；竞争原因如该块狭缝存在局部瑕疵、两缝透光不均或光圈偏宽，同样可能压低弱峰。\n2. **主动调控的核心目的**：保持同一块双缝与同一个光圈不变，仅通过增大距离 $D$ 或加入薄透镜改变入射光会聚程度，从而主动把 $\\tau$ 调小至临界值以下再调大至临界值以上。若实验依次观测到“消失、重新出现、再度消失”的可逆切换，即可直接排除狭缝缺陷与光圈固定误差，为有限距离两缝中心错开机制提供直接因果证据。\n3. **其余选项排查**：B 错在单距离即可直接测得 $\\Delta x = 1.30\\,\\mathrm{mm}$；C 错在透镜只改变光束传播方向与波面形态，保持激光波长不变；D 错在物理光圈宽度 $w = 0.10\\,\\mathrm{mm}$ 在调控过程中始终固定。故正确答案为 **A**。",
+      "provenance": [
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.34,
+          "y1": 0.76,
+          "whyRelevant": "给出透镜调控与多距离扫描的器材配置和四档预期对照表",
+          "quote": "双缝前加透镜配衰减片防饱和，验证第一缺级内侧劈裂峰重现；变 D=0.50,0.75,1.00 m 测发散度"
+        },
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 15,
+          "totalPages": 78,
+          "y0": 0.17,
+          "y1": 0.62,
+          "whyRelevant": "给出双尺度菲涅尔区下内侧较小极大消失的临界条件",
+          "quote": "当每条单缝有效处于夫琅禾费区而双缝整体处于菲涅尔区时，内侧极大消失临界条件满足双导数归零方程"
+        }
+      ]
+    },
+    {
+      "id": "P10-02",
+      "paperId": 10,
+      "num": 2,
+      "type": "多选题",
+      "title": "实验目的：改变距离 $D$ 与加薄透镜两条实验路径各自要证明的内容",
+      "moduleTag": "实验目的",
+      "proofNode": "实验目的与可逆对照设计",
+      "difficulty": "基础",
+      "stemMarkdown": "针对描述两单缝衍射主极大中心错开的参量 $\\tau = \\frac{d^2}{2\\lambda D}\\bigl(1 + \\frac{D}{R}\\bigr)$，其中 $D$ 为双缝平面到接收面的距离，$R$ 为光源到双缝中点的有符号距离，可以采用“改变距离 $D$”与“在光路中加入薄透镜”两种实验办法。关于这两种办法各自要证明的核心内容，以下哪些表述正确？",
+      "options": [
+        {
+          "key": "A",
+          "text": "增大距离 $D$ 可同时减小 $\\tau$ 与相对光圈宽度 $w_0 = w/\\Delta x$，直接检验在远距离下内侧较小极大重新出现"
+        },
+        {
+          "key": "B",
+          "text": "在多组不同距离 $D$ 下扫描并测量两单缝衍射中心间距随 $D$ 的线性变化，可由斜率与截距之比独立测定 $1/R$，验证光源发散对 $\\tau$ 的贡献"
+        },
+        {
+          "key": "C",
+          "text": "在固定距离 $D = 1.00\\,\\mathrm{m}$ 下加入会聚薄透镜使 $R < 0$ 并令 $\\tau$ 降至接近 $0$，可直接检验同一块双缝在相同条纹间距下内侧较小极大重新出现"
+        },
+        {
+          "key": "D",
+          "text": "改用发散波前配置使 $R > 0$ 并增大 $\\tau$，可检验重新出现的内侧较小极大再度消失，与会聚态共同构成双向对照"
+        }
+      ],
+      "answerKeys": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answerMarkdown": "四项表述全部对应这两种调控办法所要证明的核心物理事实：\n1. **改变距离 $D$ 的两重作用**对应 A 与 B：一方面，增大 $D$ 按 $1/D$ 规律同时降低 $\\tau$ 和相对光圈宽度 $w_0 = wd/(\\lambda D)$，检验远距恢复双峰；另一方面，两单缝衍射主极大中心在接收面上的间距 $S(D) = d(1 + D/R)$ 随 $D$ 呈线性增长，在短导轨上取多组 $D$ 即可直接检验几何投影规律并反求 $1/R$。\n2. **加入薄透镜的两重作用**对应 C 与 D：保持 $D = 1.00\\,\\mathrm{m}$、条纹间距 $\\Delta x$、双缝与光圈完全不变，通过会聚透镜令 $R = -D$ 将 $\\tau$ 压回 $0$ 恢复内侧较小极大，再切换为发散波前增大 $\\tau$ 令其重新消失，从而在同一台架上完成双向可逆对照。故正确答案为 **A、B、C、D**。",
+      "provenance": [
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.34,
+          "y1": 0.76,
+          "whyRelevant": "给出透镜调控与多距离扫描的器材配置和四档预期对照表",
+          "quote": "双缝前加透镜配衰减片防饱和，验证第一缺级内侧劈裂峰重现；变 D=0.50,0.75,1.00 m 测发散度"
+        },
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.66,
+          "y1": 0.99,
+          "whyRelevant": "给出四档透镜焦距、偏移参量、突出度与观测形态对照",
+          "quote": "第 3 项透镜调控波前恢复第一缺级内侧劈裂峰仿真预演与四档参考配置"
+        },
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 65,
+          "totalPages": 78,
+          "y0": 0.65,
+          "y1": 0.98,
+          "whyRelevant": "给出球面波入射下两单缝衍射主极大中心偏移量与移位光强公式",
+          "quote": "当光源到双缝中点的距离 R 有限时，tau = (d^2 / (2 lambda D))(1 + D/R)"
+        }
+      ]
+    },
+    {
+      "id": "P10-03",
+      "paperId": 10,
+      "num": 3,
+      "type": "单选题",
+      "title": "从头建立偏移参量 $\\tau$ 的几何表达式与 $D = 1.00\\,\\mathrm{m}$ 平行光基准值",
+      "moduleTag": "参量建立",
+      "proofNode": "几何投影与偏移参量定义",
+      "difficulty": "基础",
+      "stemMarkdown": "两条平行狭缝的中心位于 $z_1 = +d/2$ 与 $z_2 = -d/2$，缝宽 $a = 0.10\\,\\mathrm{mm}$，缝距 $d = 0.50\\,\\mathrm{mm}$，红色激光波长 $\\lambda = 650\\,\\mathrm{nm}$，双缝平面到接收面的距离 $D = 1.00\\,\\mathrm{m}$。设光源位于双缝前方光轴上且到双缝中点的距离为 $R$，发散波取 $R > 0$，平行光对应 $R \\to \\infty$，会聚波取 $R < 0$。从光源经两缝中心引直线到接收面，两单缝衍射主极大中心落在 $x_{\\pm} = \\pm\\frac{d}{2}\\bigl(1 + \\frac{D}{R}\\bigr)$。若将单缝中心外移量除以干涉条纹间距 $\\Delta x = \\frac{\\lambda D}{d}$ 记为 $\\tau$，则 $\\tau$ 的表达式以及平行光 $R \\to \\infty$ 在 $D = 1.00\\,\\mathrm{m}$ 处的数值 $\\tau_0$ 分别是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\tau = \\frac{d^2}{2\\lambda D}\\bigl(1 + \\frac{D}{R}\\bigr)$，在 $D = 1.00\\,\\mathrm{m}$ 平行光下 $\\Delta x = 1.30\\,\\mathrm{mm}$、$\\tau_0 = 0.1923$"
+        },
+        {
+          "key": "B",
+          "text": "$\\tau = \\frac{a^2}{2\\lambda D}\\bigl(1 + \\frac{D}{R}\\bigr)$，在 $D = 1.00\\,\\mathrm{m}$ 平行光下 $\\Delta x = 1.30\\,\\mathrm{mm}$、$\\tau_0 = 0.0077$"
+        },
+        {
+          "key": "C",
+          "text": "$\\tau = \\frac{d^2}{\\lambda D}\\bigl(1 + \\frac{D}{R}\\bigr)$，在 $D = 1.00\\,\\mathrm{m}$ 平行光下 $\\Delta x = 1.30\\,\\mathrm{mm}$、$\\tau_0 = 0.3846$"
+        },
+        {
+          "key": "D",
+          "text": "$\\tau = \\frac{\\lambda D}{2 d^2}\\bigl(1 + \\frac{D}{R}\\bigr)$，在 $D = 1.00\\,\\mathrm{m}$ 平行光下 $\\Delta x = 1.30\\,\\mathrm{mm}$、$\\tau_0 = 1.3000$"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "answerMarkdown": "1. **计算干涉条纹间距**：\n$$\\Delta x = \\frac{\\lambda D}{d} = \\frac{650\\times 10^{-9}\\,\\mathrm{m}\\times 1.00\\,\\mathrm{m}}{0.50\\times 10^{-3}\\,\\mathrm{m}} = 1.30\\times 10^{-3}\\,\\mathrm{m} = 1.30\\,\\mathrm{mm}.$$\n2. **推导偏移参量 $\\tau$**：单条狭缝在接收面上的几何中心偏移为 $\\frac{d}{2}\\bigl(1 + \\frac{D}{R}\\bigr)$，除以条纹间距 $\\Delta x = \\frac{\\lambda D}{d}$ 得\n$$\\tau = \\frac{\\frac{d}{2}\\bigl(1 + \\frac{D}{R}\\bigr)}{\\lambda D / d} = \\frac{d^2}{2\\lambda D}\\Bigl(1 + \\frac{D}{R}\\Bigr).$$\n注意到这等于菲涅尔数 $F_d = \\frac{d^2}{\\lambda D}$ 的一半乘以修正因子 $1 + D/R$。\n3. **代入平行光基准数值**：当 $R \\to \\infty$ 时 $D/R = 0$，\n$$\\tau_0 = \\frac{(0.50\\times 10^{-3}\\,\\mathrm{m})^2}{2\\times 650\\times 10^{-9}\\,\\mathrm{m}\\times 1.00\\,\\mathrm{m}} = \\frac{2.50\\times 10^{-7}}{1.30\\times 10^{-6}} = 0.1923.$$\n4. **常见错项辨析**：B 误把缝距 $d$ 写成缝宽 $a$；C 漏掉了半缝距因子 $1/2$；D 把分子分母写反。故正确答案为 **A**。",
+      "provenance": [
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 65,
+          "totalPages": 78,
+          "y0": 0.65,
+          "y1": 0.98,
+          "whyRelevant": "给出球面波入射下两单缝衍射主极大中心偏移量与移位光强公式",
+          "quote": "当光源到双缝中点的距离 R 有限时，tau = (d^2 / (2 lambda D))(1 + D/R)"
+        },
+        {
+          "docId": "optics-ref-08-peatross-ware-2025-physics-of",
+          "docTitle": "[08] Peatross & Ware (2025) Physics of Light and",
+          "docFullTitle": "[08] Physics of Light and Optics",
+          "role": "教材根基",
+          "page": 267,
+          "totalPages": 348,
+          "y0": 0.1,
+          "y1": 0.75,
+          "whyRelevant": "给出菲涅尔衍射积分与傍轴球面波相位核推导",
+          "quote": "Fresnel approximation and paraxial spherical-wave quadratic phase factor"
+        },
+        {
+          "docId": "optics-ref-35-sanz-borondo-bastiaans-2005-loss",
+          "docTitle": "[35] Sanz & Borondo (2005) Sanz Borondo Bastiaans 2005",
+          "docFullTitle": "[35] Loss of coherence in double-slit diffraction experiments",
+          "role": "项目文献",
+          "page": 3,
+          "totalPages": 8,
+          "y0": 0.12,
+          "y1": 0.62,
+          "whyRelevant": "给出有限距离下两单缝移位叠加与区间平均光强公式",
+          "quote": "Shifted single-slit envelopes and finite detector slit average in double-slit Fresnel diffraction"
+        }
+      ]
+    },
+    {
+      "id": "P10-04",
+      "paperId": 10,
+      "num": 4,
+      "type": "单选题",
+      "title": "变距离法第一步：平行光下将 $D$ 加倍时 $\\Delta x$、$\\tau$ 与 $w_0$ 的同步变化",
+      "moduleTag": "变距离计算",
+      "proofNode": "改变距离 D 的标度与阈值计算",
+      "difficulty": "基础",
+      "stemMarkdown": "在平行光 $R \\to \\infty$ 入射下，使用波长 $\\lambda = 650\\,\\mathrm{nm}$、缝距 $d = 0.50\\,\\mathrm{mm}$、光圈宽度 $w = 0.10\\,\\mathrm{mm}$ 的装置，将双缝平面到接收面的距离从 $D_1 = 1.00\\,\\mathrm{m}$ 增大一倍至 $D_2 = 2.00\\,\\mathrm{m}$。已知在 $D_1 = 1.00\\,\\mathrm{m}$ 时 $\\Delta x_1 = 1.30\\,\\mathrm{mm}$、$\\tau_1 = 0.1923$、相对光圈宽度 $w_{0,1} = w/\\Delta x_1 = 0.0769$。则在 $D_2 = 2.00\\,\\mathrm{m}$ 处这三个量分别变为多少，对内侧较小极大有何影响？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\Delta x_2 = 2.60\\,\\mathrm{mm}$、$\\tau_2 = 0.0962$、$w_{0,2} = 0.0385$，偏移量 $\\tau$ 与相对光圈宽度 $w_0$ 同步减半，两项变化都使内侧较小极大更易显现"
+        },
+        {
+          "key": "B",
+          "text": "$\\Delta x_2 = 2.60\\,\\mathrm{mm}$、$\\tau_2 = 0.0962$、$w_{0,2} = 0.1538$，虽然 $\\tau$ 减半，但相对光圈宽度翻倍反而会抹平内侧较小极大"
+        },
+        {
+          "key": "C",
+          "text": "$\\Delta x_2 = 0.65\\,\\mathrm{mm}$、$\\tau_2 = 0.3846$、$w_{0,2} = 0.1538$，增大距离反而加重两单缝中心错开"
+        },
+        {
+          "key": "D",
+          "text": "$\\Delta x_2 = 2.60\\,\\mathrm{mm}$、$\\tau_2 = 0.1923$、$w_{0,2} = 0.0385$，因为平行光下两缝几何中心间距恒为 $d$，所以 $\\tau$ 保持不变"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "answerMarkdown": "1. **条纹间距随 $D$ 线性放大**：\n$$\\Delta x_2 = \\frac{\\lambda D_2}{d} = 2\\Delta x_1 = 2.60\\,\\mathrm{mm}.$$\n2. **偏移参量 $\\tau$ 随 $D$ 反比减小**：平行光下两缝中心在接收面上的物理错开距离恒为 $d/2 = 0.25\\,\\mathrm{mm}$，但衡量错开程度的条纹间距 $\\Delta x$ 放大了一倍，因此按条纹周期计的偏移量减半：\n$$\\tau_2 = \\frac{d^2}{2\\lambda D_2} = \\frac{0.1923}{2} = 0.0962.$$\n3. **相对光圈宽度 $w_0$ 同步随 $D$ 反比减小**：物理光圈宽度 $w = 0.10\\,\\mathrm{mm}$ 固定，条纹周期放大一倍，光圈占条纹周期的比例随之减半：\n$$w_{0,2} = \\frac{w}{\\Delta x_2} = \\frac{0.10\\,\\mathrm{mm}}{2.60\\,\\mathrm{mm}} = 0.0385.$$\n4. **物理效果**：$\\tau$ 减小削弱两单缝中心错开对弱峰的吞没，同时 $w_0$ 减小削弱光圈平滑抹平效应，两项变化协同促使内侧较小极大重新凸起。故正确答案为 **A**。",
+      "provenance": [
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 65,
+          "totalPages": 78,
+          "y0": 0.65,
+          "y1": 0.98,
+          "whyRelevant": "给出球面波入射下两单缝衍射主极大中心偏移量与移位光强公式",
+          "quote": "当光源到双缝中点的距离 R 有限时，tau = (d^2 / (2 lambda D))(1 + D/R)"
+        },
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 15,
+          "totalPages": 78,
+          "y0": 0.17,
+          "y1": 0.62,
+          "whyRelevant": "给出双尺度菲涅尔区下内侧较小极大消失的临界条件",
+          "quote": "当每条单缝有效处于夫琅禾费区而双缝整体处于菲涅尔区时，内侧极大消失临界条件满足双导数归零方程"
+        }
+      ]
+    },
+    {
+      "id": "P10-05",
+      "paperId": 10,
+      "num": 5,
+      "type": "单选题",
+      "title": "变距离法第二步：平行光下恢复内侧较小极大所需最小距离 $D$ 的定量求解",
+      "moduleTag": "变距离计算",
+      "proofNode": "改变距离 D 的标度与阈值计算",
+      "difficulty": "进阶",
+      "stemMarkdown": "在平行光 $R \\to \\infty$ 入射下，装置参数为 $\\lambda = 650\\,\\mathrm{nm}$、$d = 0.50\\,\\mathrm{mm}$、$w = 0.10\\,\\mathrm{mm}$，实际缝宽缝距比 $\\eta = 0.2041$、光源对比度 $c = 0.99$。传感器可靠识别弱峰所需的突出度下限为 $3.0\\times 10^{-4}\\,I_0$。数值计算表明，平行光下内侧较小极大突出度刚刚跨过 $3.0\\times 10^{-4}\\,I_0$ 对应 $\\tau = 0.128$，而要呈现清晰明显的双峰形态即突出度达到 $4.2\\times 10^{-4}\\,I_0$ 以上对应 $\\tau \\le 0.100$。由 $\\tau = \\frac{d^2}{2\\lambda D}$ 反解，满足这两个目标所需的最小距离 $D_1$ 与 $D_2$ 分别是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "刚过识别阈值需 $D_1 = 1.50\\,\\mathrm{m}$，获得清晰双峰需 $D_2 = 1.92\\,\\mathrm{m}$"
+        },
+        {
+          "key": "B",
+          "text": "刚过识别阈值需 $D_1 = 1.15\\,\\mathrm{m}$，获得清晰双峰需 $D_2 = 1.30\\,\\mathrm{m}$"
+        },
+        {
+          "key": "C",
+          "text": "刚过识别阈值需 $D_1 = 0.67\\,\\mathrm{m}$，获得清晰双峰需 $D_2 = 0.52\\,\\mathrm{m}$"
+        },
+        {
+          "key": "D",
+          "text": "刚过识别阈值需 $D_1 = 3.00\\,\\mathrm{m}$，获得清晰双峰需 $D_2 = 3.85\\,\\mathrm{m}$"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "answerMarkdown": "1. **反解距离公式**：由平行光关系 $\\tau = \\frac{d^2}{2\\lambda D}$，直接解出目标参量 $\\tau$ 所需的双缝到接收面距离\n$$D = \\frac{d^2}{2\\lambda\\tau}.$$\n计算分子与波长常数项：\n$$\\frac{d^2}{2\\lambda} = \\frac{(0.50\\times 10^{-3}\\,\\mathrm{m})^2}{2\\times 650\\times 10^{-9}\\,\\mathrm{m}} = \\frac{2.50\\times 10^{-7}}{1.30\\times 10^{-6}}\\,\\mathrm{m} = 0.1923\\,\\mathrm{m}.$$\n2. **代入两档目标 $\\tau$**：\n- 刚跨过检测阈值 $\\tau = 0.128$：\n$$D_1 = \\frac{0.1923\\,\\mathrm{m}}{0.128} = 1.50\\,\\mathrm{m},$$\n此时条纹间距 $\\Delta x = 1.95\\,\\mathrm{mm}$，相对光圈宽度 $w_0 = 0.0513$，突出度为 $3.05\\times 10^{-4}\\,I_0$。\n- 获得清晰双峰 $\\tau = 0.100$：\n$$D_2 = \\frac{0.1923\\,\\mathrm{m}}{0.100} = 1.92\\,\\mathrm{m},$$\n实际实验中取 $D = 2.00\\,\\mathrm{m}$ 对应 $\\tau = 0.0962$，突出度达到 $4.20\\times 10^{-4}\\,I_0$。\n3. **常见错项辨析**：C 把公式倒置导致距离越缩越短；D 漏掉了分母系数 $2$ 使结果翻倍。故正确答案为 **A**。",
+      "provenance": [
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 15,
+          "totalPages": 78,
+          "y0": 0.17,
+          "y1": 0.62,
+          "whyRelevant": "给出双尺度菲涅尔区下内侧较小极大消失的临界条件",
+          "quote": "当每条单缝有效处于夫琅禾费区而双缝整体处于菲涅尔区时，内侧极大消失临界条件满足双导数归零方程"
+        },
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 65,
+          "totalPages": 78,
+          "y0": 0.65,
+          "y1": 0.98,
+          "whyRelevant": "给出球面波入射下两单缝衍射主极大中心偏移量与移位光强公式",
+          "quote": "当光源到双缝中点的距离 R 有限时，tau = (d^2 / (2 lambda D))(1 + D/R)"
+        },
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.66,
+          "y1": 0.99,
+          "whyRelevant": "给出四档透镜焦距、偏移参量、突出度与观测形态对照",
+          "quote": "第 3 项透镜调控波前恢复第一缺级内侧劈裂峰仿真预演与四档参考配置"
+        }
+      ]
+    },
+    {
+      "id": "P10-06",
+      "paperId": 10,
+      "num": 6,
+      "type": "单选题",
+      "title": "变距离法第三步：激光轻微发散 $R = +5.9\\,\\mathrm{m}$ 时的极限下限与所需距离重算",
+      "moduleTag": "变距离计算",
+      "proofNode": "改变距离 D 的标度与阈值计算",
+      "difficulty": "进阶",
+      "stemMarkdown": "实际使用的红色激光光束通常带有轻微发散，对应光源到双缝中点的距离为 $R = +5.9\\,\\mathrm{m}$。在 $\\lambda = 650\\,\\mathrm{nm}$、$d = 0.50\\,\\mathrm{mm}$ 条件下，将偏移参量改写为 $\\tau(D) = \\frac{d^2}{2\\lambda}\\bigl(\\frac{1}{D} + \\frac{1}{R}\\bigr)$。当距离 $D$ 无限增大时，$\\tau(D)$ 趋近的非零下限 $\\tau_\\infty$ 是多少？若仍要把 $\\tau$ 压低至 $0.100$ 以获得清晰双峰，此时所需的实际距离 $D$ 变为多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$\\tau_\\infty = 0.0326$，达到 $\\tau = 0.100$ 所需的距离由平行光时的 $1.92\\,\\mathrm{m}$ 增至 $D = 2.85\\,\\mathrm{m}$"
+        },
+        {
+          "key": "B",
+          "text": "$\\tau_\\infty = 0$，达到 $\\tau = 0.100$ 所需的距离保持为 $D = 1.92\\,\\mathrm{m}$"
+        },
+        {
+          "key": "C",
+          "text": "$\\tau_\\infty = 0.0652$，达到 $\\tau = 0.100$ 所需的距离缩短至 $D = 1.35\\,\\mathrm{m}$"
+        },
+        {
+          "key": "D",
+          "text": "$\\tau_\\infty = 0.1923$，无论把 $D$ 增大到多少，$\\tau$ 始终高于 $0.100$"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "answerMarkdown": "1. **求 $D \\to \\infty$ 时的渐近下限**：由 $\\tau(D) = \\frac{d^2}{2\\lambda}\\bigl(\\frac{1}{D} + \\frac{1}{R}\\bigr)$，令 $1/D \\to 0$ 得\n$$\\tau_\\infty = \\frac{d^2}{2\\lambda R} = \\frac{0.1923\\,\\mathrm{m}}{5.9\\,\\mathrm{m}} = 0.0326.$$\n物理含义在于，发散球面波经过两缝后自身已带有张角 $d/R$，即使接收面推至极远，两缝投影外移量与条纹间距同按 $D$ 放大，二者之比仍保留常数项 $\\tau_\\infty$。\n2. **反解 $\\tau = 0.100$ 所需的距离 $D$**：将 $\\tau(D) = 0.100$ 与 $\\tau_\\infty = 0.0326$ 代入 $\\tau(D) - \\tau_\\infty = \\frac{d^2}{2\\lambda D}$ 得\n$$\\frac{0.1923\\,\\mathrm{m}}{D} = 0.100 - 0.0326 = 0.0674,$$\n解得\n$$D = \\frac{0.1923\\,\\mathrm{m}}{0.0674} = 2.85\\,\\mathrm{m}.$$\n3. **实验意义**：仅仅因为光源存在 $R = +5.9\\,\\mathrm{m}$ 的轻微发散，单靠拉大距离把 $\\tau$ 压到 $0.100$ 所需的导轨长度就从 $1.92\\,\\mathrm{m}$ 猛增到 $2.85\\,\\mathrm{m}$，增加了接近 $1\\,\\mathrm{m}$。故正确答案为 **A**。",
+      "provenance": [
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 65,
+          "totalPages": 78,
+          "y0": 0.65,
+          "y1": 0.98,
+          "whyRelevant": "给出球面波入射下两单缝衍射主极大中心偏移量与移位光强公式",
+          "quote": "当光源到双缝中点的距离 R 有限时，tau = (d^2 / (2 lambda D))(1 + D/R)"
+        },
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.34,
+          "y1": 0.76,
+          "whyRelevant": "给出透镜调控与多距离扫描的器材配置和四档预期对照表",
+          "quote": "双缝前加透镜配衰减片防饱和，验证第一缺级内侧劈裂峰重现；变 D=0.50,0.75,1.00 m 测发散度"
+        }
+      ]
+    },
+    {
+      "id": "P10-07",
+      "paperId": 10,
+      "num": 7,
+      "type": "推导步题",
+      "title": "变距离法第四步：$1.20\\,\\mathrm{m}$ 导轨的局限性与多距离线性斜截比测 $1/R$",
+      "moduleTag": "变距离计算",
+      "proofNode": "改变距离 D 的标度与阈值计算",
+      "difficulty": "进阶",
+      "stemMarkdown": "普通光学教学导轨长度为 $1.20\\,\\mathrm{m}$，装置参数为 $\\lambda = 650\\,\\mathrm{nm}$、$d = 0.50\\,\\mathrm{mm}$、$a = 0.10\\,\\mathrm{mm}$、$R = +5.9\\,\\mathrm{m}$。请分两步推导：\n1. 说明为何无法在单根 $1.20\\,\\mathrm{m}$ 导轨上仅靠拉大 $D$ 清晰恢复内侧较小极大，并计算 $D = 2.85\\,\\mathrm{m}$ 时条纹间距 $\\Delta x$ 与第一单缝零点到中央主极大的横向距离；\n2. 证明在现有导轨内选取 $D = 0.50\\,\\mathrm{m}$、$0.75\\,\\mathrm{m}$、$1.00\\,\\mathrm{m}$ 三个距离，测量两单缝衍射主极大中心在接收面上的间距 $S(D) = 2\\tau\\Delta x$，可通过对 $S(D)$ 与 $D$ 作直线拟合由斜率与截距之比独立测定 $1/R$，且该结果消除 $d$ 与 $\\lambda$ 标定偏差的影响。",
+      "options": [],
+      "answerKeys": [],
+      "answerMarkdown": "1. **拉大距离在 $1.20\\,\\mathrm{m}$ 导轨上的约束**：\n- 前面已算得，在轻微发散 $R = +5.9\\,\\mathrm{m}$ 下达到 $\\tau = 0.100$ 需要 $D = 2.85\\,\\mathrm{m}$，达到识别阈值 $\\tau = 0.128$ 也需要 $D = 2.02\\,\\mathrm{m}$，均远超单根 $1.20\\,\\mathrm{m}$ 导轨长度，需要拼接长光具座或跨实验台摆放，且接收面光强随光斑扩散同步减弱。\n- 在 $D = 2.85\\,\\mathrm{m}$ 处，条纹间距扩大至\n$$\\Delta x = \\frac{\\lambda D}{d} = \\frac{650\\times 10^{-9}\\times 2.85}{0.50\\times 10^{-3}} = 3.705\\,\\mathrm{mm},$$\n第一单缝零点位于第 $d/a = 5$ 级附近，距中央主极大的横向距离达 $5\\Delta x = 18.5\\,\\mathrm{mm}$，两侧对称扫至第二旁瓣需扫描超过 $75\\,\\mathrm{mm}$。\n2. **短导轨三距离直线法测定 $1/R$ 的推导**：\n- 两单缝衍射主极大中心分别位于 $\\pm\\tau\\Delta x = \\pm\\frac{d}{2}\\bigl(1 + \\frac{D}{R}\\bigr)$，因此两中心间距为\n$$S(D) = 2\\tau\\Delta x = d\\Bigl(1 + \\frac{D}{R}\\Bigr) = d + \\frac{d}{R}\\,D.$$\n- 以 $D$ 为横坐标、$S(D)$ 为纵坐标作线性回归，直线斜率与截距分别为\n$$k_S = \\frac{d}{R},\\qquad b_S = d.$$\n- 将斜率除以截距：\n$$\\frac{k_S}{b_S} = \\frac{d/R}{d} = \\frac{1}{R}.$$\n- 上式完全消去了缝距 $d$，且结果与激光波长 $\\lambda$ 相互独立，因此在 $D = 0.50\\,\\mathrm{m}$、$0.75\\,\\mathrm{m}$、$1.00\\,\\mathrm{m}$ 三档短距测量中可以直接检验几何投影线性规律并独立给出 $1/R$；具体到 $R = +5.9\\,\\mathrm{m}$，$S(D)$ 依次为 $0.542\\,\\mathrm{mm}$、$0.564\\,\\mathrm{mm}$ 与 $0.585\\,\\mathrm{mm}$。",
+      "provenance": [
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.34,
+          "y1": 0.76,
+          "whyRelevant": "给出透镜调控与多距离扫描的器材配置和四档预期对照表",
+          "quote": "双缝前加透镜配衰减片防饱和，验证第一缺级内侧劈裂峰重现；变 D=0.50,0.75,1.00 m 测发散度"
+        },
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 65,
+          "totalPages": 78,
+          "y0": 0.65,
+          "y1": 0.98,
+          "whyRelevant": "给出球面波入射下两单缝衍射主极大中心偏移量与移位光强公式",
+          "quote": "当光源到双缝中点的距离 R 有限时，tau = (d^2 / (2 lambda D))(1 + D/R)"
+        }
+      ]
+    },
+    {
+      "id": "P10-08",
+      "paperId": 10,
+      "num": 8,
+      "type": "单选题",
+      "title": "加透镜法第一步：在固定 $D = 1.00\\,\\mathrm{m}$ 处消除两缝偏移的条件推导",
+      "moduleTag": "透镜焦距计算",
+      "proofNode": "薄透镜消除与调控偏移参量",
+      "difficulty": "基础",
+      "stemMarkdown": "为了在 $1.20\\,\\mathrm{m}$ 标准导轨上不改变双缝到接收面距离 $D = 1.00\\,\\mathrm{m}$ 就能让内侧较小极大重新出现，可以在双缝前加入一片薄透镜改变入射光束的会聚或发散状态。根据公式 $\\tau = \\frac{d^2}{2\\lambda D}\\bigl(1 + \\frac{D}{R}\\bigr)$，要使两单缝衍射主极大中心在接收面上完全重合，即 $\\tau = 0$，双缝处的有符号源距 $R$ 必须满足什么条件，对应的几何光路是怎样的？",
+      "options": [
+        {
+          "key": "A",
+          "text": "$R = -D = -1.00\\,\\mathrm{m}$，即经透镜折射后的会聚球面波恰好聚焦于双缝后方距离 $D = 1.00\\,\\mathrm{m}$ 的接收面上"
+        },
+        {
+          "key": "B",
+          "text": "$R = +D = +1.00\\,\\mathrm{m}$，即在双缝前方 $1.00\\,\\mathrm{m}$ 处放置一个发散点光源"
+        },
+        {
+          "key": "C",
+          "text": "$R \\to \\infty$，即必须使用严格准直的平行平面波照射双缝"
+        },
+        {
+          "key": "D",
+          "text": "$R = -D/2 = -0.50\\,\\mathrm{m}$，即经透镜折射后的光束在双缝与接收面正中点聚焦后再发散到接收面"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "answerMarkdown": "1. **代数条件**：因 $d^2/(2\\lambda D) = 0.1923 > 0$，令 $\\tau = 0$ 等价于括号内因子归零：\n$$1 + \\frac{D}{R} = 0 \\iff \\frac{D}{R} = -1 \\iff R = -D = -1.00\\,\\mathrm{m}.$$\n2. **几何光学图像**：符号约定中 $R > 0$ 表示光源在双缝前方的发散球面波，$R < 0$ 表示向双缝后方会聚的球面波，会聚点位于双缝后方距离 $|R|$ 处。当 $R = -D$ 时，过上缝与下缝的两条主光线均指向接收面上的同一个轴上焦点，两单缝衍射主极大中心的外移量 $\\pm\\frac{d}{2}(1 + D/R)$ 变为 $0$，在有限距离 $D = 1.00\\,\\mathrm{m}$ 处实现了两单缝衍射中心完全重合的远场分布。\n3. **错项排查**：B 对应 $1 + D/R = 2$，使 $\\tau$ 翻倍至 $0.3846$；C 对应 $\\tau = 0.1923$；D 对应 $1 + D/R = -1$，使两单缝中心反向交叉错开且 $|\\tau| = 0.1923$。故正确答案为 **A**。",
+      "provenance": [
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 65,
+          "totalPages": 78,
+          "y0": 0.65,
+          "y1": 0.98,
+          "whyRelevant": "给出球面波入射下两单缝衍射主极大中心偏移量与移位光强公式",
+          "quote": "当光源到双缝中点的距离 R 有限时，tau = (d^2 / (2 lambda D))(1 + D/R)"
+        },
+        {
+          "docId": "study-steck-optics",
+          "docTitle": "Steck 经典与现代光学",
+          "docFullTitle": "Steck 经典与现代光学 · 研究生核心专著 Steck UOregon Classical and Modern Optics",
+          "role": "教材根基",
+          "page": 94,
+          "totalPages": 359,
+          "y0": 0.35,
+          "y1": 0.78,
+          "whyRelevant": "给出薄透镜相位变换、高斯成像公式与傅里叶焦面远场变换关系",
+          "quote": "Thin lens phase transformation and focal-plane Fraunhofer diffraction relation"
+        },
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.66,
+          "y1": 0.99,
+          "whyRelevant": "给出四档透镜焦距、偏移参量、突出度与观测形态对照",
+          "quote": "第 3 项透镜调控波前恢复第一缺级内侧劈裂峰仿真预演与四档参考配置"
+        }
+      ]
+    },
+    {
+      "id": "P10-09",
+      "paperId": 10,
+      "num": 9,
+      "type": "单选题",
+      "title": "加透镜法第二步：平行光紧贴双缝前加薄透镜实现三档目标 $\\tau$ 的焦距计算",
+      "moduleTag": "透镜焦距计算",
+      "proofNode": "薄透镜消除与调控偏移参量",
+      "difficulty": "基础",
+      "stemMarkdown": "设入射激光为平行光，将单片薄透镜紧贴双缝前方放置，忽略透镜与双缝间距，双缝到接收面距离固定为 $D = 1.00\\,\\mathrm{m}$，平行光基准参量 $\\tau_0 = \\frac{d^2}{2\\lambda D} = 0.1923$。此时平行光经焦距为 $f$ 的薄透镜折射后，双缝处的有符号距离满足 $R = -f$，凸透镜取 $f > 0$，凹透镜取 $f < 0$。若分别设定三个实验对照档位，档 1 目标 $\\tau = 0$，档 2 弱会聚目标 $\\tau = 0.100$，档 3 发散目标 $\\tau = 0.300$，则三档所需的薄透镜焦距 $f$ 依次是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "档 1 需凸透镜 $f = +1.00\\,\\mathrm{m}$，档 2 需弱凸透镜 $f = +2.08\\,\\mathrm{m}$，档 3 需凹透镜 $f = -1.79\\,\\mathrm{m}$"
+        },
+        {
+          "key": "B",
+          "text": "档 1 需凸透镜 $f = +1.00\\,\\mathrm{m}$，档 2 需凸透镜 $f = +0.52\\,\\mathrm{m}$，档 3 需凸透镜 $f = +1.56\\,\\mathrm{m}$"
+        },
+        {
+          "key": "C",
+          "text": "档 1 需凹透镜 $f = -1.00\\,\\mathrm{m}$，档 2 需凹透镜 $f = -2.08\\,\\mathrm{m}$，档 3 需凸透镜 $f = +1.79\\,\\mathrm{m}$"
+        },
+        {
+          "key": "D",
+          "text": "档 1 需凸透镜 $f = +0.50\\,\\mathrm{m}$，档 2 需凸透镜 $f = +1.00\\,\\mathrm{m}$，档 3 需凹透镜 $f = -0.50\\,\\mathrm{m}$"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "answerMarkdown": "将 $R = -f$ 代入 $\\tau = \\tau_0\\bigl(1 + \\frac{D}{R}\\bigr)$ 得薄透镜焦距与目标 $\\tau$ 的直接关系：\n$$\\tau = \\tau_0\\Bigl(1 - \\frac{D}{f}\\Bigr) \\iff \\frac{D}{f} = 1 - \\frac{\\tau}{\\tau_0} \\iff f = \\frac{D}{1 - \\tau/\\tau_0}.$$\n逐档代入 $D = 1.00\\,\\mathrm{m}$ 与 $\\tau_0 = 0.1923$：\n1. **档 1 目标 $\\tau = 0$**：\n$$f_1 = \\frac{1.00\\,\\mathrm{m}}{1 - 0} = +1.00\\,\\mathrm{m},$$\n为焦距 $+1.00\\,\\mathrm{m}$ 的会聚凸透镜，内侧较小极大突出度升至 $5.42\\times 10^{-4}\\,I_0$，清晰重现双峰。\n2. **档 2 目标 $\\tau = 0.100$**：$\\tau/\\tau_0 = 0.100/0.1923 = 0.5200$，\n$$f_2 = \\frac{1.00\\,\\mathrm{m}}{1 - 0.5200} = \\frac{1.00\\,\\mathrm{m}}{0.4800} = +2.08\\,\\mathrm{m},$$\n表明只要使用焦距在 $+1.00\\,\\mathrm{m}$ 至 $+2.08\\,\\mathrm{m}$ 之间的弱凸透镜，即可让内侧较小极大超过识别阈值，调焦余量十分宽裕。\n3. **档 3 目标 $\\tau = 0.300$**：$\\tau/\\tau_0 = 0.300/0.1923 = 1.5600$，\n$$f_3 = \\frac{1.00\\,\\mathrm{m}}{1 - 1.5600} = \\frac{1.00\\,\\mathrm{m}}{-0.5600} = -1.79\\,\\mathrm{m},$$\n负号表示焦距为 $-1.79\\,\\mathrm{m}$ 的发散凹透镜，此时内侧较小极大完全消失为平滑肩台。故正确答案为 **A**。",
+      "provenance": [
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.66,
+          "y1": 0.99,
+          "whyRelevant": "给出四档透镜焦距、偏移参量、突出度与观测形态对照",
+          "quote": "第 3 项透镜调控波前恢复第一缺级内侧劈裂峰仿真预演与四档参考配置"
+        },
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 65,
+          "totalPages": 78,
+          "y0": 0.65,
+          "y1": 0.98,
+          "whyRelevant": "给出球面波入射下两单缝衍射主极大中心偏移量与移位光强公式",
+          "quote": "当光源到双缝中点的距离 R 有限时，tau = (d^2 / (2 lambda D))(1 + D/R)"
+        },
+        {
+          "docId": "study-steck-optics",
+          "docTitle": "Steck 经典与现代光学",
+          "docFullTitle": "Steck 经典与现代光学 · 研究生核心专著 Steck UOregon Classical and Modern Optics",
+          "role": "教材根基",
+          "page": 94,
+          "totalPages": 359,
+          "y0": 0.35,
+          "y1": 0.78,
+          "whyRelevant": "给出薄透镜相位变换、高斯成像公式与傅里叶焦面远场变换关系",
+          "quote": "Thin lens phase transformation and focal-plane Fraunhofer diffraction relation"
+        }
+      ]
+    },
+    {
+      "id": "P10-10",
+      "paperId": 10,
+      "num": 10,
+      "type": "单选题",
+      "title": "加透镜法第三步：入射光原本轻微发散 $R_{\\mathrm{in}} = 6.0\\,\\mathrm{m}$ 时的焦距修正计算",
+      "moduleTag": "透镜焦距计算",
+      "proofNode": "薄透镜消除与调控偏移参量",
+      "difficulty": "进阶",
+      "stemMarkdown": "实际激光在进入薄透镜前带有轻微发散，等效点光源位于薄透镜前方 $R_{\\mathrm{in}} = 6.0\\,\\mathrm{m}$ 处。仍将薄透镜紧贴双缝前方放置，双缝到接收面距离为 $D = 1.00\\,\\mathrm{m}$、$\\tau_0 = 0.1923$。按高斯薄透镜成像公式 $\\frac{1}{R_{\\mathrm{in}}} + \\frac{1}{v_{\\mathrm{i}}} = \\frac{1}{f}$，要让透射光恰好聚焦在接收面实现 $\\tau = 0$，所需凸透镜焦距 $f$ 是多少？若实验室直接取用 $f = 1.00\\,\\mathrm{m}$ 的凸透镜，实际像距 $v_{\\mathrm{i}}$ 与对应的 $\\tau$ 分别是多少？",
+      "options": [
+        {
+          "key": "A",
+          "text": "严格令 $\\tau = 0$ 需 $f = 0.857\\,\\mathrm{m}$；若直接用 $f = 1.00\\,\\mathrm{m}$ 凸透镜，实际像距 $v_{\\mathrm{i}} = 1.20\\,\\mathrm{m}$，对应 $\\tau = 0.0321$，仍远低于 $0.100$，内侧极大照样清晰重现"
+        },
+        {
+          "key": "B",
+          "text": "严格令 $\\tau = 0$ 需 $f = 1.200\\,\\mathrm{m}$；若直接用 $f = 1.00\\,\\mathrm{m}$ 凸透镜，实际像距 $v_{\\mathrm{i}} = 0.857\\,\\mathrm{m}$，对应 $\\tau = 0.2244$"
+        },
+        {
+          "key": "C",
+          "text": "严格令 $\\tau = 0$ 需 $f = 0.857\\,\\mathrm{m}$；若直接用 $f = 1.00\\,\\mathrm{m}$ 凸透镜，光束转为发散波并使 $\\tau > 0.30$"
+        },
+        {
+          "key": "D",
+          "text": "严格令 $\\tau = 0$ 需 $f = 1.000\\,\\mathrm{m}$，入射光轻微发散时像距保持不变"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "answerMarkdown": "1. **计算严格令 $\\tau = 0$ 所需的焦距**：要使会聚焦点恰好落在双缝后方距离 $D = 1.00\\,\\mathrm{m}$ 的接收面上，即像距 $v_{\\mathrm{i}} = D = 1.00\\,\\mathrm{m}$，代入高斯薄透镜公式：\n$$\\frac{1}{f} = \\frac{1}{R_{\\mathrm{in}}} + \\frac{1}{v_{\\mathrm{i}}} = \\frac{1}{6.0\\,\\mathrm{m}} + \\frac{1}{1.00\\,\\mathrm{m}} = 1.1667\\,\\mathrm{m}^{-1},$$\n解得\n$$f = 0.857\\,\\mathrm{m} = 857\\,\\mathrm{mm}.$$\n因为透镜既要抵消入射光原有发散度 $1/6.0\\,\\mathrm{m}^{-1}$，又要额外提供 $1.00\\,\\mathrm{m}^{-1}$ 的会聚屈光度，所以焦距略短于 $1.00\\,\\mathrm{m}$。\n2. **计算直接放入 $f = 1.00\\,\\mathrm{m}$ 凸透镜时的实际效果**：由 $\\frac{1}{v_{\\mathrm{i}}} = \\frac{1}{f} - \\frac{1}{R_{\\mathrm{in}}} = 1.00 - 0.1667 = 0.8333\\,\\mathrm{m}^{-1}$，得\n$$v_{\\mathrm{i}} = 1.20\\,\\mathrm{m},\\qquad R = -v_{\\mathrm{i}} = -1.20\\,\\mathrm{m}.$$\n代回 $\\tau$ 表达式：\n$$\\tau = 0.1923\\times\\Bigl(1 - \\frac{1.00}{1.20}\\Bigr) = 0.1923\\times 0.1667 = 0.0321.$$\n该值远低于清晰双峰上限 $0.100$，说明实验对焦距容差极宽，手头有 $f = 1.00\\,\\mathrm{m}$ 凸透镜即可稳妥恢复双峰。故正确答案为 **A**。",
+      "provenance": [
+        {
+          "docId": "study-steck-optics",
+          "docTitle": "Steck 经典与现代光学",
+          "docFullTitle": "Steck 经典与现代光学 · 研究生核心专著 Steck UOregon Classical and Modern Optics",
+          "role": "教材根基",
+          "page": 94,
+          "totalPages": 359,
+          "y0": 0.35,
+          "y1": 0.78,
+          "whyRelevant": "给出薄透镜相位变换、高斯成像公式与傅里叶焦面远场变换关系",
+          "quote": "Thin lens phase transformation and focal-plane Fraunhofer diffraction relation"
+        },
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.66,
+          "y1": 0.99,
+          "whyRelevant": "给出四档透镜焦距、偏移参量、突出度与观测形态对照",
+          "quote": "第 3 项透镜调控波前恢复第一缺级内侧劈裂峰仿真预演与四档参考配置"
+        },
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 65,
+          "totalPages": 78,
+          "y0": 0.65,
+          "y1": 0.98,
+          "whyRelevant": "给出球面波入射下两单缝衍射主极大中心偏移量与移位光强公式",
+          "quote": "当光源到双缝中点的距离 R 有限时，tau = (d^2 / (2 lambda D))(1 + D/R)"
+        }
+      ]
+    },
+    {
+      "id": "P10-11",
+      "paperId": 10,
+      "num": 11,
+      "type": "单选题",
+      "title": "加透镜法第四步：透镜放在双缝前方距离 $L$ 处的焦距换算与短焦凸透镜替代凹透镜",
+      "moduleTag": "透镜焦距计算",
+      "proofNode": "透镜前置间距与常规镜组方案",
+      "difficulty": "进阶",
+      "stemMarkdown": "在平行光入射且 $D = 1.00\\,\\mathrm{m}$、$\\tau_0 = 0.1923$ 的光路中，将焦距为 $f > 0$ 的凸透镜放置在双缝前方距离 $L$ 处。平行光经凸透镜后聚焦在透镜后方距离 $f$ 处，因此焦点相对双缝中点的有符号距离满足 $R = L - f$，当 $f > L$ 时光束在双缝处仍在会聚，当 $L > f$ 时光束在双缝前方聚焦后再发散照射双缝。据此核算以下两种实验室常规器材配置，哪一项结果完全正确？\n配置一：手头有一片焦距 $f = 1.25\\,\\mathrm{m}$ 的凸透镜，求实现 $\\tau = 0$ 时透镜到双缝的距离 $L$；\n配置二：实验室缺少凹透镜，改用一片焦距 $f = 0.20\\,\\mathrm{m}$ 的短焦凸透镜放在双缝前方 $L = 2.00\\,\\mathrm{m}$ 处，求双缝处的 $R$ 与 $\\tau$。",
+      "options": [
+        {
+          "key": "A",
+          "text": "配置一取 $L = 0.25\\,\\mathrm{m}$ 可实现 $\\tau = 0$；配置二产生发散球面波 $R = +1.80\\,\\mathrm{m}$，对应 $\\tau = 0.299$，使用单片短焦凸透镜即可实现强发散对照档"
+        },
+        {
+          "key": "B",
+          "text": "配置一取 $L = 2.25\\,\\mathrm{m}$ 可实现 $\\tau = 0$；配置二产生会聚波 $R = -1.80\\,\\mathrm{m}$，对应 $\\tau = 0.085$"
+        },
+        {
+          "key": "C",
+          "text": "配置一取 $L = 0.25\\,\\mathrm{m}$ 可实现 $\\tau = 0$；配置二凸透镜在所有距离下均产生会聚波，始终使 $\\tau$ 小于 $0.1923$"
+        },
+        {
+          "key": "D",
+          "text": "配置一取 $L = 1.25\\,\\mathrm{m}$ 可实现 $\\tau = 0$；配置二因焦点落在双缝后方而产生 $R = +2.20\\,\\mathrm{m}$"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "answerMarkdown": "1. **配置一：长焦凸透镜前置微调实现 $\\tau = 0$**：\n要使会聚焦点恰好落在双缝后方距离 $D = 1.00\\,\\mathrm{m}$ 的接收面上，须满足 $R = L - f = -D$，即\n$$L = f - D = 1.25\\,\\mathrm{m} - 1.00\\,\\mathrm{m} = 0.25\\,\\mathrm{m}.$$\n将 $f = 1.25\\,\\mathrm{m}$ 透镜放在双缝前方 $25\\,\\mathrm{cm}$ 处，焦点到透镜距离 $1.25\\,\\mathrm{m}$ 恰好等于 $L + D$，从而恰好交汇在接收面上。\n2. **配置二：短焦凸透镜替代凹透镜产生强发散对照态**：\n当 $f = 0.20\\,\\mathrm{m}$、$L = 2.00\\,\\mathrm{m}$ 时，由于 $L > f$，平行光在透镜后方 $0.20\\,\\mathrm{m}$ 处汇聚成一个实点光源，随后从该点光源发散传播距离 $L - f = 1.80\\,\\mathrm{m}$ 才到达双缝，因此双缝处的等效源距为正值：\n$$R = L - f = +1.80\\,\\mathrm{m}.$$\n代入偏移参量公式得\n$$\\tau = 0.1923\\times\\Bigl(1 + \\frac{1.00}{1.80}\\Bigr) = 0.1923\\times 1.5556 = 0.299.$$\n这直接复现了 $\\tau = 0.30$ 的强发散档位，适用于教学实验室缺少长焦凹透镜的场景。故正确答案为 **A**。",
+      "provenance": [
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.66,
+          "y1": 0.99,
+          "whyRelevant": "给出四档透镜焦距、偏移参量、突出度与观测形态对照",
+          "quote": "第 3 项透镜调控波前恢复第一缺级内侧劈裂峰仿真预演与四档参考配置"
+        },
+        {
+          "docId": "study-steck-optics",
+          "docTitle": "Steck 经典与现代光学",
+          "docFullTitle": "Steck 经典与现代光学 · 研究生核心专著 Steck UOregon Classical and Modern Optics",
+          "role": "教材根基",
+          "page": 94,
+          "totalPages": 359,
+          "y0": 0.35,
+          "y1": 0.78,
+          "whyRelevant": "给出薄透镜相位变换、高斯成像公式与傅里叶焦面远场变换关系",
+          "quote": "Thin lens phase transformation and focal-plane Fraunhofer diffraction relation"
+        },
+        {
+          "docId": "study-mit271-optics",
+          "docTitle": "MIT 2.71 傅里叶光学与 MTF 讲义",
+          "docFullTitle": "MIT 2.71 傅里叶光学与 MTF 讲义 · 傅里叶光学与衍射MTF讲义合集 MIT 2.71 Optics",
+          "role": "讲义定理",
+          "page": 43,
+          "totalPages": 288,
+          "y0": 0.25,
+          "y1": 0.72,
+          "whyRelevant": "给出薄透镜对入射球面波会聚状态与后焦面衍射分布的调制规律",
+          "quote": "Thin lens quadratic phase modulation and far-field diffraction in the back focal plane"
+        }
+      ]
+    },
+    {
+      "id": "P10-12",
+      "paperId": 10,
+      "num": 12,
+      "type": "推导步题",
+      "title": "加透镜法第五步：用两片常规短焦教学透镜组合产生 $|R| = 1.00\\text{–}2.08\\,\\mathrm{m}$ 连续可调会聚波",
+      "moduleTag": "透镜焦距计算",
+      "proofNode": "透镜前置间距与常规镜组方案",
+      "difficulty": "困难",
+      "stemMarkdown": "普通光学教学实验室通常备有 $f_1 = 50\\,\\mathrm{mm}$ 与 $f_2 = 100\\,\\mathrm{mm}$ 的短焦凸透镜，往往缺少 $f = 1.00\\text{–}2.08\\,\\mathrm{m}$ 的单片长焦透镜。现将两片短焦凸透镜同轴放置，间距设为 $s = f_1 + f_2 + \\delta s$，并将双缝紧贴第二片透镜 $L_2$ 后方，双缝到接收面距离固定为 $D = 1.00\\,\\mathrm{m}$、$\\tau_0 = 0.1923$，入射光为平行光。请完成以下推导与计算：\n1. 从高斯薄透镜公式出发，推导经过镜组后光束在 $L_2$ 后方会聚像距 $v_2 = |R|$ 与间距增量 $\\delta s$ 之间的解析关系，并反解出 $\\delta s$ 的表达式；\n2. 代入 $f_1 = 50\\,\\mathrm{mm}$、$f_2 = 100\\,\\mathrm{mm}$，分别计算实现档 1 目标 $\\tau = 0$ 即 $|R| = 1.00\\,\\mathrm{m}$ 与档 2 目标 $\\tau = 0.100$ 即 $|R| = 2.08\\,\\mathrm{m}$ 所需的 $\\delta s$ 和总间距 $s$，并说明当 $\\delta s = 0$ 与 $\\delta s < 0$ 时对应的波前状态。",
+      "options": [],
+      "answerKeys": [],
+      "answerMarkdown": "1. **推导间距增量 $\\delta s$ 与会聚像距 $v_2$ 的关系**：\n- 平行光经过第一片焦距为 $f_1$ 的凸透镜后，在 $L_1$ 后方距离 $f_1$ 处形成实中间焦点。\n- 该中间焦点作为第二片透镜 $L_2$ 的实物点，物距为\n$$u_2 = s - f_1 = (f_1 + f_2 + \\delta s) - f_1 = f_2 + \\delta s.$$\n- 对 $L_2$ 应用高斯薄透镜公式 $\\frac{1}{u_2} + \\frac{1}{v_2} = \\frac{1}{f_2}$：\n$$\\frac{1}{v_2} = \\frac{1}{f_2} - \\frac{1}{f_2 + \\delta s} = \\frac{\\delta s}{f_2(f_2 + \\delta s)},$$\n由此解出像距 $v_2$ 并反解 $\\delta s$：\n$$v_2 = f_2 + \\frac{f_2^2}{\\delta s} \\iff \\delta s = \\frac{f_2^2}{v_2 - f_2}.$$\n2. **代入数值求两档调控参数**：取 $f_1 = 50\\,\\mathrm{mm}$、$f_2 = 100\\,\\mathrm{mm} = 0.100\\,\\mathrm{m}$：\n- 档 1 目标 $\\tau = 0$ 对应 $v_2 = |R| = 1.00\\,\\mathrm{m}$：\n$$\\delta s_1 = \\frac{(0.100\\,\\mathrm{m})^2}{1.00\\,\\mathrm{m} - 0.100\\,\\mathrm{m}} = \\frac{0.010}{0.90}\\,\\mathrm{m} = 0.0111\\,\\mathrm{m} = 11.1\\,\\mathrm{mm},\\qquad s_1 = 161.1\\,\\mathrm{mm}.$$\n- 档 2 目标 $\\tau = 0.100$ 对应 $v_2 = |R| = 2.08\\,\\mathrm{m}$：\n$$\\delta s_2 = \\frac{(0.100\\,\\mathrm{m})^2}{2.08\\,\\mathrm{m} - 0.100\\,\\mathrm{m}} = \\frac{0.010}{1.98}\\,\\mathrm{m} = 0.00505\\,\\mathrm{m} = 5.05\\,\\mathrm{mm},\\qquad s_2 = 155.1\\,\\mathrm{mm}.$$\n3. **全范围连续调控能力**：当 $\\delta s = 0$ 即 $s = 150.0\\,\\mathrm{mm}$ 时，出射光为平行光对应 $\\tau = 0.1923$；当 $\\delta s < 0$ 即两镜拉近至小于 $150.0\\,\\mathrm{mm}$ 时，$v_2 < 0$ 变为发散球面波使 $\\tau > 0.1923$。仅凭普通光学导轨上两片常见短焦凸透镜并微调 $11.1\\,\\mathrm{mm}$ 间距，就能连续覆盖从会聚到平行再到发散的全部对照状态。",
+      "provenance": [
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.66,
+          "y1": 0.99,
+          "whyRelevant": "给出四档透镜焦距、偏移参量、突出度与观测形态对照",
+          "quote": "第 3 项透镜调控波前恢复第一缺级内侧劈裂峰仿真预演与四档参考配置"
+        },
+        {
+          "docId": "study-steck-optics",
+          "docTitle": "Steck 经典与现代光学",
+          "docFullTitle": "Steck 经典与现代光学 · 研究生核心专著 Steck UOregon Classical and Modern Optics",
+          "role": "教材根基",
+          "page": 94,
+          "totalPages": 359,
+          "y0": 0.35,
+          "y1": 0.78,
+          "whyRelevant": "给出薄透镜相位变换、高斯成像公式与傅里叶焦面远场变换关系",
+          "quote": "Thin lens phase transformation and focal-plane Fraunhofer diffraction relation"
+        },
+        {
+          "docId": "study-mit271-optics",
+          "docTitle": "MIT 2.71 傅里叶光学与 MTF 讲义",
+          "docFullTitle": "MIT 2.71 傅里叶光学与 MTF 讲义 · 傅里叶光学与衍射MTF讲义合集 MIT 2.71 Optics",
+          "role": "讲义定理",
+          "page": 43,
+          "totalPages": 288,
+          "y0": 0.25,
+          "y1": 0.72,
+          "whyRelevant": "给出薄透镜对入射球面波会聚状态与后焦面衍射分布的调制规律",
+          "quote": "Thin lens quadratic phase modulation and far-field diffraction in the back focal plane"
+        }
+      ]
+    },
+    {
+      "id": "P10-13",
+      "paperId": 10,
+      "num": 13,
+      "type": "单选题",
+      "title": "加透镜法第六步：双缝后置傅里叶透镜法中为何焦距 $f$ 存在最短下限",
+      "moduleTag": "透镜焦距计算",
+      "proofNode": "双缝后置傅里叶焦面法的孔径限制",
+      "difficulty": "进阶",
+      "stemMarkdown": "教科书中另一种消除有限距离偏移的经典做法，是将焦距为 $f$ 的凸透镜紧贴双缝后方，并把接收面放在透镜后焦面 $D_s = f$ 处。此时相同衍射角 $\\theta$ 的光线汇聚到 $x = f\\theta$，两单缝衍射主极大中心在后焦面重合从而实现 $\\tau = 0$，同时接收面上的条纹间距变为 $\\Delta x = \\frac{\\lambda f}{d}$。在 $\\lambda = 650\\,\\mathrm{nm}$、$d = 0.50\\,\\mathrm{mm}$、$w = 0.10\\,\\mathrm{mm}$、$\\eta = 0.2041$ 条件下，已知 $\\tau = 0$ 时内侧较小极大保持可见的临界相对光圈宽度为 $w_{\\mathrm{th}0} = 0.377$。求采用双缝后置透镜法时焦距的理论下限 $f_{\\min}$，并判断分别选用 $f = 0.20\\,\\mathrm{m}$ 与 $f = 0.50\\,\\mathrm{m}$ 时的观测结果。",
+      "options": [
+        {
+          "key": "A",
+          "text": "$f_{\\min} = 0.204\\,\\mathrm{m}$；取 $f = 0.20\\,\\mathrm{m}$ 时 $w_0 = 0.385 > 0.377$，内侧较小极大被光圈抹平；取 $f = 0.50\\,\\mathrm{m}$ 时 $\\Delta x = 0.650\\,\\mathrm{mm}$、$w_0 = 0.154$，可在 $0.50\\,\\mathrm{m}$ 短光路内清晰重现双峰"
+        },
+        {
+          "key": "B",
+          "text": "只要把接收面放在透镜后焦面，$\\tau = 0$ 严格成立，因此焦距 $f$ 越小越容易分辨内侧较小极大，$f = 0.10\\,\\mathrm{m}$ 效果最佳"
+        },
+        {
+          "key": "C",
+          "text": "$f_{\\min} = 1.00\\,\\mathrm{m}$；使用后置透镜法所需总光路长度至少等于 $1.00\\,\\mathrm{m}$"
+        },
+        {
+          "key": "D",
+          "text": "$f_{\\min} = 0.500\\,\\mathrm{m}$；在 $f = 0.50\\,\\mathrm{m}$ 时条纹间距 $\\Delta x = 0.325\\,\\mathrm{mm}$，刚好达到抹平临界点"
+        }
+      ],
+      "answerKeys": [
+        "A"
+      ],
+      "answerMarkdown": "1. **推导后置透镜法的最短焦距下限**：在后焦面 $D_s = f$ 处虽然消除了 $\\tau$，但条纹间距 $\\Delta x = \\frac{\\lambda f}{d}$ 随 $f$ 缩小而变窄，导致固定光圈宽度 $w = 0.10\\,\\mathrm{mm}$ 对应的相对宽度 $w_0 = \\frac{w}{\\Delta x} = \\frac{wd}{\\lambda f}$ 增大。为保证 $w_0 < w_{\\mathrm{th}0} = 0.377$，必须满足\n$$f > f_{\\min} = \\frac{w d}{w_{\\mathrm{th}0}\\lambda} = \\frac{0.10\\times 10^{-3}\\,\\mathrm{m}\\times 0.50\\times 10^{-3}\\,\\mathrm{m}}{0.377\\times 650\\times 10^{-9}\\,\\mathrm{m}} = 0.204\\,\\mathrm{m}.$$\n2. **核算两个常用焦距**：\n- 当 $f = 0.20\\,\\mathrm{m}$ 时，$\\Delta x = \\frac{650\\times 10^{-9}\\times 0.20}{0.50\\times 10^{-3}} = 0.260\\,\\mathrm{mm}$，$w_0 = \\frac{0.10}{0.260} = 0.385 > 0.377$，即便 $\\tau = 0$，内侧较小极大也会被光圈平均完全抹平，突出度降为 $0$。\n- 当 $f = 0.50\\,\\mathrm{m}$ 时，$\\Delta x = 0.650\\,\\mathrm{mm}$，$w_0 = \\frac{0.10}{0.650} = 0.154 < 0.377$，突出度达到 $4.02\\times 10^{-4}\\,I_0$，高于 $3.0\\times 10^{-4}\\,I_0$ 的识别阈值，可以在仅 $0.50\\,\\mathrm{m}$ 的短光路中清晰重现内侧较小极大。\n3. **关键物理启示**：后置透镜虽能实现 $\\tau = 0$，选用焦距时仍须兼顾条纹间距与光圈宽度的匹配，确保焦距高于下限 $0.204\\,\\mathrm{m}$。故正确答案为 **A**。",
+      "provenance": [
+        {
+          "docId": "study-steck-optics",
+          "docTitle": "Steck 经典与现代光学",
+          "docFullTitle": "Steck 经典与现代光学 · 研究生核心专著 Steck UOregon Classical and Modern Optics",
+          "role": "教材根基",
+          "page": 94,
+          "totalPages": 359,
+          "y0": 0.35,
+          "y1": 0.78,
+          "whyRelevant": "给出薄透镜相位变换、高斯成像公式与傅里叶焦面远场变换关系",
+          "quote": "Thin lens phase transformation and focal-plane Fraunhofer diffraction relation"
+        },
+        {
+          "docId": "study-mit271-optics",
+          "docTitle": "MIT 2.71 傅里叶光学与 MTF 讲义",
+          "docFullTitle": "MIT 2.71 傅里叶光学与 MTF 讲义 · 傅里叶光学与衍射MTF讲义合集 MIT 2.71 Optics",
+          "role": "讲义定理",
+          "page": 43,
+          "totalPages": 288,
+          "y0": 0.25,
+          "y1": 0.72,
+          "whyRelevant": "给出薄透镜对入射球面波会聚状态与后焦面衍射分布的调制规律",
+          "quote": "Thin lens quadratic phase modulation and far-field diffraction in the back focal plane"
+        },
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 15,
+          "totalPages": 78,
+          "y0": 0.17,
+          "y1": 0.62,
+          "whyRelevant": "给出双尺度菲涅尔区下内侧较小极大消失的临界条件",
+          "quote": "当每条单缝有效处于夫琅禾费区而双缝整体处于菲涅尔区时，内侧极大消失临界条件满足双导数归零方程"
+        }
+      ]
+    },
+    {
+      "id": "P10-14",
+      "paperId": 10,
+      "num": 14,
+      "type": "实验诊断题",
+      "title": "综合方案设计：变距离与加透镜对比、衰减片防饱和与四档可逆验证判定",
+      "moduleTag": "实验方案综合",
+      "proofNode": "实验目的与可逆对照设计",
+      "difficulty": "困难",
+      "stemMarkdown": "综合前面关于“改变距离 $D$”与“加入薄透镜”的全部定量计算，面向实验室标准 $1.20\\,\\mathrm{m}$ 光学导轨及同一套双缝与扫描器参数 $\\lambda = 650\\,\\mathrm{nm}$、$a = 0.10\\,\\mathrm{mm}$、$d = 0.50\\,\\mathrm{mm}$、$w = 0.10\\,\\mathrm{mm}$，请拟定一份完整可执行的对照实验方案，依次回答：\n1. 从导轨空间需求、条纹间距是否恒定以及可检验的物理量三个方面，比较“改变距离 $D$”与“双缝前加透镜调控 $R$”两种办法的互补关系；\n2. 写出固定 $D = 1.00\\,\\mathrm{m}$ 下“消失、重现、再消失”四档可逆对照的目标 $\\tau$、对应 $R$ 与预期第一单缝零点内侧观测形态；\n3. 说明在会聚聚焦到接收面的档位为何必须串联中性密度衰减片，以及这套双向可逆观测如何严格排除狭缝缺陷和光圈模糊等竞争解释。",
+      "options": [],
+      "answerKeys": [],
+      "answerMarkdown": "1. **两种调控办法的互补对比**：\n- **改变距离 $D$**：要单靠拉大 $D$ 清晰恢复双峰，在平行光下需 $D \\ge 1.92\\,\\mathrm{m}$，在轻微发散 $R = +5.9\\,\\mathrm{m}$ 下更需 $D = 2.85\\,\\mathrm{m}$，超出单根 $1.20\\,\\mathrm{m}$ 导轨，且条纹间距 $\\Delta x$ 与相对光圈宽度 $w_0$ 会随 $D$ 同步改变；但它在短导轨内做 $D = 0.50\\,\\mathrm{m}$、$0.75\\,\\mathrm{m}$、$1.00\\,\\mathrm{m}$ 三档扫描时，能直接检验两单缝中心间距 $S(D) = d(1 + D/R)$ 随 $D$ 的线性规律并由斜截比测出 $1/R$，同时消去 $d$ 与 $\\lambda$ 的标定偏差。\n- **双缝前加薄透镜调控 $R$**：固定 $D = 1.00\\,\\mathrm{m}$ 在单根 $1.20\\,\\mathrm{m}$ 导轨上即可实施，全程保持 $\\Delta x = 1.30\\,\\mathrm{mm}$ 与 $w_0 = 0.0769$ 恒定，单变量调控 $\\tau$；缺少单片长焦透镜时可用 $f_1 = 50\\,\\mathrm{mm}$ 与 $f_2 = 100\\,\\mathrm{mm}$ 短焦凸透镜组微调间距实现全范围连续调控，或改用 $f = 0.50\\,\\mathrm{m}$ 双缝后置傅里叶透镜法。\n2. **四档可逆对照参数与预期现象**：固定 $D = 1.00\\,\\mathrm{m}$、$w = 0.10\\,\\mathrm{mm}$：\n- 档 1 聚焦接收面：$R = -1.00\\,\\mathrm{m}$、$\\tau = 0$、突出度 $5.42\\times 10^{-4}\\,I_0$，第一单缝零点内侧清晰重现双峰；\n- 档 2 弱会聚波前：$R = -2.08\\,\\mathrm{m}$、$\\tau = 0.100$、突出度 $3.72\\times 10^{-4}\\,I_0$，呈现略高于识别阈值的弱双峰；\n- 档 3 无透镜准直基准：$R \\to \\infty$、$\\tau = 0.1923$、突出度 $7.22\\times 10^{-5}\\,I_0$，低于识别阈值退化为单峰肩台；\n- 档 4 发散球面波：$R = +1.79\\,\\mathrm{m}$、$\\tau = 0.300$、突出度为 $0$，内侧峰完全抹平为光滑下降肩台。\n3. **防饱和措施与竞争解释排除**：\n- 当会聚透镜将光束聚焦到接收面附近时，中央光斑横截面积剧烈收缩、局部光强成倍抬升，极易令光电传感器触及 $100\\%$ 满量程平顶削波；因此必须在光路中串联中性密度衰减片将中央主极大压入线性非饱和区，同时注意光路遮挡防护。\n- 全程使用同一块狭缝、同一个光圈宽度 $w = 0.10\\,\\mathrm{mm}$ 与同一套采集电路，若仅调节入射光的会聚与发散程度就能在同一次装调中可逆地让内侧较小极大从消失转为出现再重新消失，便直接排除了狭缝静态加工缺陷与探测器固有模糊假说，完整证明有限距离偏移参量 $\\tau$ 是缺级内侧极大消失的决定性原因。",
+      "provenance": [
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.34,
+          "y1": 0.76,
+          "whyRelevant": "给出透镜调控与多距离扫描的器材配置和四档预期对照表",
+          "quote": "双缝前加透镜配衰减片防饱和，验证第一缺级内侧劈裂峰重现；变 D=0.50,0.75,1.00 m 测发散度"
+        },
+        {
+          "docId": "report-supp-app",
+          "docTitle": "增补实验申请 · 1页",
+          "docFullTitle": "增补实验申请 · PASCO 器件标定精度与因果验证方案",
+          "role": "主报告原文",
+          "page": 1,
+          "totalPages": 1,
+          "y0": 0.66,
+          "y1": 0.99,
+          "whyRelevant": "给出四档透镜焦距、偏移参量、突出度与观测形态对照",
+          "quote": "第 3 项透镜调控波前恢复第一缺级内侧劈裂峰仿真预演与四档参考配置"
+        },
+        {
+          "docId": "report-main-78p",
+          "docTitle": "总括主报告 · 78页",
+          "docFullTitle": "远场主极大与菲涅尔区缺级劈裂 · 78页完整报告",
+          "role": "主报告原文",
+          "page": 15,
+          "totalPages": 78,
+          "y0": 0.17,
+          "y1": 0.62,
+          "whyRelevant": "给出双尺度菲涅尔区下内侧较小极大消失的临界条件",
+          "quote": "当每条单缝有效处于夫琅禾费区而双缝整体处于菲涅尔区时，内侧极大消失临界条件满足双导数归零方程"
         }
       ]
     }
